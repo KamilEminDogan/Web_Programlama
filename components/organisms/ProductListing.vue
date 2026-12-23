@@ -1,0 +1,150 @@
+<script setup lang="ts">
+// Ortak listeleme düzeni — hedef sitedeki gibi:
+//   [BAŞLIK]                                   GÖRÜNÜM 1 2 3   FİLTRELER (n)
+//   ürün ızgarası (varsayılan editoryal) · sayfalama
+// Filtreler masaüstünde de sağdan açılan çekmecede; "UYGULA" ile uygulanır.
+// Görünüm seçimi URL'de (?gorunum=1|2|3), veriler sayfadan prop olarak gelir.
+import { useUiStore } from '~/stores/ui'
+import type { GridView, ProductListResponse, ProductSummary } from '~/types'
+
+withDefaults(
+  defineProps<{
+    list: ProductListResponse<ProductSummary> | null | undefined
+    loading?: boolean
+    hideOnSale?: boolean
+    title?: string
+  }>(),
+  { loading: false, hideOnSale: false, title: undefined },
+)
+
+const ui = useUiStore()
+const route = useRoute()
+const router = useRouter()
+const filters = useProductFilters()
+
+// GÖRÜNÜM: 1 = küçük (4 sütun), 2 = orta (2 sütun), 3 = editoryal (hedef sitenin varsayılanı)
+const VIEWS: Record<string, GridView> = { '1': 4, '2': 2, '3': 'editorial' }
+const viewKey = computed(() => {
+  const v = typeof route.query.gorunum === 'string' ? route.query.gorunum : '3'
+  return v in VIEWS ? v : '3'
+})
+const view = computed<GridView>(() => VIEWS[viewKey.value] ?? 'editorial')
+function setView(key: string): void {
+  void router.replace({ query: { ...route.query, gorunum: key === '3' ? undefined : key } })
+}
+
+const filtersOpen = computed(() => ui.activeDrawer === 'filters')
+const panel = ref<{ apply: () => void } | null>(null)
+
+function applyFilters(): void {
+  panel.value?.apply()
+  ui.closeDrawer()
+}
+function clearFilters(): void {
+  filters.clear()
+}
+function goToPage(p: number): void {
+  filters.setPage(p)
+  if (import.meta.client) window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+</script>
+
+<template>
+  <div class="listing">
+    <div class="listing__toolbar">
+      <h1 v-if="title" class="listing__title">{{ title }}</h1>
+      <span v-else />
+      <div class="listing__tools">
+        <div class="listing__views" role="group" aria-label="Görünüm">
+          <span class="listing__views-label">Görünüm</span>
+          <button
+            v-for="k in ['1', '2', '3']"
+            :key="k"
+            type="button"
+            class="listing__view"
+            :class="{ 'listing__view--active': k === viewKey }"
+            :aria-pressed="k === viewKey"
+            @click="setView(k)"
+          >
+            {{ k }}
+          </button>
+        </div>
+        <button type="button" class="listing__filters-btn" @click="ui.openDrawer('filters')">
+          Filtreler<span v-if="filters.activeCount.value"> ({{ filters.activeCount.value }})</span>
+        </button>
+      </div>
+    </div>
+
+    <OrganismProductGrid :products="list?.data ?? []" :loading="loading && !list" :view="view">
+      <template #empty>
+        <MoleculeEmptyState icon="search" title="Aradığınız kriterlere uygun ürün bulunamadı">
+          <AtomButton v-if="filters.activeCount.value" variant="secondary" @click="clearFilters">Filtreleri Temizle</AtomButton>
+        </MoleculeEmptyState>
+      </template>
+    </OrganismProductGrid>
+
+    <MoleculePagination v-if="list" :page="list.meta.page" :total-pages="list.meta.totalPages" @update:page="goToPage" />
+
+    <MoleculeDrawer :open="filtersOpen" side="right" width="520px" title="Filtreler" @close="ui.closeDrawer()">
+      <template #head>
+        <button type="button" class="listing__clear" @click="clearFilters">Filtreleri Temizle</button>
+      </template>
+      <OrganismFilterPanel v-if="list" ref="panel" :facets="list.meta.facets" :hide-on-sale="hideOnSale" />
+      <template #footer>
+        <AtomButton block @click="applyFilters">Uygula</AtomButton>
+      </template>
+    </MoleculeDrawer>
+  </div>
+</template>
+
+<style scoped>
+.listing__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) 0 var(--space-6);
+  text-transform: uppercase;
+}
+.listing__title {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-light);
+}
+.listing__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  font-size: var(--fs-sm);
+}
+.listing__views {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+}
+.listing__view,
+.listing__filters-btn,
+.listing__clear {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-light);
+  text-transform: uppercase;
+}
+.listing__view--active {
+  font-weight: 600;
+}
+.listing__filters-btn {
+  font-weight: var(--fw-regular);
+}
+.listing__clear {
+  font-weight: var(--fw-regular);
+}
+@media (min-width: 768px) {
+  .listing__views {
+    display: flex;
+  }
+}
+</style>
