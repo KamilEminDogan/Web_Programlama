@@ -1,0 +1,133 @@
+/* Tasarım belirteçleri (design tokens).
+   Değerler hedef sitenin (defacto.com.tr) hesaplanmış stillerinden okundu (2026-12-24):
+   yazı tipi Libre Franklin, metin #22242a, indirim #760807, ağırlıklar çoğunlukla 300/400, büyük harf. */
+:root {
+  --color-text: #22242a;
+  --color-text-muted: #75777d;
+  --color-bg: #ffffff;
+  --color-bg-soft: #f6f6f6;
+  --color-border: #e3e3e3;
+  --color-primary: #22242a;
+  --color-on-primary: #ffffff;
+  --color-sale: #760807;
+  --color-success: #2e7d32;
+  --color-warning: #b26a00;
+
+  --font-sans: 'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fs-xxs: 10px;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 28px;
+  --content: 1184px; /* hedef sitede ürün ızgarası genişliği */
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  --radius: 0px; /* hedef site köşeleri keskin kullanıyor */
+  --container: 1440px;
+  --header-h: 68px;
+  --z-header: 50;
+  --z-drawer: 80;
+  --z-modal: 90;
+  --z-toast: 100;
+}
+
+/* Kırılımlar: mobil < 768 ≤ tablet < 1024 ≤ masaüstü */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-light);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+strong,
+b {
+  font-weight: var(--fw-regular);
+}
+
+/* Hedef sitede arayüz metinleri büyük harf. Uzun açıklama metinleri .text-normal ile istisna. */
+.ui-upper {
+  text-transform: uppercase;
+}
+
+/* Ürün ızgarası ve ürün detayının ortalanmış dar içerik alanı */
+.content {
+  width: 100%;
+  max-width: calc(var(--content) + 2 * var(--space-4));
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  /* tarayıcılar düğmelerde text-transform'u varsayılan olarak "none" yapar; üst öğeden alsın */
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding: 0 var(--space-8);
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Sayfa geçişi (nuxt.config app.pageTransition) */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.15s ease;
+}
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
