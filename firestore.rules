@@ -1,0 +1,42 @@
+rules_version = '2';
+
+// Kullanıcı yalnızca kendi verisine erişebilir.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // users/{uid} ve alt koleksiyon users/{uid}/addresses/{id}
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+      match /addresses/{addressId} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+
+    // carts/{uid}, favorites/{uid}: belge id'si kullanıcı id'si
+    match /carts/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+    match /favorites/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    // orders/{orderId}: yalnızca sahibi okur ve oluşturur; sonradan değiştirilemez
+    match /orders/{orderId} {
+      allow read: if isOwner(resource.data.uid);
+      allow create: if isOwner(request.resource.data.uid);
+      allow update, delete: if false;
+    }
+
+    // reviews/{id}: herkes okur, yalnızca sahibi yazar
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isOwner(request.resource.data.uid)
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1 && request.resource.data.rating <= 5;
+      allow update, delete: if isOwner(resource.data.uid);
+    }
+  }
+}
