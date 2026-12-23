@@ -1,0 +1,209 @@
+[
+  {
+    "id": "cat-1",
+    "slug": "kadin",
+    "name": "Kadın",
+    "parentSlug": null,
+    "gender": "kadin",
+    "image": "/images/categories/kadin.svg",
+    "order": 0
+  },
+  {
+    "id": "cat-2",
+    "slug": "erkek",
+    "name": "Erkek",
+    "parentSlug": null,
+    "gender": "erkek",
+    "image": "/images/categories/erkek.svg",
+    "order": 1
+  },
+  {
+    "id": "cat-3",
+    "slug": "cocuk",
+    "name": "Çocuk",
+    "parentSlug": null,
+    "gender": null,
+    "image": "/images/categories/cocuk.svg",
+    "order": 2
+  },
+  {
+    "id": "cat-4",
+    "slug": "kiz-cocuk",
+    "name": "Kız Çocuk",
+    "parentSlug": "cocuk",
+    "gender": "kiz-cocuk",
+    "image": "/images/categories/kiz-cocuk.svg",
+    "order": 3
+  },
+  {
+    "id": "cat-5",
+    "slug": "erkek-cocuk",
+    "name": "Erkek Çocuk",
+    "parentSlug": "cocuk",
+    "gender": "erkek-cocuk",
+    "image": "/images/categories/erkek-cocuk.svg",
+    "order": 4
+  },
+  {
+    "id": "cat-6",
+    "slug": "bebek",
+    "name": "Bebek",
+    "parentSlug": "cocuk",
+    "gender": null,
+    "image": "/images/categories/bebek.svg",
+    "order": 5
+  },
+  {
+    "id": "cat-7",
+    "slug": "kadin-elbise",
+    "name": "Elbise",
+    "parentSlug": "kadin",
+    "gender": "kadin",
+    "image": "/images/categories/kadin-elbise.svg",
+    "order": 0
+  },
+  {
+    "id": "cat-8",
+    "slug": "kadin-tisort",
+    "name": "Tişört",
+    "parentSlug": "kadin",
+    "gender": "kadin",
+    "image": "/images/categories/kadin-tisort.svg",
+    "order": 1
+  },
+  {
+    "id": "cat-9",
+    "slug": "kadin-jean",
+    "name": "Jean",
+    "parentSlug": "kadin",
+    "gender": "kadin",
+    "image": "/images/categories/kadin-jean.svg",
+    "order": 2
+  },
+  {
+    "id": "cat-10",
+    "slug": "kadin-dis-giyim",
+    "name": "Dış Giyim",
+    "parentSlug": "kadin",
+    "gender": "kadin",
+    "image": "/images/categories/kadin-dis-giyim.svg",
+    "order": 3
+  },
+  {
+    "id": "cat-11",
+    "slug": "kadin-sweatshirt",
+    "name": "Sweatshirt",
+    "parentSlug": "kadin",
+    "gender": "kadin",
+    "image": "/images/categories/kadin-sweatshirt.svg",
+    "order": 4
+  },
+  {
+    "id": "cat-12",
+    "slug": "kadin-tesettur-giyim",
+    "name": "Tesettür Giyim",
+    "parentSlug": "kadin",
+    "gender": "kadin",
+    "image": "/images/categories/kadin-tesettur-giyim.svg",
+    "order": 5
+  },
+  {
+    "id": "cat-13",
+    "slug": "erkek-tisort",
+    "name": "Tişört",
+    "parentSlug": "erkek",
+    "gender": "erkek",
+    "image": "/images/categories/erkek-tisort.svg",
+    "order": 6
+  },
+  {
+    "id": "cat-14",
+    "slug": "erkek-gomlek",
+    "name": "Gömlek",
+    "parentSlug": "erkek",
+    "gender": "erkek",
+    "image": "/images/categories/erkek-gomlek.svg",
+    "order": 7
+  },
+  {
+    "id": "cat-15",
+    "slug": "erkek-jean",
+    "name": "Jean",
+    "parentSlug": "erkek",
+    "gender": "erkek",
+    "image": "/images/categories/erkek-jean.svg",
+    "order": 8
+  },
+  {
+    "id": "cat-16",
+    "slug": "erkek-dis-giyim",
+    "name": "Dış Giyim",
+    "parentSlug": "erkek",
+    "gender": "erkek",
+    "image": "/images/categories/erkek-dis-giyim.svg",
+    "order": 9
+  },
+  {
+    "id": "cat-17",
+    "slug": "erkek-esofman",
+    "name": "Eşofman",
+    "parentSlug": "erkek",
+    "gender": "erkek",
+    "image": "/images/categories/erkek-esofman.svg",
+    "order": 10
+  },
+  {
+    "id": "cat-18",
+    "slug": "kiz-cocuk-elbise",
+    "name": "Elbise",
+    "parentSlug": "kiz-cocuk",
+    "gender": "kiz-cocuk",
+    "image": "/images/categories/kiz-cocuk-elbise.svg",
+    "order": 11
+  },
+  {
+    "id": "cat-19",
+    "slug": "kiz-cocuk-tisort",
+    "name": "Tişört",
+    "parentSlug": "kiz-cocuk",
+    "gender": "kiz-cocuk",
+    "image": "/images/categories/kiz-cocuk-tisort.svg",
+    "order": 12
+  },
+  {
+    "id": "cat-20",
+    "slug": "erkek-cocuk-tisort",
+    "name": "Tişört",
+    "parentSlug": "erkek-cocuk",
+    "gender": "erkek-cocuk",
+    "image": "/images/categories/erkek-cocuk-tisort.svg",
+    "order": 13
+  },
+  {
+    "id": "cat-21",
+    "slug": "erkek-cocuk-pantolon",
+    "name": "Pantolon",
+    "parentSlug": "erkek-cocuk",
+    "gender": "erkek-cocuk",
+    "image": "/images/categories/erkek-cocuk-pantolon.svg",
+    "order": 14
+  },
+  {
+    "id": "cat-22",
+    "slug": "kiz-bebek",
+    "name": "Kız Bebek",
+    "parentSlug": "bebek",
+    "gender": "kiz-bebek",
+    "image": "/images/categories/kiz-bebek.svg",
+    "order": 15
+  },
+  {
+    "id": "cat-23",
+    "slug": "erkek-bebek",
+    "name": "Erkek Bebek",
+    "parentSlug": "bebek",
+    "gender": "erkek-bebek",
+    "image": "/images/categories/erkek-bebek.svg",
+    "order": 16
+  }
+]

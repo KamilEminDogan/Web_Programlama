@@ -1,0 +1,167 @@
+[
+  {
+    "id": "str-istanbul-kadikoy",
+    "name": "Kadıköy AVM Mağazası",
+    "city": "İstanbul",
+    "district": "Kadıköy",
+    "address": "Kadıköy AVM, Kat 1, No: 51, Kadıköy/İstanbul",
+    "phone": "0850 000 35 49",
+    "hours": "10:00 - 22:00",
+    "lat": 37.28837078460492,
+    "lng": 32.48718088120222
+  },
+  {
+    "id": "str-istanbul-besiktas",
+    "name": "Beşiktaş AVM Mağazası",
+    "city": "İstanbul",
+    "district": "Beşiktaş",
+    "address": "Beşiktaş AVM, Kat 1, No: 188, Beşiktaş/İstanbul",
+    "phone": "0850 000 57 31",
+    "hours": "10:00 - 22:00",
+    "lat": 37.206091796047986,
+    "lng": 31.033292611129582
+  },
+  {
+    "id": "str-istanbul-bakirkoy",
+    "name": "Bakırköy AVM Mağazası",
+    "city": "İstanbul",
+    "district": "Bakırköy",
+    "address": "Bakırköy AVM, Kat 1, No: 170, Bakırköy/İstanbul",
+    "phone": "0850 000 78 93",
+    "hours": "10:00 - 22:00",
+    "lat": 38.96544126118533,
+    "lng": 28.803627179469913
+  },
+  {
+    "id": "str-istanbul-umraniye",
+    "name": "Ümraniye AVM Mağazası",
+    "city": "İstanbul",
+    "district": "Ümraniye",
+    "address": "Ümraniye AVM, Kat 1, No: 129, Ümraniye/İstanbul",
+    "phone": "0850 000 12 46",
+    "hours": "10:00 - 22:00",
+    "lat": 37.52339090476744,
+    "lng": 31.95464018639177
+  },
+  {
+    "id": "str-istanbul-basaksehir",
+    "name": "Başakşehir AVM Mağazası",
+    "city": "İstanbul",
+    "district": "Başakşehir",
+    "address": "Başakşehir AVM, Kat 1, No: 163, Başakşehir/İstanbul",
+    "phone": "0850 000 84 72",
+    "hours": "10:00 - 22:00",
+    "lat": 39.42242167331278,
+    "lng": 28.232097214087844
+  },
+  {
+    "id": "str-ankara-cankaya",
+    "name": "Çankaya AVM Mağazası",
+    "city": "Ankara",
+    "district": "Çankaya",
+    "address": "Çankaya AVM, Kat 1, No: 77, Çankaya/Ankara",
+    "phone": "0850 000 95 33",
+    "hours": "10:00 - 22:00",
+    "lat": 36.97224474535324,
+    "lng": 29.500437472946942
+  },
+  {
+    "id": "str-ankara-kecioren",
+    "name": "Keçiören AVM Mağazası",
+    "city": "Ankara",
+    "district": "Keçiören",
+    "address": "Keçiören AVM, Kat 1, No: 60, Keçiören/Ankara",
+    "phone": "0850 000 53 62",
+    "hours": "10:00 - 22:00",
+    "lat": 40.674115660600364,
+    "lng": 31.244593817275017
+  },
+  {
+    "id": "str-ankara-yenimahalle",
+    "name": "Yenimahalle AVM Mağazası",
+    "city": "Ankara",
+    "district": "Yenimahalle",
+    "address": "Yenimahalle AVM, Kat 1, No: 79, Yenimahalle/Ankara",
+    "phone": "0850 000 90 63",
+    "hours": "10:00 - 22:00",
+    "lat": 36.43644441408105,
+    "lng": 28.455134925898165
+  },
+  {
+    "id": "str-izmir-konak",
+    "name": "Konak AVM Mağazası",
+    "city": "İzmir",
+    "district": "Konak",
+    "address": "Konak AVM, Kat 1, No: 68, Konak/İzmir",
+    "phone": "0850 000 53 92",
+    "hours": "10:00 - 22:00",
+    "lat": 39.44685437041335,
+    "lng": 27.845310813747346
+  },
+  {
+    "id": "str-izmir-bornova",
+    "name": "Bornova AVM Mağazası",
+    "city": "İzmir",
+    "district": "Bornova",
+    "address": "Bornova AVM, Kat 1, No: 139, Bornova/İzmir",
+    "phone": "0850 000 23 11",
+    "hours": "10:00 - 22:00",
+    "lat": 39.48706026794389,
+    "lng": 30.510797472205013
+  },
+  {
+    "id": "str-izmir-karsiyaka",
+    "name": "Karşıyaka AVM Mağazası",
+    "city": "İzmir",
+    "district": "Karşıyaka",
+    "address": "Karşıyaka AVM, Kat 1, No: 57, Karşıyaka/İzmir",
+    "phone": "0850 000 11 38",
+    "hours": "10:00 - 22:00",
+    "lat": 37.69481572578661,
+    "lng": 29.985621814616024
+  },
+  {
+    "id": "str-bursa-nilufer",
+    "name": "Nilüfer AVM Mağazası",
+    "city": "Bursa",
+    "district": "Nilüfer",
+    "address": "Nilüfer AVM, Kat 1, No: 17, Nilüfer/Bursa",
+    "phone": "0850 000 49 33",
+    "hours": "10:00 - 22:00",
+    "lat": 38.11015424109064,
+    "lng": 32.389635051134974
+  },
+  {
+    "id": "str-bursa-osmangazi",
+    "name": "Osmangazi AVM Mağazası",
+    "city": "Bursa",
+    "district": "Osmangazi",
+    "address": "Osmangazi AVM, Kat 1, No: 194, Osmangazi/Bursa",
+    "phone": "0850 000 57 38",
+    "hours": "10:00 - 22:00",
+    "lat": 39.096241970779374,
+    "lng": 30.354810509830713
+  },
+  {
+    "id": "str-antalya-muratpasa",
+    "name": "Muratpaşa AVM Mağazası",
+    "city": "Antalya",
+    "district": "Muratpaşa",
+    "address": "Muratpaşa AVM, Kat 1, No: 55, Muratpaşa/Antalya",
+    "phone": "0850 000 50 80",
+    "hours": "10:00 - 22:00",
+    "lat": 37.23548380797729,
+    "lng": 29.23728680703789
+  },
+  {
+    "id": "str-antalya-konyaalti",
+    "name": "Konyaaltı AVM Mağazası",
+    "city": "Antalya",
+    "district": "Konyaaltı",
+    "address": "Konyaaltı AVM, Kat 1, No: 200, Konyaaltı/Antalya",
+    "phone": "0850 000 16 70",
+    "hours": "10:00 - 22:00",
+    "lat": 36.79796609003097,
+    "lng": 30.6846850826405
+  }
+]

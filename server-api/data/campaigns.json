@@ -1,0 +1,77 @@
+[
+  {
+    "id": "camp-1",
+    "slug": "sezon-sonu-indirimi",
+    "title": "Sezon Sonu İndirimi",
+    "badge": "%50'ye varan indirim",
+    "description": "Seçili ürünlerde sepette ek indirim.",
+    "image": "/images/campaigns/sezon-sonu-indirimi.svg",
+    "startsAt": "2026-12-01T00:00:00.000Z",
+    "endsAt": "2027-01-31T23:59:59.000Z",
+    "conditions": [
+      "Kampanya stoklarla sınırlıdır.",
+      "Diğer kampanyalarla birleştirilemez.",
+      "Mağaza ve online alışverişlerde geçerlidir."
+    ]
+  },
+  {
+    "id": "camp-2",
+    "slug": "2-al-1-ode",
+    "title": "2 Al 1 Öde",
+    "badge": "2 Al 1 Öde",
+    "description": "Kampanyalı tişörtlerde ikinci ürün bedava.",
+    "image": "/images/campaigns/2-al-1-ode.svg",
+    "startsAt": "2026-12-01T00:00:00.000Z",
+    "endsAt": "2027-01-31T23:59:59.000Z",
+    "conditions": [
+      "Kampanya stoklarla sınırlıdır.",
+      "Diğer kampanyalarla birleştirilemez.",
+      "Mağaza ve online alışverişlerde geçerlidir."
+    ]
+  },
+  {
+    "id": "camp-3",
+    "slug": "yeni-sezon",
+    "title": "Yeni Sezon",
+    "badge": "Yeni",
+    "description": "Bu haftanın yeni gelenleri.",
+    "image": "/images/campaigns/yeni-sezon.svg",
+    "startsAt": "2026-12-01T00:00:00.000Z",
+    "endsAt": "2027-01-31T23:59:59.000Z",
+    "conditions": [
+      "Kampanya stoklarla sınırlıdır.",
+      "Diğer kampanyalarla birleştirilemez.",
+      "Mağaza ve online alışverişlerde geçerlidir."
+    ]
+  },
+  {
+    "id": "camp-4",
+    "slug": "kis-firsatlari",
+    "title": "Kış Fırsatları",
+    "badge": "%30 indirim",
+    "description": "Mont ve kabanlarda özel fiyatlar.",
+    "image": "/images/campaigns/kis-firsatlari.svg",
+    "startsAt": "2026-12-01T00:00:00.000Z",
+    "endsAt": "2027-01-31T23:59:59.000Z",
+    "conditions": [
+      "Kampanya stoklarla sınırlıdır.",
+      "Diğer kampanyalarla birleştirilemez.",
+      "Mağaza ve online alışverişlerde geçerlidir."
+    ]
+  },
+  {
+    "id": "camp-5",
+    "slug": "okula-donus",
+    "title": "Okula Dönüş",
+    "badge": "%25 indirim",
+    "description": "Çocuk koleksiyonunda okul alışverişi.",
+    "image": "/images/campaigns/okula-donus.svg",
+    "startsAt": "2026-12-01T00:00:00.000Z",
+    "endsAt": "2027-01-31T23:59:59.000Z",
+    "conditions": [
+      "Kampanya stoklarla sınırlıdır.",
+      "Diğer kampanyalarla birleştirilemez.",
+      "Mağaza ve online alışverişlerde geçerlidir."
+    ]
+  }
+]

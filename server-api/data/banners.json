@@ -1,0 +1,96 @@
+[
+  {
+    "id": "ban-1",
+    "order": 0,
+    "image": "/images/banners/ban-1.svg",
+    "mobileImage": "/images/banners/ban-1-m.svg",
+    "placement": "home-hero",
+    "title": "Yeni Sezon",
+    "subtitle": "Kış koleksiyonu mağazalarda",
+    "link": "/kampanyalar/yeni-sezon"
+  },
+  {
+    "id": "ban-2",
+    "order": 1,
+    "image": "/images/banners/ban-2.svg",
+    "mobileImage": "/images/banners/ban-2-m.svg",
+    "placement": "home-hero",
+    "title": "Sezon Sonu İndirimi",
+    "subtitle": "%50'ye varan indirim",
+    "link": "/kampanyalar/sezon-sonu-indirimi"
+  },
+  {
+    "id": "ban-3",
+    "order": 2,
+    "image": "/images/banners/ban-3.svg",
+    "mobileImage": "/images/banners/ban-3-m.svg",
+    "placement": "home-hero",
+    "title": "Kış Fırsatları",
+    "subtitle": "Mont ve kabanlar",
+    "link": "/kampanyalar/kis-firsatlari"
+  },
+  {
+    "id": "ban-4",
+    "order": 3,
+    "image": "/images/banners/ban-4.svg",
+    "mobileImage": "/images/banners/ban-4-m.svg",
+    "placement": "home-grid",
+    "title": "Kadın Elbise",
+    "link": "/kategori/kadin/kadin-elbise"
+  },
+  {
+    "id": "ban-5",
+    "order": 4,
+    "image": "/images/banners/ban-5.svg",
+    "mobileImage": "/images/banners/ban-5-m.svg",
+    "placement": "home-grid",
+    "title": "Kadın Dış Giyim",
+    "link": "/kategori/kadin/kadin-dis-giyim"
+  },
+  {
+    "id": "ban-6",
+    "order": 5,
+    "image": "/images/banners/ban-6.svg",
+    "mobileImage": "/images/banners/ban-6-m.svg",
+    "placement": "home-grid",
+    "title": "Kadın Jean",
+    "link": "/kategori/kadin/kadin-jean"
+  },
+  {
+    "id": "ban-7",
+    "order": 6,
+    "image": "/images/banners/ban-7.svg",
+    "mobileImage": "/images/banners/ban-7-m.svg",
+    "placement": "home-grid",
+    "title": "Erkek Tişört",
+    "link": "/kategori/erkek/erkek-tisort"
+  },
+  {
+    "id": "ban-8",
+    "order": 7,
+    "image": "/images/banners/ban-8.svg",
+    "mobileImage": "/images/banners/ban-8-m.svg",
+    "placement": "home-grid",
+    "title": "Tesettür Giyim",
+    "link": "/kategori/kadin/kadin-tesettur-giyim"
+  },
+  {
+    "id": "ban-9",
+    "order": 8,
+    "image": "/images/banners/ban-9.svg",
+    "mobileImage": "/images/banners/ban-9-m.svg",
+    "placement": "home-grid",
+    "title": "Çocuk",
+    "link": "/kategori/cocuk"
+  },
+  {
+    "id": "ban-10",
+    "order": 9,
+    "image": "/images/banners/ban-10.svg",
+    "mobileImage": "/images/banners/ban-10-m.svg",
+    "placement": "home-drop",
+    "title": "Yeni Ne Var Bu Hafta?",
+    "subtitle": "Aşağı kaydırın",
+    "link": "/kampanyalar/yeni-sezon"
+  }
+]

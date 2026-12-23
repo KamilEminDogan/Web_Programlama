@@ -1,0 +1,66 @@
+[
+  {
+    "id": "col-1",
+    "slug": "dfit",
+    "name": "DFit Spor",
+    "description": "Antrenman ve günlük spor için performans koleksiyonu.",
+    "logoText": "DFIT SPOR",
+    "bannerImage": "/images/collections/dfit.svg"
+  },
+  {
+    "id": "col-2",
+    "slug": "basic",
+    "name": "Basic",
+    "description": "Her gardırobun temel parçaları.",
+    "logoText": "BASIC",
+    "bannerImage": "/images/collections/basic.svg"
+  },
+  {
+    "id": "col-3",
+    "slug": "denim-studio",
+    "name": "Denim Studio",
+    "description": "Farklı kesimlerde jean ve denim parçalar.",
+    "logoText": "DENIM STUDIO",
+    "bannerImage": "/images/collections/denim-studio.svg"
+  },
+  {
+    "id": "col-4",
+    "slug": "premium-line",
+    "name": "Premium Line",
+    "description": "Özel kumaşlar ve detaylı işçilik.",
+    "logoText": "PREMIUM LINE",
+    "bannerImage": "/images/collections/premium-line.svg"
+  },
+  {
+    "id": "col-5",
+    "slug": "ofis-stili",
+    "name": "Ofis Stili",
+    "description": "Şık ve rahat iş kombinleri.",
+    "logoText": "OFIS STILI",
+    "bannerImage": "/images/collections/ofis-stili.svg"
+  },
+  {
+    "id": "col-6",
+    "slug": "modest",
+    "name": "Modest",
+    "description": "Tesettür ve uzun kesim modeller.",
+    "logoText": "MODEST",
+    "bannerImage": "/images/collections/modest.svg"
+  },
+  {
+    "id": "col-7",
+    "slug": "kids-club",
+    "name": "Kids Club",
+    "description": "Çocuklar için eğlenceli ve rahat parçalar.",
+    "logoText": "KIDS CLUB",
+    "bannerImage": "/images/collections/kids-club.svg"
+  },
+  {
+    "id": "col-8",
+    "slug": "kis-koleksiyonu",
+    "name": "Kış Koleksiyonu",
+    "description": "Soğuk günler için mont, kaban ve triko.",
+    "logoText": "KIŞ KOLEKSIYONU",
+    "bannerImage": "/images/collections/kis-koleksiyonu.svg"
+  }
+]
