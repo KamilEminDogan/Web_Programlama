@@ -48,7 +48,7 @@ function sortProducts(list: Product[], sort: SortOption): Product[] {
 
 /**
  * GET /api/products
- * Filtre: category, collection, campaign, q, color, size, minPrice, maxPrice, onSale
+ * Filtre: ids, category, collection, campaign, q, color, size, minPrice, maxPrice, onSale
  * Sıralama: sort=recommended|newest|price-asc|price-desc|best-seller
  * Sayfalama: page (1..), limit (1..60)
  * Yanıtın meta alanında ayrıca filtre panelinin seçenekleri döner (facets).
@@ -66,6 +66,8 @@ productsRouter.get('/', (req, res) => {
   const sort = sortParam as SortOption
 
   let list = db.products
+  const ids = qStr(req, 'ids')?.split(',')
+  if (ids) list = list.filter((p) => ids.includes(p.id))
   const category = qStr(req, 'category')
   if (category) {
     if (!db.categories.some((c) => c.slug === category)) return fail(res, 'NOT_FOUND', 'Kategori bulunamadı.')
