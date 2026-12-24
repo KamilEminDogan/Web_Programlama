@@ -44,6 +44,7 @@ export type SortOption = 'recommended' | 'newest' | 'price-asc' | 'price-desc' |
 
 /** GET /api/products sorgu parametreleri. */
 export interface ProductQuery {
+  ids?: string // virgülle ayrılmış ürün id'leri (favoriler)
   category?: string
   collection?: string
   campaign?: string

@@ -37,6 +37,12 @@ export interface Review {
   createdAt: string
 }
 
+/** useAuth işlemlerinin sonucu. ok=true iken message varsa uyarıdır. */
+export interface AuthResult {
+  ok: boolean
+  message?: string
+}
+
 export interface LoginForm {
   email: string
   password: string
