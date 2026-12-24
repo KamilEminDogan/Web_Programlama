@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const { logout } = useAuth()
+
 const links = [
   { label: 'Profilim', to: '/hesabim' },
   { label: 'Siparişlerim', to: '/hesabim/siparislerim' },
@@ -20,6 +22,7 @@ const links = [
     >
       {{ l.label }}
     </NuxtLink>
+    <button type="button" class="account-nav__link account-nav__logout" @click="logout">Çıkış Yap</button>
   </nav>
 </template>
 
@@ -33,6 +36,12 @@ const links = [
   padding: var(--space-2) var(--space-3);
   white-space: nowrap;
   border-bottom: 2px solid transparent;
+}
+.account-nav__logout {
+  border-width: 0;
+  background: none;
+  color: var(--color-sale);
+  text-align: left;
 }
 .account-nav__link--active {
   border-color: var(--color-primary);
