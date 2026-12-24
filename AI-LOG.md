@@ -92,6 +92,27 @@ Her kayıtta: tarih, araç, istem (prompt) özeti, üretilen çıktı, değerlen
 - **Değerlendirmem:** _…_
 - **Elle düzeltmeler:** _…_
 
+## 7 — 2026-12-24 · Giriş, kayıt ve Firebase eşlemesi
+- **Araç:** Claude (Opus 5.6)
+- **İstem:** "Devam edelim": giriş, kayıt, şifre sıfırlama ve Firebase bağlantısı.
+- **Çıktı:** `useAuth`, `useCloudSync`, `utils/validation.ts`, `utils/cart.ts`; LoginForm, RegisterForm, PasswordResetForm, PasswordField; çıkış düğmesi. Üyelik ekranlarının tasarımı özgündür, hedef siteden alınmadı.
+- **Tasarım kararı:** Misafir sepeti girişte hesaptakiyle birleşir; aynı üründe büyük adet kalır (toplansaydı tekrar girişte adet şişerdi).
+- **Testte yakalanan hatalar:**
+  - Favoriler hidrasyondan önce yüklenince kalp ikonu boş kalıyordu → yükleme `onNuxtReady` sonrasına alındı.
+  - `?redirect=//baska-site.com` dış adres sayılmıyordu → `safeRedirect` eklendi.
+- **Doğrulama:** typecheck, build, `lint:layers`; tarayıcı testleri. Firebase Auth yanıtları taklit edildi; gerçek Firebase projesi ve Firestore ile henüz denenmedi.
+- **Değerlendirmem:** _…_
+- **Elle düzeltmeler:** _…_
+
+## 8 — 2026-12-25 · Favoriler kayboluyor hatası
+- **Araç:** Claude (Opus 5.6)
+- **İstem:** "Hesaba giriş çıkış yapınca sepettekiler duruyor ama favoriler siliniyor." (Hatayı gerçek Firebase ile denerken öğrenci buldu.)
+- **Bulgular:** Favorilerim sayfası henüz yer tutucuydu, kayıtlı favorileri göstermiyordu. Ayrıca kayıt 500 ms geciktirildiği için hemen çıkış/yenileme yapılınca son değişiklik kaybolabiliyordu.
+- **Çözüm:** Favorilerim sayfası yazıldı (`/api/products?ids=`); çıkıştan önce bekleyen kayıt tamamlanıyor (`flush`), kaydedilmemiş değişiklik yenilemede korunuyor.
+- **Doğrulama:** Taklit Firestore ile giriş/çıkış/yenileme testleri.
+- **Değerlendirmem:** _…_
+- **Elle düzeltmeler:** _…_
+
 <!-- Yeni kayıtları bu şablonla ekleyin:
 ## N — YYYY-AA-GG · Başlık
 - **Araç:**

@@ -110,10 +110,10 @@ Diğer komutlar:
 | Katman | Adet | Bileşenler |
 |---|---|---|
 | Atom | 18 | Badge, Button, Checkbox, ColorSwatch, Divider, Icon, IconButton, Input, Logo, Price, Radio, Rating, Select, SizeChip, Skeleton, Spinner, Tag, Textarea |
-| Molecule | 15 | Accordion, Breadcrumb, CartItem, ColorPicker, Drawer, EmptyState, FavoriteToggle, FormField, Modal, Pagination, ProductPrice, QuantitySelector, RatingSummary, SearchBar, SizePicker |
-| Organism | 19 | AccountNav, CheckoutSteps, FilterPanel, Footer, Header, MenuDrawer, MiniCart, PageStub (geçici), ProductCard, ProductCarousel, ProductGallery, ProductGrid, ProductListing, ProductPurchase, ProductReviews, QuickAddModal, SearchBox, SizeGuideModal, ToastStack |
+| Molecule | 16 | Accordion, Breadcrumb, CartItem, ColorPicker, Drawer, EmptyState, FavoriteToggle, FormField, Modal, Pagination, PasswordField, ProductPrice, QuantitySelector, RatingSummary, SearchBar, SizePicker |
+| Organism | 22 | AccountNav, CheckoutSteps, FilterPanel, Footer, Header, LoginForm, MenuDrawer, MiniCart, PageStub (geçici), PasswordResetForm, ProductCard, ProductCarousel, ProductGallery, ProductGrid, ProductListing, ProductPurchase, ProductReviews, QuickAddModal, RegisterForm, SearchBox, SizeGuideModal, ToastStack |
 
-Composable'lar (6): `useCart`, `useToast`, `useDebounce`, `useMediaUrl`, `useProductFilters`, `useProductList`.
+Composable'lar (8): `useAuth`, `useCloudSync`, `useCart`, `useToast`, `useDebounce`, `useMediaUrl`, `useProductFilters`, `useProductList`.
 
 ### Filtreleme nasıl çalışır?
 Tek doğruluk kaynağı URL'dir: `/kategori/kadin?renk=siyah,mavi&beden=M&fiyat=250-500&sort=price-asc&page=2`.
@@ -144,7 +144,7 @@ Hepsi `GET`. Başarılı yanıt: `{ data, meta? }`. Hata: `{ error: { code, mess
 | Uç | Parametreler |
 |---|---|
 | `/api/health` | — |
-| `/api/products` | `category, collection, campaign, q, color, size, minPrice, maxPrice, onSale, sort, page, limit` → `meta.facets` ile filtre seçenekleri |
+| `/api/products` | `ids, category, collection, campaign, q, color, size, minPrice, maxPrice, onSale, sort, page, limit` → `meta.facets` ile filtre seçenekleri |
 | `/api/products/:slug` | — |
 | `/api/products/:slug/similar` | `limit` |
 | `/api/categories` | — (ağaç) |
@@ -168,7 +168,8 @@ Hepsi `GET`. Başarılı yanıt: `{ data, meta? }`. Hata: `{ error: { code, mess
 
 ## Bilinen eksikler (iskelet aşaması)
 - Hazır olanlar: ana sayfa, kategori / arama / indirim / koleksiyon / kampanya listeleri (filtre + sıralama + sayfalama), kampanyalar, mağazalar, ürün detay (galeri, renk/beden, sepete ekle, beden tablosu, benzer ürünler, JSON-LD), header/mega menü/arama, mini sepet, mobil menü.
-- Yer tutucu kalanlar: sepet sayfası, ödeme adımları, giriş/kayıt, hesap sayfaları, statik bilgi sayfaları.
+- Yer tutucu kalanlar: sepet sayfası, ödeme adımları, hesap sayfaları, statik bilgi sayfaları.
 - Ürün yorumları Firebase ile gelecek (şimdilik yalnızca puan özeti).
-- Firebase giriş/kayıt, Firestore senkronizasyonu ve ödeme akışı henüz bağlanmadı. Favoriler şimdilik yalnızca bellekte.
+- Giriş, kayıt, şifre sıfırlama ve sepet/favori eşlemesi yazıldı (`useAuth`, `useCloudSync`); gerçek Firebase projesiyle denenmesi gerekiyor.
+- Ödeme akışı henüz yok.
 - Görsel tasarım belirteçleri (`assets/css/main.css`) hedef siteye göre ince ayar bekliyor.
