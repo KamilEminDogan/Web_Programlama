@@ -1,8 +1,13 @@
 <script setup lang="ts">
-// SSG · İletişim formu (form gönderimi istemci tarafında simüle edilir)
-usePageSeo('İletişim', 'Bize ulaşın: iletişim formu ve müşteri hizmetleri.')
+// SSG · sayfa statiktir, form tarayıcıda çalışır
+definePageMeta({ layout: 'info' })
+usePageSeo('İletişim', 'Sorularınız için iletişim formu ve mağaza bilgileri.')
 </script>
 
 <template>
-  <OrganismPageStub title="İletişim" render="SSG" />
+  <div>
+    <h1>İletişim</h1>
+    <p>Siparişiniz veya ürünlerimiz hakkında bize yazın. Yüz yüze görüşmek isterseniz <NuxtLink to="/magazalar"><u>mağazalarımızın</u></NuxtLink> adres ve saatlerine bakın.</p>
+    <OrganismContactForm />
+  </div>
 </template>
