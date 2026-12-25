@@ -8,8 +8,7 @@ const done = () => navigateTo(safeRedirect(route.query.redirect), { replace: tru
 
 <template>
   <div>
-    <h1>Tekrar hoş geldiniz</h1>
+    <h1 class="visually-hidden">Tekrar hoş geldiniz</h1>
     <OrganismLoginForm @success="done" />
-    <p>Hesabınız yok mu? <NuxtLink :to="{ path: '/uye-ol', query: route.query }"><u>Üye olun</u></NuxtLink></p>
   </div>
 </template>

@@ -24,7 +24,7 @@ function goHome(): void {
       <p class="error__text">
         {{ is404 ? 'Sayfa kaldırılmış ya da adresi değişmiş olabilir.' : 'Lütfen biraz sonra tekrar deneyin.' }}
       </p>
-      <button class="error__btn" type="button" @click="goHome">Alışverişe devam et</button>
+      <AtomButton @click="goHome">Alışverişe devam et</AtomButton>
     </section>
   </NuxtLayout>
 </template>
@@ -35,18 +35,14 @@ function goHome(): void {
   text-align: center;
 }
 .error__code {
-  font-size: 64px;
-  font-weight: 700;
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: 120px;
+  font-weight: 300;
+  line-height: 1;
   margin: 0;
 }
 .error__text {
   color: var(--color-text-muted);
-}
-.error__btn {
-  margin-top: var(--space-6);
-  padding: var(--space-3) var(--space-8);
-  border: 0;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
 }
 </style>
