@@ -30,8 +30,8 @@ withDefaults(defineProps<{ disabled?: boolean; invalid?: boolean }>(), { disable
   flex-shrink: 0;
   width: 18px;
   height: 18px;
-  border: 1px solid var(--color-text-muted);
-  background: var(--color-bg);
+  border: 1px solid #c9c8cd;
+  background: #f5f5f6;
 }
 .checkbox__input:checked + .checkbox__box {
   background: var(--color-primary)

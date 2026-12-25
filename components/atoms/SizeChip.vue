@@ -24,7 +24,9 @@ const emit = defineEmits<{ select: [] }>()
 .size-chip {
   min-width: 48px;
   height: 40px;
-  padding: 0 var(--space-2);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius);
+  color: var(--color-text);
   border: 1px solid var(--color-border);
   background: var(--color-bg);
   font-size: var(--fs-sm);

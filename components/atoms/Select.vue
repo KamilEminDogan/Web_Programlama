@@ -26,6 +26,7 @@ withDefaults(defineProps<{ options: SelectOption[]; placeholder?: string; invali
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
     right 8px center / 16px no-repeat;
   appearance: none;
+  color: inherit;
   font: inherit;
   font-size: var(--fs-sm);
   cursor: pointer;

@@ -13,7 +13,7 @@ withDefaults(defineProps<{ value: number; variant?: 'current' | 'old' | 'sale'; 
 
 <style scoped>
 .price {
-  font-weight: var(--fw-medium);
+  font-weight: 500;
   white-space: nowrap;
 }
 .price--sm {
@@ -30,6 +30,8 @@ withDefaults(defineProps<{ value: number; variant?: 'current' | 'old' | 'sale'; 
   color: var(--color-text-muted);
 }
 .price--sale {
-  color: var(--color-sale);
+  padding: 1px 3px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 </style>

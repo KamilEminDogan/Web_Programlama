@@ -1,16 +1,15 @@
 <script setup lang="ts">
-// Renk kutusu. shape="square": ürün detaydaki kare renk seçici (hedef sitedeki gibi),
-// shape="circle": kart ve filtrelerdeki küçük renk noktası.
+// Renk kutusu: ürün detayında seçici (md), kartta bilgi amaçlı küçük kutu (xs).
 withDefaults(
   defineProps<{
     hex: string
     name: string
     selected?: boolean
-    size?: 'xs' | 'sm' | 'md'
     shape?: 'circle' | 'square'
+    size?: 'xs' | 'sm' | 'md'
     interactive?: boolean
   }>(),
-  { selected: false, size: 'md', shape: 'circle', interactive: true },
+  { selected: false, shape: 'square', size: 'md', interactive: true },
 )
 const emit = defineEmits<{ select: [] }>()
 </script>

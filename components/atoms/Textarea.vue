@@ -19,6 +19,7 @@ withDefaults(defineProps<{ rows?: number; invalid?: boolean }>(), { rows: 4, inv
   padding: var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
+  color: inherit;
   font: inherit;
   resize: vertical;
   outline: none;

@@ -31,6 +31,7 @@ withDefaults(
   border-radius: var(--radius);
   background: var(--color-bg);
   color: var(--color-text);
+  font-family: inherit;
   font-size: var(--fs-md);
   outline: none;
   transition: border-color 0.15s;

@@ -12,12 +12,11 @@ withDefaults(defineProps<{ variant?: 'sale' | 'new' | 'dark' | 'light' | 'count'
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 20px;
-  padding: 0 6px;
+  height: 24px;
+  padding: 0 10px;
   font-size: var(--fs-xs);
   font-weight: var(--fw-regular);
   line-height: 1;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 .badge--sale {
