@@ -11,7 +11,7 @@ export interface Toast {
 
 export type ModalName = 'login' | 'address' | 'quick-view' | 'size-guide' | null
 
-export type DrawerName = 'mini-cart' | 'menu' | 'filters' | 'size-select' | 'product-info' | null
+export type DrawerName = 'mini-cart' | 'menu' | 'filters' | 'search' | 'product-info' | null
 
 export type IconName =
   | 'search'
@@ -33,6 +33,9 @@ export type IconName =
   | 'truck'
   | 'store'
   | 'info'
+  | 'star'
+  | 'pin'
+  | 'edit'
 
 export interface SelectOption {
   value: string
@@ -42,6 +45,9 @@ export interface SelectOption {
 
 /** Ürün ızgarası görünümü (listeleme sayfasındaki "GÖRÜNÜM 1 2 3"). */
 export type GridView = 'editorial' | 2 | 4
+
+/** Ürün detayındaki bilgi panelinin bölümleri. */
+export type ProductInfoKey = 'bilgi' | 'degerlendirme' | 'odeme' | 'teslimat'
 
 export interface BreadcrumbItem {
   label: string
@@ -58,9 +64,6 @@ export interface SizeTable {
   columns: string[]
   rows: string[][]
 }
-
-/** Ürün detayındaki bilgi panelinin bölümleri. */
-export type ProductInfoKey = 'bilgi' | 'degerlendirme' | 'odeme' | 'teslimat'
 
 /** URL sorgusundaki tek bir değer (vue-router biçimi). */
 export type QueryValue = string | null | Array<string | null> | undefined

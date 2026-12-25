@@ -91,7 +91,7 @@ function goToPage(p: number): void {
 
     <MoleculePagination v-if="list && !failed" :page="list.meta.page" :total-pages="list.meta.totalPages" @update:page="goToPage" />
 
-    <MoleculeDrawer :open="filtersOpen" side="right" width="520px" title="Filtreler" @close="ui.closeDrawer()">
+    <MoleculeDrawer :open="filtersOpen" side="right" width="480px" title="Filtreler" @close="ui.closeDrawer()">
       <template #head>
         <button type="button" class="listing__clear" @click="clearFilters">Filtreleri Temizle</button>
       </template>
@@ -109,7 +109,8 @@ function goToPage(p: number): void {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-4) 0 var(--space-6);
+  height: 16px;
+  margin: 24px 0;
   text-transform: uppercase;
 }
 .listing__title {
@@ -120,13 +121,13 @@ function goToPage(p: number): void {
 .listing__tools {
   display: flex;
   align-items: center;
-  gap: var(--space-6);
+  gap: 12px;
   font-size: var(--fs-sm);
 }
 .listing__views {
   display: none;
   align-items: center;
-  gap: var(--space-2);
+  gap: 0;
 }
 .listing__view,
 .listing__filters-btn,
@@ -139,14 +140,18 @@ function goToPage(p: number): void {
   font-weight: var(--fw-light);
   text-transform: uppercase;
 }
+.listing__view {
+  width: 18px;
+}
 .listing__view--active {
-  font-weight: 600;
+  font-weight: 700;
 }
 .listing__filters-btn {
   font-weight: var(--fw-regular);
 }
 .listing__clear {
-  font-weight: var(--fw-regular);
+  font-size: 14px;
+  font-weight: 400;
 }
 @media (min-width: 768px) {
   .listing__views {

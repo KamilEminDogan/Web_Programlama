@@ -1,19 +1,17 @@
 <script setup lang="ts">
-// Filtre paneli (sağdan açılan çekmecenin içi) — hedef sitedeki düzen:
-// solda bölüm adı (SIRALA, BEDEN, RENK…), sağda seçenekler; uzun listelerde "+ DAHA FAZLA GÖSTER".
-// Seçimler önce taslakta tutulur, "UYGULA" ile URL'ye yazılır (apply() dışarı açılır).
-import type { ProductFacets, ProductFilterState, SortOption } from '~/types'
+// Filtre çekmecesi içeriği: sırala, beden, renk, fiyat, fırsat. Seçimler taslakta tutulur, "UYGULA" ile URL'ye yazılır.
+import type { ProductFacets, ProductFilterState, SelectOption, SortOption } from '~/types'
 
 const props = withDefaults(defineProps<{ facets: ProductFacets; hideOnSale?: boolean }>(), { hideOnSale: false })
 
 const filters = useProductFilters()
 
-const SORT_OPTIONS: Array<{ value: SortOption; label: string }> = [
+const SORT_OPTIONS: Array<SelectOption & { value: SortOption }> = [
   { value: 'recommended', label: 'Önerilen' },
-  { value: 'newest', label: 'Yeni Gelenler' },
-  { value: 'best-seller', label: 'Çok Satanlar' },
-  { value: 'price-desc', label: 'Fiyat (Azalan)' },
-  { value: 'price-asc', label: 'Fiyat (Artan)' },
+  { value: 'newest', label: 'Yeni gelenler' },
+  { value: 'best-seller', label: 'Çok satanlar' },
+  { value: 'price-desc', label: 'Fiyat (azalan)' },
+  { value: 'price-asc', label: 'Fiyat (artan)' },
 ]
 const PREVIEW = 5
 
@@ -59,19 +57,17 @@ defineExpose({ apply })
 
 <template>
   <div class="fp">
-    <section class="fp__row">
+    <section class="fp__row fp__row--sort">
       <h3 class="fp__label">Sırala</h3>
       <div class="fp__options">
-        <AtomRadio v-for="o in SORT_OPTIONS" :key="o.value" v-model="sortModel" name="sirala" :value="o.value">
-          {{ o.label }}
-        </AtomRadio>
+        <AtomRadio v-for="o in SORT_OPTIONS" :key="o.value" v-model="sortModel" name="sirala" :value="o.value">{{ o.label }}</AtomRadio>
       </div>
     </section>
 
     <section v-if="facets.sizes.length" class="fp__row">
       <h3 class="fp__label">Beden</h3>
       <div class="fp__options">
-        <AtomCheckbox v-for="s in sizes" :key="s" :model-value="draft.sizes.includes(s)" @update:model-value="toggle(draft.sizes, s)">
+        <AtomCheckbox v-for="s in sizes" :key="s" class="text-normal" :model-value="draft.sizes.includes(s)" @update:model-value="toggle(draft.sizes, s)">
           {{ s }}
         </AtomCheckbox>
         <button v-if="facets.sizes.length > PREVIEW" type="button" class="fp__more" @click="showAll.sizes = !showAll.sizes">
@@ -86,6 +82,7 @@ defineExpose({ apply })
         <AtomCheckbox
           v-for="c in colors"
           :key="c.code"
+          class="text-normal"
           :model-value="draft.colors.includes(c.code)"
           @update:model-value="toggle(draft.colors, c.code)"
         >
@@ -108,7 +105,7 @@ defineExpose({ apply })
     <section v-if="!hideOnSale" class="fp__row">
       <h3 class="fp__label">Fırsatlar</h3>
       <div class="fp__options">
-        <AtomCheckbox v-model="draft.onSale">İndirimli ürünler</AtomCheckbox>
+        <AtomCheckbox v-model="draft.onSale" class="text-normal">İndirimli ürünler</AtomCheckbox>
       </div>
     </section>
   </div>
@@ -116,37 +113,48 @@ defineExpose({ apply })
 
 <style scoped>
 .fp {
-  text-transform: uppercase;
+  padding-top: 32px;
 }
 .fp__row {
   display: grid;
-  grid-template-columns: 110px 1fr;
-  gap: var(--space-4);
-  padding: var(--space-6) 0;
-}
-.fp__row + .fp__row {
-  border-top: 1px solid var(--color-border);
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 50px;
 }
 .fp__label {
   margin: 0;
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-regular);
+  font-size: 12px;
+  font-weight: 300;
+  text-align: center;
 }
 .fp__options {
   display: grid;
-  gap: var(--space-3);
+  gap: 12px;
   justify-items: start;
 }
-.fp__options :deep(.checkbox),
+.fp__options :deep(.checkbox) {
+  align-items: center;
+  line-height: 17px;
+}
+.fp__options :deep(.checkbox__box),
+.fp__options :deep(.radio__dot) {
+  width: 16px;
+  height: 16px;
+}
 .fp__options :deep(.radio) {
-  font-size: var(--fs-xs);
+  line-height: 16px;
+}
+.fp__row--sort .fp__options {
+  gap: 8px;
+}
+.fp__row--sort :deep(.radio) {
+  font-size: 10px;
 }
 .fp__more {
+  padding: 0;
   border: 0;
   background: none;
-  padding: 0;
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-regular);
-  text-transform: uppercase;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 400;
 }
 </style>
