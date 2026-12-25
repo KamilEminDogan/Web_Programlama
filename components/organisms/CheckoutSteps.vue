@@ -40,11 +40,16 @@ const currentIndex = computed(() => steps.findIndex((s) => route.path.endsWith(`
   color: var(--color-text);
   font-weight: 600;
 }
+.steps__item--active .steps__num {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-primary);
+}
 .steps__num {
   display: inline-grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   border: 1px solid currentColor;
   border-radius: 50%;
   margin-right: var(--space-1);

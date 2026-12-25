@@ -14,8 +14,7 @@ useSeoMeta({ title: 'Ödeme', robots: 'noindex' })
       <NuxtPage />
     </div>
     <aside class="checkout__summary">
-      <!-- OrganismCheckoutSummary sonraki adımda -->
-      <p>Sipariş özeti</p>
+      <OrganismCheckoutSummary />
     </aside>
   </div>
 </template>
@@ -23,11 +22,12 @@ useSeoMeta({ title: 'Ödeme', robots: 'noindex' })
 <style scoped>
 .checkout {
   display: grid;
-  gap: var(--space-6);
+  align-items: start;
+  gap: var(--space-8);
 }
 @media (min-width: 1024px) {
   .checkout {
-    grid-template-columns: 1fr 360px;
+    grid-template-columns: 1fr 400px;
   }
 }
 </style>
