@@ -1,101 +1,55 @@
-# Görseller — Nereye, Ne Koyulur?
+# Görseller ve Kaynakları
 
-Sitenin ürün fotoğrafları ve gerçek logosu **kullanılmaz** (proje gereksinimi). Görseller ücretsiz lisanslı stok fotoğraflardan
-(ör. Unsplash, Pexels) ya da yapay zekayla üretilir. Hangi görseli nereden aldığınızı en alttaki tabloya yazın.
+Hedef sitenin (defacto.com.tr) fotoğrafları ve logosu kullanılmadı. Projede iki tür görsel var:
 
-Bir görsel eksikse site bozulmaz; o görselin yerine otomatik bir renkli yer tutucu çıkar.
+1. **Fotoğraflar (31 adet):** Pexels'ten, Pexels Lisansı ile (ücretsiz kullanım, atıf zorunlu değil; yine de aşağıda verildi).
+   Fotoğraflar kırpılıp küçültüldü ve WebP olarak `server-api/public/images/` altına kondu.
+2. **Çizimler:** Fotoğrafı olmayan ürünler için projeye özel SVG kıyafet çizimleri. `server-api/src/lib/drawings.ts` renk ve kıyafet türüne göre üretir.
 
-## Nasıl eklenir?
-1. Fotoğrafı aşağıdaki tablodaki **klasöre**, tablodaki **adla** koyun. Uzantı `.webp`, `.jpg`, `.jpeg`, `.png` olabilir.
-2. `npm run seed` çalıştırın. Çıktıda kaç görselin bulunduğu yazar.
-3. `npm run api` sunucusunu yeniden başlatın.
-
-> Fotoğraf eklemek ürün verisini (isim, fiyat, stok) değiştirmez; yalnızca görsel yolları güncellenir.
-
-## Önerilen boyutlar
-| Tür | Oran | Önerilen boyut | Dosya boyutu |
-|---|---|---|---|
-| Ürün | 2:3 dikey | 1200 × 1800 | ≤ 300 KB |
-| Ana sayfa tam genişlik | 16:7 yatay | 1920 × 840 | ≤ 400 KB |
-| Ana sayfa mobil / ikili satır | 3:4 dikey | 900 × 1200 | ≤ 250 KB |
-| Koleksiyon / kampanya | 16:7 yatay | 1600 × 700 | ≤ 300 KB |
-
-Görseller kutuya sığacak şekilde kırpılır (`object-fit: cover`), oran birebir tutmasa da olur. WebP önerilir.
-
-## 1. Ürün fotoğrafları (en önemli kısım)
-Her kategori için bir **fotoğraf havuzu** vardır. O kategorideki ürünler fotoğrafları havuzdan paylaşır.
-Kategori başına **en az 3, ideal 6** fotoğraf yeterlidir.
-
-Klasör: `server-api/public/images/urunler/<kategori>/`
-
-Dosya adları:
-- `1.jpg`, `2.jpg`, `3.jpg` … → **renksiz/genel** fotoğraflar
-- `siyah-1.jpg`, `siyah-2.jpg`, `mavi-1.jpg` … → yalnızca o **renkteki** ürünlerde gösterilir (isteğe bağlı)
-
-Renk kodları: `siyah, beyaz, lacivert, gri, bej, haki, bordo, mavi, pembe, ekru`
-
-| Klasör | İçerik önerisi (arama terimi) |
-|---|---|
-| `kadin-elbise` | women dress model |
-| `kadin-tisort` | women t-shirt |
-| `kadin-jean` | women jeans |
-| `kadin-dis-giyim` | women coat / puffer jacket |
-| `kadin-sweatshirt` | women hoodie sweatshirt |
-| `kadin-tesettur-giyim` | modest fashion long dress |
-| `erkek-tisort` | men t-shirt |
-| `erkek-gomlek` | men shirt |
-| `erkek-jean` | men jeans |
-| `erkek-dis-giyim` | men coat / jacket |
-| `erkek-esofman` | men joggers tracksuit |
-| `kiz-cocuk-elbise` | girl dress kids |
-| `kiz-cocuk-tisort` | girl t-shirt kids |
-| `erkek-cocuk-tisort` | boy t-shirt kids |
-| `erkek-cocuk-pantolon` | boy pants kids |
-| `kiz-bebek` | baby girl clothes |
-| `erkek-bebek` | baby boy clothes |
-
-> Çocuk ve bebek kategorilerinde yüzü görünen çocuk fotoğrafı yerine **katlanmış / askıda / düz zeminde** ürün fotoğrafı tercih edin.
-
-## 2. Ana sayfa görselleri
-Klasör: `server-api/public/images/banners/`
-
-Ana sayfa, hedef sitedeki gibi alt alta tam genişlik görsellerden oluşur. Başlık yazıları sayfada görselin üstüne yazılır,
-yani görselin içinde yazı olmasına gerek yoktur.
-
-**Tam genişlik görseller** (masaüstü 16:7 yatay + mobil 3:4 dikey):
-
-| Masaüstü | Mobil | Başlık |
+## Klasörler
+| Klasör | İçerik | Oran |
 |---|---|---|
-| `ban-1.jpg` | `ban-1-m.jpg` | Yeni Sezon |
-| `ban-2.jpg` | `ban-2-m.jpg` | Sezon Sonu İndirimi |
-| `ban-3.jpg` | `ban-3-m.jpg` | Kış Fırsatları |
+| `urunler/<kategori>/<ad>-1.webp`, `-2.webp` | Ürün fotoğrafı: tam görünüm ve yakın detay | 2:3 |
+| `collections/<slug>.webp` | Koleksiyon kapakları | 16:7 |
+| `campaigns/<slug>.webp` | Kampanya kapakları | 16:7 |
+| `banners/ban-1..3.webp`, `-m.webp` | Ana sayfa (masaüstü ve mobil) | 16:9 ve 3:4 |
 
-**İkili satırlar** (yan yana iki görsel, 3:4 dikey):
+## Yeni fotoğraf ekleme
+1. Fotoğrafı `urunler/<kategori>/<ad>-1.webp` ve `<ad>-2.webp` adıyla koyun.
+2. `server-api/scripts/catalog.ts` içinde ürünün rengini `siyah=<kategori>/<ad>` biçiminde yazın.
+3. `npm run seed` çalıştırın, ardından `npm run api` sunucusunu yeniden başlatın. Dosya eksikse seed hata verir.
 
-| Dosya | Kutu |
-|---|---|
-| `ban-4-m.jpg` | Kadın Elbise |
-| `ban-5-m.jpg` | Kadın Dış Giyim |
-| `ban-6-m.jpg` | Kadın Jean |
-| `ban-7-m.jpg` | Erkek Tişört |
-| `ban-8-m.jpg` | Tesettür Giyim |
-| `ban-9-m.jpg` | Çocuk |
-
-## 3. Koleksiyon kapakları
-Klasör: `server-api/public/images/collections/`
-
-`dfit.jpg`, `basic.jpg`, `denim-studio.jpg`, `premium-line.jpg`, `ofis-stili.jpg`, `modest.jpg`, `kids-club.jpg`, `kis-koleksiyonu.jpg`
-
-## 4. Kampanya görselleri
-Klasör: `server-api/public/images/campaigns/`
-
-`sezon-sonu-indirimi.jpg`, `2-al-1-ode.jpg`, `yeni-sezon.jpg`, `kis-firsatlari.jpg`, `okula-donus.jpg`
-
-## Toplam
-En az: 17 × 3 ürün + 12 ana sayfa + 8 koleksiyon + 5 kampanya = **76 görsel**.
-
-## Kaynak kaydı (hoca için)
-| Görsel / klasör | Kaynak | Lisans |
+## Kaynaklar
+| Kullanıldığı yer | Fotoğrafçı | Bağlantı |
 |---|---|---|
-| ör. `urunler/kadin-elbise/1.jpg` | unsplash.com/photos/… | Unsplash License |
-| | | |
+| `kadin-elbise/denim` | Анна Хазова | [pexels.com/photo/5185755](https://www.pexels.com/photo/5185755/) |
+| `kadin-elbise/desenli` | Aditya Rizqi | [pexels.com/photo/13282702](https://www.pexels.com/photo/13282702/) |
+| `kadin-elbise/turkuaz` | Andrea Musto | [pexels.com/photo/31046828](https://www.pexels.com/photo/31046828/) |
+| `kadin-elbise/puantiye, collections/meltem` | Ryan Pilato | [pexels.com/photo/5763044](https://www.pexels.com/photo/5763044/) |
+| `kadin-elbise/keten, collections/imbat` | Dmitriy Ganin | [pexels.com/photo/7789138](https://www.pexels.com/photo/7789138/) |
+| `kadin-dis-giyim/kemerli, banners/ban-2` | Zayona Fashion (musaabzayona) | [pexels.com/photo/18962296](https://www.pexels.com/photo/18962296/) |
+| `kadin-dis-giyim/ekose` | Zayona Fashion (musaabzayona) | [pexels.com/photo/19490403](https://www.pexels.com/photo/19490403/) |
+| `kadin-dis-giyim/blazer` | Zayona Fashion (musaabzayona) | [pexels.com/photo/18913370](https://www.pexels.com/photo/18913370/) |
+| `kadin-dis-giyim/trenc, collections/poyraz, banners/ban-1` | Anna Kollor | [pexels.com/photo/14330813](https://www.pexels.com/photo/14330813/) |
+| `kadin-dis-giyim/kirmizi, campaigns/kis-firsatlari` | Ceng Ismail | [pexels.com/photo/6190297](https://www.pexels.com/photo/6190297/) |
+| `kadin-jean/mavi, kadin-tisort/crop-beyaz` | Anna Shvets | [pexels.com/photo/6555369](https://www.pexels.com/photo/6555369/) |
+| `kadin-jean/yirtik, kadin-tisort/crop-gri, collections/karayel` | Daniel Duarte | [pexels.com/photo/15416842](https://www.pexels.com/photo/15416842/) |
+| `kadin-jean/acik` | Dmitriy Steinke | [pexels.com/photo/17720437](https://www.pexels.com/photo/17720437/) |
+| `kadin-sweatshirt/gri` | Alena Shekhovtcova | [pexels.com/photo/6995865](https://www.pexels.com/photo/6995865/) |
+| `kadin-sweatshirt/siyah, erkek-esofman/beyaz, collections/yildiz` | Ron Lach | [pexels.com/photo/8346261](https://www.pexels.com/photo/8346261/) |
+| `erkek-tisort/pembe, collections/samyeli` | Tima Miroshnichenko | [pexels.com/photo/8727491](https://www.pexels.com/photo/8727491/) |
+| `erkek-tisort/siyah` | MART PRODUCTION | [pexels.com/photo/9558577](https://www.pexels.com/photo/9558577/) |
+| `erkek-tisort/beyaz, campaigns/tisort-gunleri` | Ivan S | [pexels.com/photo/8498700](https://www.pexels.com/photo/8498700/) |
+| `erkek-tisort/gri, erkek-jean/siyah` | Andrea Piacquadio | [pexels.com/photo/3760610](https://www.pexels.com/photo/3760610/) |
+| `erkek-gomlek/ekose` | Ernest Amoako | [pexels.com/photo/29094072](https://www.pexels.com/photo/29094072/) |
+| `erkek-gomlek/yesil, erkek-jean/acik` | Thirdman | [pexels.com/photo/8063387](https://www.pexels.com/photo/8063387/) |
+| `erkek-gomlek/siyah` | Rubén Nava | [pexels.com/photo/37218538](https://www.pexels.com/photo/37218538/) |
+| `erkek-dis-giyim/deri` | freestockpro | [pexels.com/photo/12955710](https://www.pexels.com/photo/12955710/) |
+| `erkek-dis-giyim/siyah` | Tolga Aslantürk | [pexels.com/photo/11492699](https://www.pexels.com/photo/11492699/) |
+| `erkek-dis-giyim/haki` | theamritdev | [pexels.com/photo/19613551](https://www.pexels.com/photo/19613551/) |
+| `kiz-bebek/orgu` | Esra Türk | [pexels.com/photo/30791355](https://www.pexels.com/photo/30791355/) |
+| `kiz-bebek/body, campaigns/minikler-haftasi` | yayuk88 | [pexels.com/photo/4858394](https://www.pexels.com/photo/4858394/) |
+| `erkek-bebek/cizgili, collections/esinti` | Fernanda Neitzel | [pexels.com/photo/34121887](https://www.pexels.com/photo/34121887/) |
+| `campaigns/sezon-sonu-indirimi` | Ksenia Chernaya | [pexels.com/photo/3965545](https://www.pexels.com/photo/3965545/) |
+| `collections/kesisleme` | Ron Lach | [pexels.com/photo/8387807](https://www.pexels.com/photo/8387807/) |
+| `banners/ban-3, campaigns/yeni-sezon` | Ron Lach | [pexels.com/photo/8311880](https://www.pexels.com/photo/8311880/) |
