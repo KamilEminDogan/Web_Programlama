@@ -61,7 +61,7 @@ onBeforeUnmount(() => {
   position: fixed;
   inset: 0;
   z-index: var(--z-drawer);
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(34, 36, 42, 0.55);
 }
 .drawer {
   position: fixed;
@@ -85,12 +85,10 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   min-height: 56px;
   padding: 0 var(--space-2) 0 var(--space-4);
-  border-bottom: 1px solid var(--color-border);
 }
 .drawer__title {
   margin: 0;
   font-size: var(--fs-md);
-  text-transform: uppercase;
 }
 .drawer__body {
   flex: 1;
@@ -99,11 +97,10 @@ onBeforeUnmount(() => {
 }
 .drawer__foot {
   padding: var(--space-4);
-  border-top: 1px solid var(--color-border);
 }
 .drawer-fade-enter-active,
 .drawer-fade-leave-active {
-  transition: opacity 0.2s;
+  transition: opacity 0.3s;
 }
 .drawer-fade-enter-from,
 .drawer-fade-leave-to {
@@ -113,7 +110,7 @@ onBeforeUnmount(() => {
 .drawer-right-leave-active,
 .drawer-left-enter-active,
 .drawer-left-leave-active {
-  transition: transform 0.25s ease;
+  transition: transform 0.3s;
 }
 .drawer-right-enter-from,
 .drawer-right-leave-to {

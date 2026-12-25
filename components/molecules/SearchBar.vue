@@ -1,11 +1,10 @@
 <script setup lang="ts">
-// Arama kutusu: hedef sitedeki gibi ince çerçeveli, şeffaf zeminli, büyük harf ipucu.
-// Renk üst öğeden gelir (currentColor): şeffaf header'da beyaz, normalde koyu.
-// Öneri listesi ve API çağrısı OrganismSearchBox'ta.
+// Arama satırı: büyüteç, metin alanı, ARA ve kapat düğmesi. Sonuçları OrganismSearchBox yükler.
 const model = defineModel<string>({ default: '' })
-withDefaults(defineProps<{ placeholder?: string }>(), { placeholder: 'Ne aramak istersin?' })
-const emit = defineEmits<{ submit: [query: string]; focus: []; escape: [] }>()
+const emit = defineEmits<{ submit: [query: string]; close: [] }>()
+const input = ref<HTMLInputElement | null>(null)
 
+onMounted(() => input.value?.focus())
 function onSubmit(): void {
   const q = model.value.trim()
   if (q) emit('submit', q)
@@ -14,62 +13,40 @@ function onSubmit(): void {
 
 <template>
   <form class="search-bar" role="search" @submit.prevent="onSubmit">
-    <AtomIcon name="search" :size="16" class="search-bar__icon" />
-    <AtomInput
-      v-model="model"
-      type="search"
-      class="search-bar__input"
-      :placeholder="placeholder"
-      aria-label="Ara"
-      autocomplete="off"
-      @focus="emit('focus')"
-      @keydown.esc="emit('escape')"
-    />
-    <button v-if="model" type="button" class="search-bar__clear" aria-label="Temizle" @click="model = ''">
-      <AtomIcon name="close" :size="14" />
-    </button>
+    <AtomIcon name="search" :size="16" />
+    <input ref="input" v-model="model" type="text" class="search-bar__input" placeholder="Ne aramak istersin?" aria-label="Ara" autocomplete="off" enterkeyhint="search" />
+    <button type="submit" class="search-bar__submit">Ara</button>
+    <AtomIconButton label="Aramayı kapat" @click="emit('close')"><AtomIcon name="close" :size="20" /></AtomIconButton>
   </form>
 </template>
 
 <style scoped>
 .search-bar {
-  position: relative;
   display: flex;
   align-items: center;
-  width: 100%;
-  color: inherit;
-}
-.search-bar__icon {
-  position: absolute;
-  left: var(--space-3);
-  pointer-events: none;
-}
-.search-bar .search-bar__input {
+  gap: 12px;
   height: 36px;
-  padding-left: 34px;
-  padding-right: 8px;
-  background: transparent;
-  border: 1px solid currentColor;
+  padding-left: 12px;
+  border: 1px solid #908e97;
+}
+.search-bar__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
   color: inherit;
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-regular);
-  text-transform: uppercase;
+  font: inherit;
+  font-size: 12px;
 }
-.search-bar .search-bar__input::placeholder {
-  color: inherit;
-  opacity: 1;
-}
-.search-bar__input::-webkit-search-cancel-button {
-  display: none;
-}
-.search-bar__clear {
-  position: absolute;
-  right: var(--space-2);
+.search-bar__submit {
+  padding: 0;
   border: 0;
   background: none;
   color: inherit;
-  display: grid;
-  place-items: center;
-  padding: var(--space-1);
+  font-size: 12px;
+  text-decoration: underline;
 }
 </style>

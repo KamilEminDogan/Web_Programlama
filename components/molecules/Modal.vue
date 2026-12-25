@@ -58,6 +58,7 @@ onBeforeUnmount(() => {
   width: 100%;
   max-height: calc(100vh - 32px);
   overflow-y: auto;
+  border-radius: var(--radius-lg);
   background: var(--color-bg);
 }
 .modal__panel--sm {
@@ -73,7 +74,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-4) var(--space-6);
   border-bottom: 1px solid var(--color-border);
 }
 .modal__title {
@@ -84,7 +85,7 @@ onBeforeUnmount(() => {
   margin-left: auto;
 }
 .modal__body {
-  padding: var(--space-4);
+  padding: var(--space-6);
 }
 .modal-enter-active,
 .modal-leave-active {

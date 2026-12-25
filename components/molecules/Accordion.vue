@@ -30,11 +30,12 @@ const contentId = `acc-${useId()}`
   border: 0;
   background: none;
   font-weight: 600;
-  font-size: var(--fs-sm);
+  color: inherit;
+  font-size: var(--fs-md);
   text-align: left;
 }
 .accordion__body {
   padding-bottom: var(--space-4);
-  font-size: var(--fs-sm);
+  line-height: 1.6;
 }
 </style>

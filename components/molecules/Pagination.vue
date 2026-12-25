@@ -55,14 +55,16 @@ function go(p: number): void {
   padding: var(--space-8) 0;
 }
 .pagination__page {
-  min-width: 36px;
-  height: 36px;
+  min-width: 40px;
+  height: 40px;
+  color: inherit;
   border: 1px solid transparent;
   background: none;
   font-size: var(--fs-sm);
 }
 .pagination__page--active {
-  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
   font-weight: 700;
 }
 .pagination__dots {

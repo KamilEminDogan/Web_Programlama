@@ -27,6 +27,7 @@ function change(delta: number): void {
 .qty {
   display: inline-flex;
   align-items: center;
+  padding: 0 var(--space-2);
   border: 1px solid var(--color-border);
 }
 .qty--md {

@@ -58,6 +58,7 @@ const qty = computed({
 }
 .cart-item__image img {
   width: 100%;
+  border-radius: var(--radius);
   aspect-ratio: 2 / 3;
   object-fit: cover;
 }
@@ -68,14 +69,12 @@ const qty = computed({
   padding-right: 28px;
 }
 .cart-item__name {
-  font-size: var(--fs-sm);
   font-weight: 600;
 }
 .cart-item__variant {
   margin: 0;
   font-size: var(--fs-xs);
   color: var(--color-text-muted);
-  text-transform: capitalize;
 }
 .cart-item__row {
   display: flex;
