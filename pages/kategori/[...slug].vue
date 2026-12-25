@@ -82,33 +82,28 @@ usePageSeo(
 </template>
 
 <style scoped>
-.cat {
-  padding-top: var(--space-4);
-}
 .cat__subs {
   display: flex;
-  gap: var(--space-6);
+  gap: 8px;
   overflow-x: auto;
-  padding: var(--space-3) 0;
   scrollbar-width: none;
-  text-transform: uppercase;
 }
 .cat__subs::-webkit-scrollbar {
   display: none;
 }
 .cat__sub {
   flex-shrink: 0;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-light);
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 36px;
+  text-underline-offset: 4px;
 }
 .cat__sub:hover,
 .cat__sub--active {
   text-decoration: underline;
-  text-underline-offset: 4px;
 }
-@media (min-width: 1024px) {
-  .cat__subs {
-    justify-content: center;
-  }
+.cat__sub--active {
+  font-weight: 500;
 }
 </style>
