@@ -61,6 +61,7 @@ usePageSeo(
 }
 .col__img {
   width: 100%;
+  border-radius: var(--radius-lg);
   aspect-ratio: 16 / 7;
   object-fit: cover;
 }
@@ -70,12 +71,12 @@ usePageSeo(
   bottom: var(--space-6);
   max-width: 420px;
   padding: var(--space-4);
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--color-bg);
+  border-radius: var(--radius);
 }
 .col__title {
   margin: 0 0 var(--space-1);
   font-size: var(--fs-2xl);
-  letter-spacing: 0.08em;
 }
 .col__text p {
   margin: 0;
@@ -91,6 +92,7 @@ usePageSeo(
   flex-shrink: 0;
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--color-border);
+  font-weight: 600;
   font-size: var(--fs-sm);
 }
 .col__chip--active {

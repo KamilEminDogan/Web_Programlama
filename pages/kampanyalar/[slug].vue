@@ -53,7 +53,8 @@ usePageSeo(
 }
 .camp__hero img {
   width: 100%;
-  aspect-ratio: 16 / 6;
+  border-radius: var(--radius-lg);
+  aspect-ratio: 16 / 7;
   object-fit: cover;
 }
 .camp__hero-text {
@@ -62,7 +63,6 @@ usePageSeo(
 .camp__hero-text h1 {
   margin: var(--space-2) 0 var(--space-1);
   font-size: var(--fs-2xl);
-  text-transform: uppercase;
 }
 .camp__hero-text p {
   margin: 0;
@@ -77,7 +77,8 @@ usePageSeo(
     bottom: var(--space-8);
     max-width: 420px;
     padding: var(--space-6);
-    background: rgba(255, 255, 255, 0.92);
+    border-radius: var(--radius);
+    background: var(--color-bg);
   }
 }
 </style>

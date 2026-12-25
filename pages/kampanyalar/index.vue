@@ -9,10 +9,6 @@ const { data: campaigns, status, error, refresh } = await useAsyncData('campaign
   $api<ApiResponse<Campaign[]>>('/api/campaigns').then((r) => r.data),
 )
 
-function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })
-}
-
 usePageSeo('Kampanyalar', 'Güncel kampanya ve indirimler.')
 </script>
 
@@ -46,8 +42,6 @@ usePageSeo('Kampanyalar', 'Güncel kampanya ve indirimler.')
 <style scoped>
 .camps__title {
   margin: 0 0 var(--space-4);
-  font-size: var(--fs-xl);
-  text-transform: uppercase;
 }
 .camps__grid {
   display: grid;
@@ -55,6 +49,8 @@ usePageSeo('Kampanyalar', 'Güncel kampanya ve indirimler.')
 }
 .camp {
   display: block;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
 }
 .camp img {

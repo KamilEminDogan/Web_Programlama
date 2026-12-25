@@ -62,8 +62,6 @@ usePageSeo('Mağazalarımız', 'Size en yakın mağazayı bulun: adres, telefon 
 <style scoped>
 .stores__title {
   margin: 0 0 var(--space-4);
-  font-size: var(--fs-xl);
-  text-transform: uppercase;
 }
 .stores__filter {
   display: flex;
@@ -89,8 +87,9 @@ usePageSeo('Mağazalarımız', 'Size en yakın mağazayı bulun: adres, telefon 
   gap: var(--space-4);
 }
 .store {
-  padding: var(--space-4);
+  padding: var(--space-6);
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   font-size: var(--fs-sm);
 }
 .store__name {
