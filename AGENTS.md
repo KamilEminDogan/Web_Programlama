@@ -1,7 +1,7 @@
 # AGENTS.md — Yapay Zeka Ajanı Kuralları
 
 Bu dosya, bu repoda çalışan her kodlama ajanı (Claude, Cursor, Copilot, Codex…) için bağlayıcıdır.
-Proje: DeFacto ön yüz klonu — Web Programlama dönem projesi.
+Proje: Lodos, defacto.com.tr'nin sayfa yapısı ve işlevlerini örnek alan moda e-ticaret ön yüzü (Web Programlama dönem projesi).
 
 ## Teknoloji yığını (değiştirme)
 - Nuxt 3 (`~3.21`), Vue 3, TypeScript, Pinia (`@pinia/nuxt`), Firebase (Auth + Firestore), Express 5.
@@ -43,15 +43,18 @@ Proje: DeFacto ön yüz klonu — Web Programlama dönem projesi.
 - CSS sınıfları BEM: `.product-card__price--sale`.
 
 ## Tasarım
-- Görsel bir değişiklik yapmadan önce hedef siteyi (defacto.com.tr) tarayıcıda aç ve karşılaştır; tahminle tasarım yapma.
+- Sayfa düzeni, ızgara, boşluk ve yazı biçimi hedef siteyi (defacto.com.tr) örnek alır: Libre Franklin, ince yazı, büyük harf, keskin köşe, siyah-beyaz.
+- Hedef sitenin adını, logosunu, fotoğraflarını ve metinlerini kullanma. Site adı Lodos'tur (`brand.ts`).
+- Kullanıcının yazdığı ve uzun okunan metinlerde `.text-normal` kullan (büyük harf yapma).
 - Renk, yazı tipi, boşluk değerlerini `assets/css/main.css` belirteçlerinden al; bileşene sabit renk yazma.
-- Hedef sitenin fotoğraflarını, logo görselini ve metinlerini kopyalama.
+- Fotoğraf eklerken kaynağını `GORSELLER.md` tablosuna yaz. Lisansı belirsiz görsel kullanma.
 - Her değişiklikten sonra 390 px genişlikte sayfanın yatay taşmadığını kontrol et.
 
 ## Yapılmaması gerekenler
 - Hedef sitenin gerçek API'lerine istek atma, scraping yapma.
+- Kart bilgisini store'a, localStorage'a, Firestore'a veya log'a yazma; yalnızca formda doğrula.
 - `.env`, API anahtarı veya Firebase gizli bilgilerini koda, commit'e ya da ajana verme.
-- Çalıştırıp test etmeden "bitti" deme. Her değişiklikten sonra: `npm run typecheck`, gerekirse `npm run build`.
+- Çalıştırıp test etmeden "bitti" deme. Her değişiklikten sonra: `npm run typecheck`, `npm test`, gerekirse `npm run build`.
 - Tek seferde devasa değişiklik yapma; küçük, tek konulu ve commit'lenebilir parçalar üret.
 - Var olmayan Nuxt/Vue/Firebase API'si uydurma; emin değilsen resmi dokümana bak ve belirt.
 
