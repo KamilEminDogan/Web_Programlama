@@ -42,7 +42,7 @@ function sortProducts(list: Product[], sort: SortOption): Product[] {
       return copy.sort((a, b) => b.salesCount - a.salesCount)
     case 'recommended':
     default:
-      return copy.sort((a, b) => b.rating * 1000 + b.salesCount / 10 - (a.rating * 1000 + a.salesCount / 10))
+      return copy // katalogdaki vitrin sırası
   }
 }
 
@@ -121,13 +121,17 @@ productsRouter.get('/:slug', (req, res) => {
   ok(res, product)
 })
 
-/** GET /api/products/:slug/similar — aynı kategoriden benzer ürünler */
+/** GET /api/products/:slug/similar — aynı kategori ve cinsiyetten benzer ürünler */
 productsRouter.get('/:slug/similar', (req, res) => {
   const product = db.products.find((p) => p.slug === req.params.slug)
   if (!product) return fail(res, 'NOT_FOUND', 'Ürün bulunamadı.')
   const limit = Math.min(qNum(req, 'limit') ?? 12, 24)
-  const similar = db.products
-    .filter((p) => p.id !== product.id && p.categorySlug === product.categorySlug)
+  // Önce aynı kategori, yer kalırsa aynı cinsiyetten diğer ürünler
+  const others = db.products.filter((p) => p.id !== product.id)
+  const similar = [
+    ...others.filter((p) => p.categorySlug === product.categorySlug),
+    ...others.filter((p) => p.categorySlug !== product.categorySlug && p.gender === product.gender),
+  ]
     .slice(0, limit)
     .map(toSummary)
   ok(res, similar)

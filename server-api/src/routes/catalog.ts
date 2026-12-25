@@ -72,7 +72,7 @@ catalogRouter.get('/campaigns/:slug', (req, res) => {
   ok(res, campaign)
 })
 
-const PLACEMENTS: BannerPlacement[] = ['home-hero', 'home-grid', 'home-drop', 'category-top']
+const PLACEMENTS: BannerPlacement[] = ['home-hero', 'home-grid', 'category-top']
 
 /** GET /api/banners?placement=home-hero */
 catalogRouter.get('/banners', (req, res) => {
