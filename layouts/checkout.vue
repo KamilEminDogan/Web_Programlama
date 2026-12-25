@@ -1,4 +1,7 @@
-<!-- Ödeme şablonu: menüsüz üst bar + adım göstergesi; kullanıcıyı akıştan koparmaz. -->
+<script setup lang="ts">
+// Ödeme şablonu: menüsüz üst bar + adım göstergesi; kullanıcıyı akıştan koparmaz.
+</script>
+
 <template>
   <div class="layout-checkout">
     <header class="layout-checkout__top">

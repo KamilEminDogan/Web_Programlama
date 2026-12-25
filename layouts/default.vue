@@ -1,3 +1,7 @@
+<script setup lang="ts">
+// Varsayılan şablon: başlık, içerik, alt bilgi ve çekmeceler.
+</script>
+
 <template>
   <div class="layout-default">
     <OrganismHeader />
