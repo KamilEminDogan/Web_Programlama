@@ -122,6 +122,44 @@ Her kayıtta: tarih, araç, istem (prompt) özeti, üretilen çıktı, değerlen
 - **Değerlendirmem:** _…_
 - **Elle düzeltmeler:** _…_
 
+## 10 — 2026-12-25 · Fotoğraflar ve ürün kataloğu
+- **Araç:** Claude (Opus 5.6), uygulama içi tarayıcı
+- **İstem:** "Bana güvendiğin yerden site ile alakalı fotoğrafları indir, onları projeye dahil edelim."
+- **Çıktı:** Pexels'ten 31 fotoğraf seçildi, her indirmeyi öğrenci onayladı. Kırpılmış WebP dosyaları; elle yazılmış 102 ürünlük katalog (`catalog.ts`); fotoğrafı olmayan ürünler için SVG kıyafet çizimleri (`drawings.ts`); fotoğrafçı ve bağlantı tablosu (`GORSELLER.md`).
+- **Tasarım kararı:** Ürün adları fotoğraftaki parçaya göre yazıldı. Eski rastgele üretimde ad ile görsel uyuşmuyordu.
+- **Değerlendirmem:** _…_
+- **Elle düzeltmeler:** _…_
+
+## 11 — 2026-12-25 · Özgün kimlik: Lodos
+- **Araç:** Claude (Opus 5.6)
+- **İstem:** Sitenin DeFacto'nun kopyası gibi görünmesi istendi.
+- **Tartışma:** Ajan, gerçek bir markanın adını ve görünümünü taşıyan kopya yapmayı kabul etmedi; aynı sayfa ve işlevlerle özgün bir kimlik önerdi. Dökümandaki benzerlik ölçütü açısından risk konuşuldu.
+- **Çıktı:** Lodos adı ve logosu, yeni renk ve yazı tipleri, yeniden yazılan header, ana sayfa, ürün kartı, ürün detay, listeleme ve menü; adını rüzgârlardan alan koleksiyonlar.
+- **Değerlendirmem:** _…_
+- **Elle düzeltmeler:** _…_
+
+## 12 — 2026-12-25 · Sepet, ödeme, hesap ve bilgi sayfaları
+- **Araç:** Claude (Opus 5.6)
+- **İstem:** "Bugün hem projeyi bitirip hem de videosunu çekmem lazım."
+- **Çıktı:** Sepet; adres, kargo ve ödeme adımları; sipariş onayı; profil, adresler, siparişler, yorumlar; ürün yorumları; giriş ve adres pencereleri; 8 bilgi sayfası; Vitest birim testleri.
+- **Testte yakalanan hatalar:**
+  - Giriş penceresi sunucuda da çizilince Teleport sırası bozuluyor ve hidrasyon uyarısı çıkıyordu → `<ClientOnly>` içine alındı.
+  - Hesap sayfaları mobilde 699 px'e taşıyordu → ızgara hücrelerine `min-width: 0`.
+  - "2 Al 1 Öde" kampanyası sepette uygulanmıyordu, yani verilen söz tutulmuyordu → kampanya ürün seçkisine çevrildi.
+- **Doğrulama:** typecheck, `lint:layers`, build, generate, birim testleri; tarayıcıda baştan sona sipariş akışı. Otomatik testlerde Firebase taklit edildi.
+- **Değerlendirmem:** _…_
+- **Elle düzeltmeler:** _…_
+
+## 13 — 2026-12-25 · Düzen hedef siteye geri döndürüldü
+- **Araç:** Claude (Opus 5.6), uygulama içi tarayıcı
+- **İstem:** "Bana bu sitenin aynı layout'u lazım. Projenin amacı hocanın verdiği teknolojilerle bir sitenin aynısını yapmak."
+- **Sorun:** Ajan 11. kayıtta kendi tasarımını koymuştu; öğrenci bunun proje amacına uymadığını söyledi.
+- **Çıktı:** Header, menü, ana sayfa, ürün kartı, listeleme, ürün detay, footer ve üyelik sayfaları hedef siteye bakılarak yeniden düzenlendi. Site adı, logo, fotoğraflar ve metinler projeye özgü kaldı.
+- **İkinci tur:** Öğrenci menü, ölçü ve animasyonların hâlâ farklı olduğunu söyledi. Hedef sitedeki öğelerin konum, yazı boyutu ve geçiş süreleri tarayıcıda ölçüldü; header, menü, arama, ızgara, beden seçimi, filtre ve footer bu ölçülere göre yeniden yazıldı.
+- **Doğrulama:** typecheck, birim testleri, build, generate; tarayıcıda aramadan siparişe bütün akış ve mobil taşma kontrolü.
+- **Değerlendirmem:** _…_
+- **Elle düzeltmeler:** _…_
+
 <!-- Yeni kayıtları bu şablonla ekleyin:
 ## N — YYYY-AA-GG · Başlık
 - **Araç:**
