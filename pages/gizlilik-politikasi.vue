@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // SSG
-useSeoMeta({ title: 'Gizlilik ve KVKK', description: 'Kişisel verilerin korunması ve gizlilik politikası.' })
+usePageSeo('Gizlilik ve KVKK', 'Kişisel verilerin korunması ve gizlilik politikası.')
 </script>
 
 <template>

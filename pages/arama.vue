@@ -3,13 +3,13 @@
 const route = useRoute()
 const q = computed(() => (typeof route.query.q === 'string' ? route.query.q.trim() : ''))
 
-const { data: list, status } = await useProductList('search', () => ({ q: q.value || undefined }))
+const { data: list, status, error: listError, refresh } = await useProductList('search', () => ({ q: q.value || undefined }))
 
-useSeoMeta({
-  title: () => (q.value ? `"${q.value}" arama sonuçları` : 'Arama'),
-  description: () => `${q.value} için ${list.value?.meta.total ?? 0} ürün bulundu.`,
-  robots: 'noindex, follow',
-})
+usePageSeo(
+  () => (q.value ? `"${q.value}" arama sonuçları` : 'Arama'),
+  () => (q.value ? `${q.value} için ${list.value?.meta.total ?? 0} ürün bulundu.` : 'Ürün, kategori ve koleksiyonlarda arayın.'),
+  { noindex: true },
+)
 
 const popular = ['mont', 'elbise', 'jean', 'sweatshirt', 'tişört', 'kaban']
 </script>
@@ -20,7 +20,7 @@ const popular = ['mont', 'elbise', 'jean', 'sweatshirt', 'tişört', 'kaban']
 
     <template v-if="q">
       <h1 class="search__title">“{{ q }}” için arama sonuçları</h1>
-      <OrganismProductListing :list="list" :loading="status === 'pending'">
+      <OrganismProductListing :list="list" :loading="status === 'pending'" :failed="Boolean(listError)" @retry="refresh()">
       </OrganismProductListing>
     </template>
 

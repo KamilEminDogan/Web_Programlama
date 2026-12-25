@@ -11,18 +11,17 @@ const { data: campaign, error } = await useAsyncData(`campaign-${slug}`, () =>
   $api<ApiResponse<Campaign>>(`/api/campaigns/${slug}`).then((r) => r.data),
 )
 if (error.value || !campaign.value) {
-  throw createError({ statusCode: 404, statusMessage: 'Kampanya bulunamadı', fatal: true })
+  throw toPageError(error.value, 'Kampanya bulunamadı')
 }
 
-const { data: list, status } = await useProductList('campaign', () => ({ campaign: slug }))
+const { data: list, status, error: listError, refresh } = await useProductList('campaign', () => ({ campaign: slug }))
 const showConditions = ref(false)
 
-useSeoMeta({
-  title: () => campaign.value?.title ?? 'Kampanya',
-  description: () => `${campaign.value?.badge} – ${campaign.value?.description}`,
-  ogTitle: () => campaign.value?.title ?? '',
-  ogImage: () => media(campaign.value?.image),
-})
+usePageSeo(
+  () => campaign.value?.title ?? 'Kampanya',
+  () => `${campaign.value?.badge} – ${campaign.value?.description}`,
+  { image: () => media(campaign.value?.image) },
+)
 </script>
 
 <template>
@@ -44,7 +43,7 @@ useSeoMeta({
       </ul>
     </MoleculeAccordion>
 
-    <OrganismProductListing :list="list" :loading="status === 'pending'" />
+    <OrganismProductListing :list="list" :loading="status === 'pending'" :failed="Boolean(listError)" @retry="refresh()" />
   </div>
 </template>
 

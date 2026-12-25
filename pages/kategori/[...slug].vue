@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import { useCatalogStore } from '~/stores/catalog'
-import type { ApiResponse, Category, CategoryNode } from '~/types'
+import type { ApiResponse, CategoryDetail, CategoryNode } from '~/types'
 
 // SSR · Dinamik catch-all rota: /kategori/kadin, /kategori/kadin/kadin-elbise
 // Hedef sitedeki düzen: üstte ortalı alt kategori bağlantıları (TÜMÜNÜ GÖR · …),
 // altında başlık + GÖRÜNÜM + FİLTRELER, ardından ürünler.
 // Filtre, sıralama, sayfa, görünüm URL'de: ?renk=siyah&beden=M&fiyat=250-500&sort=price-asc&page=2&gorunum=1
-type CategoryDetail = CategoryNode & { path: Category[] }
-
 const route = useRoute()
 const { $api } = useNuxtApp()
 const catalog = useCatalogStore()
@@ -23,11 +21,11 @@ const { data: category, error } = await useAsyncData(
   () => $api<ApiResponse<CategoryDetail>>(`/api/categories/${slug.value}`).then((r) => r.data),
 )
 if (error.value || !category.value) {
-  throw createError({ statusCode: 404, statusMessage: 'Kategori bulunamadı', fatal: true })
+  throw toPageError(error.value, 'Kategori bulunamadı')
 }
 
 const { data: tree } = await useAsyncData('category-tree', () => catalog.fetchCategoryTree(), { default: () => [] })
-const { data: list, status } = await useProductList('category', () => ({ category: slug.value }))
+const { data: list, status, error: listError, refresh } = await useProductList('category', () => ({ category: slug.value }))
 
 const path = computed(() => category.value?.path ?? [])
 const urlOf = (slugs: string[]): string => `/kategori/${slugs.join('/')}`
@@ -62,11 +60,10 @@ const title = computed(() => {
   return last ? (parent && last.gender ? `${parent.name} ${last.name}` : last.name) : ''
 })
 
-useSeoMeta({
-  title: () => title.value,
-  description: () => `${title.value} modelleri ve fiyatları. ${list.value?.meta.total ?? ''} ürün.`,
-  ogTitle: () => title.value,
-})
+usePageSeo(
+  () => title.value,
+  () => `${title.value} modelleri ve fiyatları. ${list.value?.meta.total ?? ''} ürün.`,
+)
 </script>
 
 <template>
@@ -80,7 +77,7 @@ useSeoMeta({
       </NuxtLink>
     </nav>
 
-    <OrganismProductListing :list="list" :loading="status === 'pending'" :title="title" />
+    <OrganismProductListing :list="list" :loading="status === 'pending'" :failed="Boolean(listError)" @retry="refresh()" :title="title" />
   </div>
 </template>
 

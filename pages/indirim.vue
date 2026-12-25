@@ -1,12 +1,8 @@
 <script setup lang="ts">
 // SSR · İndirimli ürünler: sabit sorgu onSale=true, kullanıcı ayrıca renk/beden/fiyat filtreleyebilir.
-const { data: list, status } = await useProductList('sale', () => ({ onSale: true }))
+const { data: list, status, error: listError, refresh } = await useProductList('sale', () => ({ onSale: true }))
 
-useSeoMeta({
-  title: 'İndirim',
-  description: () => `İndirimli kadın, erkek ve çocuk ürünleri. ${list.value?.meta.total ?? ''} ürün indirimde.`,
-  ogTitle: 'İndirimdeki Ürünler',
-})
+usePageSeo('İndirim', () => `İndirimli kadın, erkek ve çocuk ürünleri. ${list.value?.meta.total ?? ''} ürün indirimde.`)
 </script>
 
 <template>
@@ -17,7 +13,7 @@ useSeoMeta({
       <h1 class="sale__title">İndirim</h1>
       <p class="sale__text">Seçili ürünlerde %50'ye varan indirim</p>
     </header>
-    <OrganismProductListing :list="list" :loading="status === 'pending'" hide-on-sale />
+    <OrganismProductListing :list="list" :loading="status === 'pending'" :failed="Boolean(listError)" @retry="refresh()" hide-on-sale />
   </div>
 </template>
 

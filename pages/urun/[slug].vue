@@ -1,10 +1,8 @@
 <script setup lang="ts">
-import type { ApiResponse, BreadcrumbItem, Category, CategoryNode, Product, ProductSummary } from '~/types'
+import type { ApiResponse, BreadcrumbItem, Category, CategoryDetail, Product, ProductSummary } from '~/types'
 
 // SSR · Dinamik rota: /urun/:slug?renk=siyah
 // Seçili renk URL'de tutulur: paylaşılan link aynı rengi açar, SSR doğru görselleri basar.
-type CategoryDetail = CategoryNode & { path: Category[] }
-
 const route = useRoute()
 const router = useRouter()
 const { $api } = useNuxtApp()
@@ -16,7 +14,7 @@ const { data: product, error } = await useAsyncData(`product-${slug}`, () =>
   $api<ApiResponse<Product>>(`/api/products/${slug}`).then((r) => r.data),
 )
 if (error.value || !product.value) {
-  throw createError({ statusCode: 404, statusMessage: 'Ürün bulunamadı', fatal: true })
+  throw toPageError(error.value, 'Ürün bulunamadı')
 }
 
 // Breadcrumb için kategori yolu ve benzer ürünler paralel çekilir; hata olursa sayfa yine açılır.

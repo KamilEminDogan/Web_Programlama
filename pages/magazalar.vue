@@ -16,7 +16,7 @@ const city = computed<string>({
   set: (v) => void router.replace({ query: v ? { sehir: v } : {} }),
 })
 
-const { data: stores, status } = await useAsyncData(
+const { data: stores, status, error, refresh } = await useAsyncData(
   () => `stores-${city.value}`,
   () => $api<ApiResponse<Store[]>>('/api/stores', { query: city.value ? { city: city.value } : {} }).then((r) => r.data),
 )
@@ -26,10 +26,7 @@ const cityOptions = computed<SelectOption[]>(() => [
   ...[...new Set((allStores.value ?? []).map((s) => s.city))].sort((a, b) => a.localeCompare(b, 'tr')).map((c) => ({ value: c, label: c })),
 ])
 
-useSeoMeta({
-  title: 'Mağazalarımız',
-  description: 'Size en yakın mağazayı bulun: adres, telefon ve çalışma saatleri.',
-})
+usePageSeo('Mağazalarımız', 'Size en yakın mağazayı bulun: adres, telefon ve çalışma saatleri.')
 </script>
 
 <template>
@@ -47,6 +44,9 @@ useSeoMeta({
     <div v-if="status === 'pending'" class="stores__grid">
       <AtomSkeleton v-for="i in 6" :key="i" height="140px" />
     </div>
+    <MoleculeEmptyState v-else-if="error" icon="info" title="Mağazalar yüklenemedi">
+      <AtomButton variant="secondary" @click="() => refresh()">Tekrar Dene</AtomButton>
+    </MoleculeEmptyState>
     <MoleculeEmptyState v-else-if="!stores?.length" icon="store" title="Bu şehirde mağazamız bulunmuyor" />
     <ul v-else class="stores__grid">
       <li v-for="s in stores" :key="s.id" class="store">

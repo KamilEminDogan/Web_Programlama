@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // CSR · auth layout, girişli kullanıcı guest middleware'i ile yönlendirilir
 definePageMeta({ layout: 'auth', middleware: ['guest'] })
-useSeoMeta({ title: 'Üye Ol', description: 'Yeni hesap oluşturun.' })
+usePageSeo('Üye Ol', 'Yeni hesap oluşturun.')
 const route = useRoute()
 const done = () => navigateTo(safeRedirect(route.query.redirect), { replace: true })
 </script>

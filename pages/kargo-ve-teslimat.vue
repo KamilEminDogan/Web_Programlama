@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // SSG
-useSeoMeta({ title: 'Kargo ve Teslimat', description: 'Kargo süreleri, ücretleri ve mağazadan teslim alma.' })
+usePageSeo('Kargo ve Teslimat', 'Kargo süreleri, ücretleri ve mağazadan teslim alma.')
 </script>
 
 <template>

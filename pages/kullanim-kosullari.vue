@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // SSG
-useSeoMeta({ title: 'Kullanım Koşulları', description: 'Site kullanım koşulları.' })
+usePageSeo('Kullanım Koşulları', 'Site kullanım koşulları.')
 </script>
 
 <template>

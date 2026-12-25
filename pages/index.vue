@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ApiResponse, Banner, ProductListResponse, ProductSummary } from '~/types'
+import type { ApiResponse, Banner, HomeBlock, ProductListResponse, ProductSummary } from '~/types'
 
 // SSR · Ana sayfa. Hedef sitedeki gibi alt alta dizilmiş tam genişlik kampanya görselleri
 // (header bunların üstünde şeffaf), ardından "Yeni ne var bu hafta?" ve yeni ürünler.
@@ -17,11 +17,10 @@ const { data, status, error, refresh } = await useAsyncData('home', async () => 
 })
 
 /** Sıra: büyük görsel, ikili satır, büyük görsel, ikili satır… */
-type Block = { kind: 'full'; banner: Banner } | { kind: 'pair'; banners: Banner[] }
-const blocks = computed<Block[]>(() => {
+const blocks = computed<HomeBlock[]>(() => {
   const hero = data.value?.hero ?? []
   const grid = data.value?.grid ?? []
-  const out: Block[] = []
+  const out: HomeBlock[] = []
   const rounds = Math.max(hero.length, Math.ceil(grid.length / 2))
   for (let i = 0; i < rounds; i++) {
     const h = hero[i]

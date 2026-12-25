@@ -11,11 +11,14 @@ withDefaults(
   defineProps<{
     list: ProductListResponse<ProductSummary> | null | undefined
     loading?: boolean
+    failed?: boolean
     hideOnSale?: boolean
     title?: string
   }>(),
-  { loading: false, hideOnSale: false, title: undefined },
+  { loading: false, failed: false, hideOnSale: false, title: undefined },
 )
+
+const emit = defineEmits<{ retry: [] }>()
 
 const ui = useUiStore()
 const route = useRoute()
@@ -75,7 +78,10 @@ function goToPage(p: number): void {
       </div>
     </div>
 
-    <OrganismProductGrid :products="list?.data ?? []" :loading="loading && !list" :view="view">
+    <MoleculeEmptyState v-if="failed" icon="info" title="Ürünler yüklenemedi" text="Bağlantınızı kontrol edip tekrar deneyin.">
+      <AtomButton variant="secondary" @click="emit('retry')">Tekrar Dene</AtomButton>
+    </MoleculeEmptyState>
+    <OrganismProductGrid v-else :products="list?.data ?? []" :loading="loading && !list" :view="view">
       <template #empty>
         <MoleculeEmptyState icon="search" title="Aradığınız kriterlere uygun ürün bulunamadı">
           <AtomButton v-if="filters.activeCount.value" variant="secondary" @click="clearFilters">Filtreleri Temizle</AtomButton>
@@ -83,7 +89,7 @@ function goToPage(p: number): void {
       </template>
     </OrganismProductGrid>
 
-    <MoleculePagination v-if="list" :page="list.meta.page" :total-pages="list.meta.totalPages" @update:page="goToPage" />
+    <MoleculePagination v-if="list && !failed" :page="list.meta.page" :total-pages="list.meta.totalPages" @update:page="goToPage" />
 
     <MoleculeDrawer :open="filtersOpen" side="right" width="520px" title="Filtreler" @close="ui.closeDrawer()">
       <template #head>

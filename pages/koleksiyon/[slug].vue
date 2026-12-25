@@ -11,20 +11,19 @@ const { data: collection, error } = await useAsyncData(`collection-${slug}`, () 
   $api<ApiResponse<Collection>>(`/api/collections/${slug}`).then((r) => r.data),
 )
 if (error.value || !collection.value) {
-  throw createError({ statusCode: 404, statusMessage: 'Koleksiyon bulunamadı', fatal: true })
+  throw toPageError(error.value, 'Koleksiyon bulunamadı')
 }
 
-const { data: list, status } = await useProductList('collection', () => ({ collection: slug }))
+const { data: list, status, error: listError, refresh } = await useProductList('collection', () => ({ collection: slug }))
 const { data: all } = await useAsyncData('collections', () =>
   $api<ApiResponse<Collection[]>>('/api/collections').then((r) => r.data),
 )
 
-useSeoMeta({
-  title: () => `${collection.value?.name} Koleksiyonu`,
-  description: () => collection.value?.description ?? '',
-  ogTitle: () => `${collection.value?.name} Koleksiyonu`,
-  ogImage: () => media(collection.value?.bannerImage),
-})
+usePageSeo(
+  () => `${collection.value?.name} Koleksiyonu`,
+  () => collection.value?.description ?? '',
+  { image: () => media(collection.value?.bannerImage) },
+)
 </script>
 
 <template>
@@ -51,7 +50,7 @@ useSeoMeta({
       </NuxtLink>
     </nav>
 
-    <OrganismProductListing :list="list" :loading="status === 'pending'" />
+    <OrganismProductListing :list="list" :loading="status === 'pending'" :failed="Boolean(listError)" @retry="refresh()" />
   </div>
 </template>
 

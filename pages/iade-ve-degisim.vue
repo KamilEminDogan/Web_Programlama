@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // SSG
-useSeoMeta({ title: 'İade ve Değişim', description: 'İade ve değişim koşulları.' })
+usePageSeo('İade ve Değişim', 'İade ve değişim koşulları.')
 </script>
 
 <template>

@@ -13,7 +13,7 @@ function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
-useSeoMeta({ title: 'Kampanyalar', description: 'Güncel kampanya ve indirimler.', ogTitle: 'Kampanyalar' })
+usePageSeo('Kampanyalar', 'Güncel kampanya ve indirimler.')
 </script>
 
 <template>
