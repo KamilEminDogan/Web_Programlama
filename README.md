@@ -113,7 +113,7 @@ Diğer komutlar:
 | Molecule | 16 | Accordion, Breadcrumb, CartItem, ColorPicker, Drawer, EmptyState, FavoriteToggle, FormField, Modal, Pagination, PasswordField, ProductPrice, QuantitySelector, RatingSummary, SearchBar, SizePicker |
 | Organism | 22 | AccountNav, CheckoutSteps, FilterPanel, Footer, Header, LoginForm, MenuDrawer, MiniCart, PageStub (geçici), PasswordResetForm, ProductCard, ProductCarousel, ProductGallery, ProductGrid, ProductListing, ProductPurchase, ProductReviews, QuickAddModal, RegisterForm, SearchBox, SizeGuideModal, ToastStack |
 
-Composable'lar (8): `useAuth`, `useCloudSync`, `useCart`, `useToast`, `useDebounce`, `useMediaUrl`, `useProductFilters`, `useProductList`.
+Composable'lar (9): `usePageSeo`, `useAuth`, `useCloudSync`, `useCart`, `useToast`, `useDebounce`, `useMediaUrl`, `useProductFilters`, `useProductList`.
 
 ### Filtreleme nasıl çalışır?
 Tek doğruluk kaynağı URL'dir: `/kategori/kadin?renk=siyah,mavi&beden=M&fiyat=250-500&sort=price-asc&page=2`.

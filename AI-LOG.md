@@ -113,6 +113,15 @@ Her kayıtta: tarih, araç, istem (prompt) özeti, üretilen çıktı, değerlen
 - **Değerlendirmem:** _…_
 - **Elle düzeltmeler:** _…_
 
+## 9 — 2026-12-25 · Gereksinim denetimi ve düzeltmeler
+- **Araç:** Claude (Opus 5.6)
+- **İstem:** "Hocanın dökümanındaki kurallara uyuyorsun değil mi?"
+- **Bulgular:** Bazı tipler `types/` dışındaydı; API kapalıyken liste sayfaları "ürün bulunamadı", detay sayfaları 404 gösteriyordu; bazı sayfalarda Open Graph etiketleri eksikti.
+- **Çözüm:** Tipler `types/` altına taşındı; `ProductListing` hata durumu ve "Tekrar Dene" kazandı; `toPageError` 404 ile 503'ü ayırıyor; `usePageSeo` etiketleri tek yerden üretiyor.
+- **Doğrulama:** typecheck, build, generate, `lint:layers`; API kapatılıp açılarak tarayıcıda denendi.
+- **Değerlendirmem:** _…_
+- **Elle düzeltmeler:** _…_
+
 <!-- Yeni kayıtları bu şablonla ekleyin:
 ## N — YYYY-AA-GG · Başlık
 - **Araç:**
