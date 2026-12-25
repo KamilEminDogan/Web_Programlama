@@ -1,6 +1,4 @@
-import type { ProductListResponse, ProductQuery, ProductSummary } from '~/types'
-
-export type ProductList = ProductListResponse<ProductSummary>
+import type { ProductList, ProductQuery } from '~/types'
 
 /**
  * Sayfanın sabit sorgusu (kategori, koleksiyon, arama…) + URL'deki filtrelerle ürün listesini getirir.

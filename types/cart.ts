@@ -1,3 +1,4 @@
+import type { Product } from './product'
 import type { Address } from './user'
 
 /** Firestore: carts/{uid}.items[] — girişsiz kullanıcıda localStorage. */
@@ -50,3 +51,10 @@ export interface PaymentForm {
 }
 
 export type CheckoutStep = 'adres' | 'kargo' | 'odeme-bilgileri'
+
+export interface AddToCartInput {
+  product: Product
+  color: string
+  size: string
+  quantity?: number
+}

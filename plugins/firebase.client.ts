@@ -1,16 +1,9 @@
-import { type FirebaseApp, getApps, initializeApp } from 'firebase/app'
-import { type Auth, getAuth, onAuthStateChanged } from 'firebase/auth'
-import { doc, type Firestore, getDoc, getFirestore } from 'firebase/firestore'
+import { getApps, initializeApp } from 'firebase/app'
+import { getAuth, onAuthStateChanged } from 'firebase/auth'
+import { doc, getDoc, getFirestore } from 'firebase/firestore'
 import { useAuthStore } from '~/stores/auth'
 import type { UserProfile } from '~/types'
-
-export interface FirebaseServices {
-  app: FirebaseApp
-  auth: Auth
-  db: Firestore
-  /** Bekleyen sepet/favori değişikliğini kaydeder (çıkıştan önce). */
-  flushSync: () => Promise<void>
-}
+import type { FirebaseServices } from '~/types/firebase'
 
 /**
  * Yalnızca tarayıcıda çalışır (.client.ts). Yapılandırma .env -> runtimeConfig'ten okunur.

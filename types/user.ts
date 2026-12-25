@@ -1,3 +1,9 @@
+/** Açık oturumun Firebase'den gelen temel bilgisi. */
+export interface SessionUser {
+  uid: string
+  email: string
+}
+
 /** Firestore: users/{uid} */
 export interface UserProfile {
   uid: string

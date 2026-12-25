@@ -1,8 +1,5 @@
 <script setup lang="ts">
-interface FooterGroup {
-  title: string
-  links: Array<{ label: string; to: string }>
-}
+import type { FooterGroup } from '~/types'
 
 // Hedef sitenin footer grupları (metinler örnek amaçlıdır)
 const groups: FooterGroup[] = [

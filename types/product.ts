@@ -68,3 +68,6 @@ export type ProductSummary = Pick<
   Product,
   'id' | 'slug' | 'name' | 'price' | 'originalPrice' | 'colors' | 'images' | 'rating' | 'reviewCount' | 'tags'
 >
+
+/** Ürün listesi yanıtı (kart verisiyle). */
+export type ProductList = import('./api').ProductListResponse<ProductSummary>

@@ -7,7 +7,7 @@
 import { FREE_SHIPPING_LIMIT } from '~/stores/cart'
 import { useFavoritesStore } from '~/stores/favorites'
 import { useUiStore } from '~/stores/ui'
-import type { Product } from '~/types'
+import type { Product, ProductInfoKey } from '~/types'
 
 const props = defineProps<{ product: Product }>()
 const color = defineModel<string>('color', { required: true })
@@ -50,15 +50,14 @@ async function share(): Promise<void> {
   }
 }
 
-type InfoKey = 'bilgi' | 'degerlendirme' | 'odeme' | 'teslimat'
-const info = ref<InfoKey>('bilgi')
-const INFO_TITLES: Record<InfoKey, string> = {
+const info = ref<ProductInfoKey>('bilgi')
+const INFO_TITLES: Record<ProductInfoKey, string> = {
   bilgi: 'Ürün Bilgileri',
   degerlendirme: 'Ürün Değerlendirmeleri',
   odeme: 'Ödeme Bilgileri',
   teslimat: 'Teslimat, İade ve Değişim',
 }
-function openInfo(key: InfoKey): void {
+function openInfo(key: ProductInfoKey): void {
   info.value = key
   ui.openDrawer('product-info')
 }

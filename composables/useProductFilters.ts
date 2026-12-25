@@ -1,5 +1,5 @@
 import type { LocationQuery, LocationQueryRaw } from 'vue-router'
-import type { PriceRange, ProductFilterState, ProductQuery, SortOption } from '~/types'
+import type { PriceRange, ProductFilterState, ProductQuery, QueryValue, SortOption } from '~/types'
 
 const SORTS: SortOption[] = ['recommended', 'newest', 'price-asc', 'price-desc', 'best-seller']
 
@@ -13,8 +13,6 @@ export const PRICE_RANGES: PriceRange[] = [
 
 /** Bu sayfaya ait URL anahtarları; diğerleri (ör. arama için ?q=) korunur. */
 const KEYS = ['sort', 'page', 'renk', 'beden', 'fiyat', 'indirim'] as const
-
-type QueryValue = LocationQuery[string] | undefined
 
 function str(v: QueryValue): string {
   const first = Array.isArray(v) ? v[0] : v

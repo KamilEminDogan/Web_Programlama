@@ -1,13 +1,6 @@
 import { useCartStore } from '~/stores/cart'
 import { useUiStore } from '~/stores/ui'
-import type { CartItem, Product } from '~/types'
-
-export interface AddToCartInput {
-  product: Product
-  color: string
-  size: string
-  quantity?: number
-}
+import type { AddToCartInput, CartItem } from '~/types'
 
 /**
  * Sepet iş mantığı: varyant/stok kontrolü, sepete ekleme, bildirim ve mini sepeti açma.

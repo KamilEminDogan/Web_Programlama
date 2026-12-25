@@ -16,6 +16,7 @@ import type {
   ProductColor,
   ProductImage,
   ProductVariant,
+  SeedCategory,
   Store,
 } from '../../types/index'
 
@@ -79,15 +80,6 @@ function slugify(s: string): string {
 }
 
 // --- Kategoriler ---
-interface LeafDef {
-  slug: string
-  name: string
-  gender: Gender
-  types: string[]
-  sizes: string[]
-  priceRange: [number, number]
-}
-
 const adultSizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL']
 const kidSizes = ['5-6 Yaş', '7-8 Yaş', '9-10 Yaş', '11-12 Yaş', '13-14 Yaş']
 const babySizes = ['0-3 Ay', '3-6 Ay', '6-9 Ay', '9-12 Ay', '12-18 Ay']
@@ -101,7 +93,7 @@ const tops: Array<{ slug: string; name: string; gender: Gender | null; parent: s
   { slug: 'bebek', name: 'Bebek', gender: null, parent: 'cocuk' },
 ]
 
-const leaves: Array<LeafDef & { parent: string }> = [
+const leaves: Array<SeedCategory & { parent: string }> = [
   { parent: 'kadin', slug: 'kadin-elbise', name: 'Elbise', gender: 'kadin', types: ['Midi Elbise', 'Mini Elbise', 'Maxi Elbise', 'Gömlek Elbise'], sizes: adultSizes, priceRange: [449, 1299] },
   { parent: 'kadin', slug: 'kadin-tisort', name: 'Tişört', gender: 'kadin', types: ['Bisiklet Yaka Tişört', 'V Yaka Tişört', 'Crop Tişört', 'Baskılı Tişört'], sizes: adultSizes, priceRange: [149, 399] },
   { parent: 'kadin', slug: 'kadin-jean', name: 'Jean', gender: 'kadin', types: ['Mom Jean', 'Wide Leg Jean', 'Skinny Jean', 'Straight Jean'], sizes: adultSizes, priceRange: [499, 999] },
@@ -163,7 +155,7 @@ const collections: Collection[] = collectionDefs.map(([slug, name, description],
   bannerImage: img('collections', slug),
 }))
 
-function collectionFor(leaf: LeafDef): string {
+function collectionFor(leaf: SeedCategory): string {
   if (leaf.gender.includes('bebek') || leaf.gender.includes('cocuk')) return 'kids-club'
   if (leaf.slug.includes('tesettur')) return 'modest'
   if (leaf.slug.includes('jean')) return 'denim-studio'

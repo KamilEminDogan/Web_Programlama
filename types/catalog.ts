@@ -78,3 +78,19 @@ export interface SearchSuggestion {
   label: string
   link: string
 }
+
+/** GET /api/categories/:slug — breadcrumb yolu ile birlikte. */
+export type CategoryDetail = CategoryNode & { path: Category[] }
+
+/** Ana sayfa bölümü: tek geniş görsel veya yan yana iki görsel. */
+export type HomeBlock = { kind: 'full'; banner: Banner } | { kind: 'pair'; banners: Banner[] }
+
+/** Örnek veri üreticisinin (seed) kategori tanımı. */
+export interface SeedCategory {
+  slug: string
+  name: string
+  gender: Gender
+  types: string[]
+  sizes: string[]
+  priceRange: [number, number]
+}

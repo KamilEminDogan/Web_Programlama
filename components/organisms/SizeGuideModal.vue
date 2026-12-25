@@ -1,15 +1,10 @@
 <script setup lang="ts">
 // Beden tablosu modalı. Yetişkin / çocuk / bebek tablosu ürünün cinsiyet grubuna göre seçilir.
 import { useUiStore } from '~/stores/ui'
-import type { Gender } from '~/types'
+import type { Gender, SizeTable } from '~/types'
 
 const props = defineProps<{ gender: Gender }>()
 const ui = useUiStore()
-
-interface SizeTable {
-  columns: string[]
-  rows: string[][]
-}
 
 const ADULT: SizeTable = {
   columns: ['Beden', 'Göğüs (cm)', 'Bel (cm)', 'Basen (cm)'],

@@ -1,10 +1,5 @@
 import { defineStore } from 'pinia'
-import type { UserProfile } from '~/types'
-
-interface SessionUser {
-  uid: string
-  email: string
-}
+import type { SessionUser, UserProfile } from '~/types'
 
 /**
  * Kimlik durumu. Firebase işlemleri (giriş, kayıt, çıkış) useAuth composable'ında;

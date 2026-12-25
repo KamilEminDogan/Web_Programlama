@@ -1,3 +1,5 @@
+import type { MaybeRefOrGetter } from 'vue'
+
 export type ToastType = 'success' | 'error' | 'info'
 
 export interface Toast {
@@ -44,4 +46,27 @@ export type GridView = 'editorial' | 2 | 4
 export interface BreadcrumbItem {
   label: string
   to?: string
+}
+
+export interface FooterGroup {
+  title: string
+  links: Array<{ label: string; to: string }>
+}
+
+/** Beden tablosu modalının içeriği. */
+export interface SizeTable {
+  columns: string[]
+  rows: string[][]
+}
+
+/** Ürün detayındaki bilgi panelinin bölümleri. */
+export type ProductInfoKey = 'bilgi' | 'degerlendirme' | 'odeme' | 'teslimat'
+
+/** URL sorgusundaki tek bir değer (vue-router biçimi). */
+export type QueryValue = string | null | Array<string | null> | undefined
+
+export interface PageSeoOptions {
+  image?: MaybeRefOrGetter<string | undefined>
+  /** Arama motorlarında listelenmesin (ör. arama sonuçları). */
+  noindex?: boolean
 }
