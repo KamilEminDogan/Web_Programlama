@@ -8,7 +8,7 @@ import {
 } from 'firebase/auth'
 import { doc, setDoc } from 'firebase/firestore'
 import { useAuthStore } from '~/stores/auth'
-import type { AuthResult, LoginForm, RegisterForm, UserProfile } from '~/types'
+import type { AuthResult, LoginForm, ProfileInput, RegisterForm, UserProfile } from '~/types'
 
 const MESSAGES: Record<string, string> = {
   'auth/invalid-credential': 'E-posta veya şifre hatalı.',
@@ -26,11 +26,6 @@ const MESSAGES: Record<string, string> = {
 function toMessage(error: unknown): string {
   const code = error instanceof FirebaseError ? error.code : ''
   return MESSAGES[code] ?? 'Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.'
-}
-
-/** Firestore yanıt vermezse form sonsuza kadar beklemesin. */
-function withTimeout(promise: Promise<void>, ms = 8000): Promise<void> {
-  return Promise.race([promise, new Promise<void>((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))])
 }
 
 /** Firebase kimlik işlemleri. Oturum değişikliğini plugins/firebase.client.ts dinler. */
@@ -88,6 +83,29 @@ export function useAuth() {
     }
   }
 
+  /** Profil bilgilerini Firestore'a yazar; boş bırakılan isteğe bağlı alanlar belgeye eklenmez. */
+  async function saveProfile(input: ProfileInput): Promise<AuthResult> {
+    const user = store.sessionUser
+    if (!$firebase || !user) return notConfigured
+    const profile: UserProfile = {
+      uid: user.uid,
+      email: user.email,
+      firstName: input.firstName.trim(),
+      lastName: input.lastName.trim(),
+      createdAt: store.profile?.createdAt ?? new Date().toISOString(),
+      ...(input.phone ? { phone: input.phone.trim() } : {}),
+      ...(input.birthDate ? { birthDate: input.birthDate } : {}),
+      ...(input.gender ? { gender: input.gender } : {}),
+    }
+    try {
+      await withTimeout(setDoc(doc($firebase.db, 'users', user.uid), profile))
+      store.setProfile(profile)
+      return { ok: true }
+    } catch {
+      return { ok: false, message: 'Profil kaydedilemedi. Bağlantınızı kontrol edip tekrar deneyin.' }
+    }
+  }
+
   async function logout(): Promise<void> {
     if ($firebase) {
       await $firebase.flushSync()
@@ -96,5 +114,5 @@ export function useAuth() {
     await navigateTo('/')
   }
 
-  return { login, register, resetPassword, logout }
+  return { login, register, resetPassword, saveProfile, logout }
 }
