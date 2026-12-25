@@ -1,29 +1,28 @@
-# DeFacto Ön Yüz Klonu
+# Lodos: Moda E-Ticaret Ön Yüzü
 
-Web Programlama dersi dönem projesi. Hedef site: **defacto.com.tr**.
+Web Programlama dersi dönem projesi. Örnek alınan site: **defacto.com.tr**.
 Nuxt 3 · Vue 3 · TypeScript (strict) · Pinia · SSR/SSG/CSR · Express (yerel JSON API) · Firebase · Atomic Design
 
-> Eğitim amaçlıdır; yayımlanmaz, ticari kullanılmaz. Görseller yer tutucudur, ürün verisi yapay olarak üretilmiştir.
+> Eğitim amaçlıdır, gerçek satış yapılmaz. Ürün verisi yapaydır. Fotoğraflar Pexels lisanslıdır, kaynakları [GORSELLER.md](GORSELLER.md) dosyasındadır.
 
-## Hedef site seçim gerekçesi
-- Türkiye'nin yaygın moda e-ticaret sitelerinden biri; kadın/erkek/çocuk/bebek altında derin kategori ağacı var.
-- Ürün detayında renk + beden varyantı, beden tablosu, yorumlar ve benzer ürünler gibi zengin etkileşimler var.
-- Mini sepet, giriş modalı, mobil menü, filtre paneli gibi dökümanda istenen modal ve çekmecelerin hepsi sitede karşılığıyla bulunuyor.
-- **Uyarlama:** DeFacto tek markalı bir site olduğu için dökümandaki "marka sayfası" **koleksiyon sayfası** (`/koleksiyon/:slug`, 8 koleksiyon), "mağaza sayfası" da **Mağazalarımız** (mağaza bulucu) ile karşılanmıştır.
+## Hedef site ve seçim gerekçesi
+- DeFacto, Türkiye'nin yaygın moda e-ticaret sitelerinden biri; kadın, erkek, çocuk ve bebek altında derin bir kategori ağacı var.
+- Ürün detayında renk ve beden varyantı, beden tablosu, yorumlar ve benzer ürünler gibi zengin etkileşimler var.
+- Mini sepet, giriş penceresi, mobil menü ve filtre paneli gibi dökümanda istenen pencerelerin hepsinin sitede karşılığı var.
 
-## Tasarım referansı
-Görünüm, hedef sitenin (defacto.com.tr) tarayıcıda incelenmesiyle oluşturuldu (2026-12-24): sayfa yapısı, yazı tipi,
-renkler ve ölçüler sitenin hesaplanmış stillerinden okundu. Ürün fotoğrafları, logo görseli ve metinler kopyalanmadı.
+### Benzerlik
+Sayfa düzenleri hedef siteye bakılarak kuruldu:
+- **Header:** menü düğmesi, ana kategoriler, logo; sağda çerçeveli arama, Giriş, Favorilerim, Sepetim (n). Ana sayfada fotoğrafın üstünde şeffaf.
+- **Menü:** soldan kayan geniş panel; solda ana kategoriler, sağda resimli şerit ve liste.
+- **Arama:** tam ekran açılır; yazarken ürünler güncellenir.
+- **Ana sayfa:** tam ekran görsel, ikili fotoğraf satırları, tam genişlik görseller.
+- **Kategori:** GÖRÜNÜM 1 2 3, sağdan açılan filtre, bir büyük + iki yarım ürün ızgarası, kartın içinde açılan beden listesi.
+- **Ürün detay:** zikzak galeri, düğmenin yerinde açılan beden kutusu, bilgi çekmeceleri, altılı benzer ürünler.
+- **Footer:** hizmet satırı, bağlantı sütunları, bülten formu, popüler kategoriler.
 
-| Öğe | Hedef site | Projede |
-|---|---|---|
-| Yazı tipi | Libre Franklin, ağırlık 300/400, büyük harf | `@fontsource/libre-franklin` (OFL lisanslı, projeye gömülü) |
-| Renkler | metin `#22242a`, indirim `#760807` | `assets/css/main.css` belirteçleri |
-| Fiyat | `2299.99 TL` | `utils/format.ts > formatPrice` |
-| Header | hamburger · logo · çerçeveli arama · GİRİŞ / FAVORİLERİM / SEPETİM (n); ana sayfada şeffaf | `OrganismHeader` |
-| Kategori | alt kategori yazıları, GÖRÜNÜM 1-2-3, FİLTRELER (sağ çekmece, sıralama içinde, UYGULA) | `OrganismProductListing`, `OrganismFilterPanel` |
-| Ürün kartı | küçük büyük-harf ad, kalp, fiyat, renk + sayısı, görselde yuvarlak "+" | `OrganismProductCard`, `OrganismQuickAddModal` |
-| Ürün detay | zikzak galeri, SEÇİLEN RENK + kare renkler, SEPETE EKLE → beden seçimi, bilgi bağlantıları | `OrganismProductGallery`, `OrganismProductPurchase` |
+Farklı olanlar: site adı ve logosu (**Lodos**), fotoğraflar (Pexels ve kendi çizimlerimiz), ürün adları ve metinler. DeFacto'nun adı, logosu ve fotoğrafları kullanılmadı.
+
+DeFacto tek markalı olduğu için dökümandaki "marka sayfası" **koleksiyon sayfası** (`/koleksiyon/:slug`, 8 koleksiyon), "mağaza sayfası" **Mağazalar** (`/magazalar`) ile karşılandı.
 
 ## Kurulum ve çalıştırma
 Gereksinim: Node.js 20.19+ veya 22.12+
@@ -41,6 +40,7 @@ Diğer komutlar:
 |---|---|
 | `npm run seed` | `server-api/data/*.json` örnek verisini yeniden üretir |
 | `npm run typecheck` | vue-tsc ile tip kontrolü |
+| `npm test` | Vitest birim testleri (doğrulama, sepet birleştirme, kargo, fiyat) |
 | `npm run lint:layers` | Atomic Design katman kurallarını denetler (atom/molecule store veya üst katman kullanamaz) |
 | `npm run build` | Üretim derlemesi (SSG sayfaları da üretilir) |
 | `npm run generate` | Statik çıktı (`.output/public`) |
@@ -53,19 +53,20 @@ Diğer komutlar:
 │   ├── atoms/          # <Atom...>     en küçük parçalar, store/API yok
 │   ├── molecules/      # <Molecule...> atom birleşimleri, yalnızca prop/emit
 │   └── organisms/      # <Organism...> bağımsız bölümler, store kullanabilir
-├── layouts/            # templates: default, auth, checkout, account
+├── layouts/            # templates: default, info, auth, checkout, account
 ├── pages/              # dosya tabanlı rotalar (34 sayfa)
-├── stores/             # auth, cart, favorites, catalog, ui
-├── composables/        # useMediaUrl, useDebounce, … 
-├── middleware/         # auth, guest, cart-not-empty
+├── stores/             # auth, cart, checkout, favorites, catalog, ui
+├── composables/        # useAuth, useCart, useOrders, useReviews, …
+├── middleware/         # auth, guest, cart-not-empty, checkout-address
 ├── plugins/            # api.ts ($api), firebase.client.ts, cart.client.ts
 ├── types/              # tüm TypeScript tipleri (Nuxt + Express ortak)
-├── utils/              # formatPrice, discountPercent
+├── utils/              # biçimlendirme, doğrulama, kargo, sipariş yardımcıları
+├── tests/              # Vitest birim testleri
 ├── server-api/
 │   ├── src/            # Express uygulaması (routes/, lib/)
-│   ├── scripts/seed.ts # örnek veri üretici
+│   ├── scripts/        # catalog.ts (ürün listesi), seed.ts (veri üretici)
 │   ├── data/*.json     # katalog verisi
-│   └── public/images/  # (isteğe bağlı) gerçek görseller; yoksa SVG yer tutucu üretilir
+│   └── public/images/  # fotoğraflar (kaynaklar: GORSELLER.md)
 ├── firestore.rules     # Firestore güvenlik kuralları
 ├── nuxt.config.ts      # routeRules, runtimeConfig
 ├── AGENTS.md           # yapay zeka ajanı kuralları
@@ -85,16 +86,16 @@ Diğer komutlar:
 | `/kampanyalar/:slug` | `kampanyalar/[slug].vue` | SSR | default | — | Kampanya + ürünleri |
 | `/indirim` | `indirim.vue` | SSR | default | — | İndirimli ürün listesi |
 | `/magazalar` | `magazalar.vue` | SSR | default | — | Mağaza bulucu, SEO (yerel arama) |
-| `/hakkimizda` | `hakkimizda.vue` | SSG | default | — | Nadiren değişir |
-| `/sss` | `sss.vue` | SSG | default | — | Nadiren değişir |
-| `/iletisim` | `iletisim.vue` | SSG | default | — | Form istemcide çalışır, sayfa statik |
-| `/gizlilik-politikasi` | `gizlilik-politikasi.vue` | SSG | default | — | Yasal metin |
-| `/iade-ve-degisim` | `iade-ve-degisim.vue` | SSG | default | — | Yasal metin |
-| `/kullanim-kosullari` | `kullanim-kosullari.vue` | SSG | default | — | Yasal metin |
-| `/kargo-ve-teslimat` | `kargo-ve-teslimat.vue` | SSG | default | — | Bilgilendirme |
-| `/islem-rehberi` | `islem-rehberi.vue` | SSG | default | — | Bilgilendirme |
+| `/hakkimizda` | `hakkimizda.vue` | SSG | info | — | Nadiren değişir |
+| `/sss` | `sss.vue` | SSG | info | — | Nadiren değişir |
+| `/iletisim` | `iletisim.vue` | SSG | info | — | Form istemcide çalışır, sayfa statik |
+| `/gizlilik-politikasi` | `gizlilik-politikasi.vue` | SSG | info | — | Yasal metin |
+| `/iade-ve-degisim` | `iade-ve-degisim.vue` | SSG | info | — | Yasal metin |
+| `/kullanim-kosullari` | `kullanim-kosullari.vue` | SSG | info | — | Yasal metin |
+| `/kargo-ve-teslimat` | `kargo-ve-teslimat.vue` | SSG | info | — | Bilgilendirme |
+| `/islem-rehberi` | `islem-rehberi.vue` | SSG | info | — | Bilgilendirme |
 | `/sepet` | `sepet.vue` | CSR | default | — | Kullanıcıya özel, localStorage |
-| `/odeme/*` | `odeme.vue` + `odeme/{index,adres,kargo,odeme-bilgileri}.vue` | CSR | checkout | auth, cart-not-empty | İç içe çok adımlı akış |
+| `/odeme/*` | `odeme.vue` + `odeme/{index,adres,kargo,odeme-bilgileri}.vue` | CSR | checkout | auth, cart-not-empty, checkout-address | İç içe çok adımlı akış |
 | `/siparis-onay/:id` | `siparis-onay/[id].vue` | CSR | default | auth | Kullanıcıya özel |
 | `/giris` | `giris.vue` | CSR | auth | guest | Oturum durumu istemcide |
 | `/uye-ol` | `uye-ol.vue` | CSR | auth | guest | 〃 |
@@ -109,11 +110,11 @@ Diğer komutlar:
 
 | Katman | Adet | Bileşenler |
 |---|---|---|
-| Atom | 18 | Badge, Button, Checkbox, ColorSwatch, Divider, Icon, IconButton, Input, Logo, Price, Radio, Rating, Select, SizeChip, Skeleton, Spinner, Tag, Textarea |
-| Molecule | 16 | Accordion, Breadcrumb, CartItem, ColorPicker, Drawer, EmptyState, FavoriteToggle, FormField, Modal, Pagination, PasswordField, ProductPrice, QuantitySelector, RatingSummary, SearchBar, SizePicker |
-| Organism | 22 | AccountNav, CheckoutSteps, FilterPanel, Footer, Header, LoginForm, MenuDrawer, MiniCart, PageStub (geçici), PasswordResetForm, ProductCard, ProductCarousel, ProductGallery, ProductGrid, ProductListing, ProductPurchase, ProductReviews, QuickAddModal, RegisterForm, SearchBox, SizeGuideModal, ToastStack |
+| Atom | 19 | Badge, Button, Checkbox, ColorSwatch, Divider, Icon, IconButton, Input, Logo, MenuToggle, Price, Radio, Rating, Select, SizeChip, Skeleton, Spinner, Tag, Textarea |
+| Molecule | 19 | Accordion, AddressText, Breadcrumb, CartItem, CartTotals, ColorPicker, Drawer, EmptyState, FavoriteToggle, FormField, Modal, Pagination, PasswordField, ProductPrice, QuantitySelector, RatingInput, RatingSummary, SearchBar, SizePicker |
+| Organism | 30 | AccountNav, AddressModal, CheckoutSteps, CheckoutSummary, ContactForm, FilterPanel, Footer, Header, LoginForm, LoginModal, MenuDrawer, MiniCart, NewsletterForm, OrderDetails, PasswordResetForm, PaymentForm, ProductCard, ProductCarousel, ProductGallery, ProductGrid, ProductListing, ProductPurchase, ProductReviews, ProfileForm, QuickAddModal, QuickSizePanel, RegisterForm, SearchBox, SizeGuideModal, ToastStack |
 
-Composable'lar (9): `usePageSeo`, `useAuth`, `useCloudSync`, `useCart`, `useToast`, `useDebounce`, `useMediaUrl`, `useProductFilters`, `useProductList`.
+Composable'lar (13): `useAddresses`, `useAuth`, `useCart`, `useCloudSync`, `useDebounce`, `useFirestore`, `useMediaUrl`, `useOrders`, `usePageSeo`, `useProductFilters`, `useProductList`, `useReviews`, `useToast`.
 
 ### Filtreleme nasıl çalışır?
 Tek doğruluk kaynağı URL'dir: `/kategori/kadin?renk=siyah,mavi&beden=M&fiyat=250-500&sort=price-asc&page=2`.
@@ -129,14 +130,14 @@ Durumları `stores/ui.ts` yönetir (aynı anda tek modal / tek çekmece).
 | Mini sepet çekmecesi | ✅ |
 | Toast bildirimleri | ✅ |
 | Arama öneri paneli | ✅ |
-| Hamburger menü paneli (sekmeli) | ✅ |
-| Filtre paneli (sağ çekmece, UYGULA ile) | ✅ |
+| Mobil menü | ✅ |
+| Filtre paneli (sağdan açılan çekmece) | ✅ |
 | Beden tablosu modalı | ✅ |
-| Adres ekle/düzenle modalı | ⏳ |
-| Giriş modalı | ⏳ |
+| Adres ekle/düzenle penceresi | ✅ |
+| Giriş penceresi (ödemeye geçerken, yorum yazarken) | ✅ |
 | Hızlı ekle / ürün önizleme (kart üzerindeki +) | ✅ |
-| Beden seçim paneli (ürün detay) | ✅ |
-| Ürün bilgi paneli (ürün bilgileri, değerlendirmeler, ödeme, teslimat) | ✅ |
+| Tam ekran arama, beden seçimi, ürün bilgi paneli | ✅ |
+| Silme onayı (adres) | ✅ |
 
 ## Express API uçları
 Hepsi `GET`. Başarılı yanıt: `{ data, meta? }`. Hata: `{ error: { code, message } }` + 400/404/500.
@@ -149,27 +150,32 @@ Hepsi `GET`. Başarılı yanıt: `{ data, meta? }`. Hata: `{ error: { code, mess
 | `/api/products/:slug/similar` | `limit` |
 | `/api/categories` | — (ağaç) |
 | `/api/categories/:slug` | — (alt kategoriler + breadcrumb yolu) |
-| `/api/menu` | — (header mega menü) |
+| `/api/menu` | — (menü ağacı) |
 | `/api/collections`, `/api/collections/:slug` | — |
 | `/api/campaigns`, `/api/campaigns/:slug` | — |
-| `/api/banners` | `placement=home-hero|home-grid|home-drop|category-top` |
+| `/api/banners` | `placement=home-hero, home-grid, category-top` |
 | `/api/stores` | `city` |
 | `/api/recommendations` | — |
 | `/api/search/suggestions` | `q` (boşsa popüler aramalar) |
-| `/images/:folder/:file.svg` | `public/images`'ta dosya yoksa yer tutucu SVG |
+| `/images/cizim/:file` | Kıyafet çizimi, ör. `elbise-mercan-1.svg` |
 
 ## Firebase
 - Koleksiyonlar: `users/{uid}` (+ `addresses` alt koleksiyonu), `carts/{uid}`, `favorites/{uid}`, `orders/{id}`, `reviews/{id}`.
 - Güvenlik kuralları: `firestore.rules` (kullanıcı yalnızca kendi verisine erişir). Firebase Console > Firestore > Rules'a yapıştırılır.
 
-## Marka ve görseller
-- **Marka adı:** "DeFacto", yazı logo "DEFACTO" (`brand.ts`). Gerçek logo görseli kullanılmaz; metin logo projenin kendi yazı stiliyle çizilir.
-- **Görseller:** Sitenin ürün fotoğrafları kullanılmaz. Ücretsiz lisanslı / yapay zeka üretimi görseller `server-api/public/images/` altına konur, `npm run seed` ile bağlanır. Eksik görselin yerine yer tutucu çıkar. Ayrıntılı liste ve kaynak kaydı: **[GORSELLER.md](GORSELLER.md)**.
+## Sipariş akışı
+1. Misafir sepeti `localStorage`'da tutulur. Ödemeye geçerken giriş penceresi açılır, sepet hesaptakiyle birleşir.
+2. `/odeme/adres` → `/odeme/kargo` → `/odeme/odeme-bilgileri`. Seçimler `stores/checkout.ts` içinde taşınır; `checkout-address` middleware'i adressiz ilerlemeyi engeller.
+3. Kart alanları yalnızca doğrulanır (Luhn, tarih, CVC); hiçbir yere kaydedilmez. Deneme kartı: `4242 4242 4242 4242`.
+4. Sipariş `orders/{id}` olarak yazılır, sepet boşalır, `/siparis-onay/:id` açılır.
 
-## Bilinen eksikler (iskelet aşaması)
-- Hazır olanlar: ana sayfa, kategori / arama / indirim / koleksiyon / kampanya listeleri (filtre + sıralama + sayfalama), kampanyalar, mağazalar, ürün detay (galeri, renk/beden, sepete ekle, beden tablosu, benzer ürünler, JSON-LD), header/mega menü/arama, mini sepet, mobil menü.
-- Yer tutucu kalanlar: sepet sayfası, ödeme adımları, hesap sayfaları, statik bilgi sayfaları.
-- Ürün yorumları Firebase ile gelecek (şimdilik yalnızca puan özeti).
-- Giriş, kayıt, şifre sıfırlama ve sepet/favori eşlemesi yazıldı (`useAuth`, `useCloudSync`); gerçek Firebase projesiyle denenmesi gerekiyor.
-- Ödeme akışı henüz yok.
-- Görsel tasarım belirteçleri (`assets/css/main.css`) hedef siteye göre ince ayar bekliyor.
+## Test hesabı
+Uygulamadan `/uye-ol` ile oluşturulan bir hesap yeterlidir. Öğretim elemanı için hazırlanan test hesabının bilgileri repoya yazılmaz, teslimle birlikte ayrıca iletilir. Bu hesapta en az bir örnek sipariş bulunur.
+
+## Bilinen eksikler
+- Ödeme, iletişim ve bülten formları simülasyondur; tahsilat yapılmaz, mesaj gönderilmez, e-posta kaydedilmez.
+- Sipariş durumu "Hazırlanıyor" olarak kalır; durumu değiştiren bir yönetim paneli yoktur.
+- Ürün puanı ve puan sayısı örnek veridir; yazılan yorumlar bu ortalamayı değiştirmez.
+- Stok örnek veridir, siparişten sonra düşmez.
+- Fotoğrafı olmayan 68 ürün çizimle gösterilir.
+- `npm run generate` yalnızca statik (SSG) sayfaları üretir; SSR sayfaları için Node sunucusu ve Express API gerekir.
