@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { db } from './lib/db'
 import { fail, ok } from './lib/http'
-import { placeholderSvg } from './lib/placeholder'
+import { drawingSvg } from './lib/drawings'
 import { catalogRouter } from './routes/catalog'
 import { productsRouter } from './routes/products'
 import { searchRouter } from './routes/search'
@@ -18,15 +18,12 @@ app.disable('x-powered-by')
 app.use(cors({ origin: CORS_ORIGIN.split(',') }))
 app.use(express.json())
 
-// Görseller: önce server-api/public/images altındaki gerçek dosya, yoksa SVG yer tutucu
+// Görseller: public/images altındaki fotoğraflar ve fotoğrafı olmayan ürünler için kendi çizimlerimiz
 app.use('/images', express.static(join(PUBLIC_DIR, 'images'), { maxAge: '1d' }))
-app.get('/images/:folder/:file', (req, res) => {
-  const { folder, file } = req.params
-  if (!/^[a-z0-9-]+$/.test(folder) || !/^[a-z0-9-]+\.svg$/.test(file)) {
-    return fail(res, 'BAD_REQUEST', 'Geçersiz görsel yolu.')
-  }
-  // Buraya yalnızca public/images altında dosya yoksa gelinir (express.static next() çağırır)
-  res.type('image/svg+xml').set('Cache-Control', 'public, max-age=86400').send(placeholderSvg(folder, file))
+app.get('/images/cizim/:file', (req, res) => {
+  const svg = drawingSvg(req.params.file)
+  if (!svg) return fail(res, 'NOT_FOUND', 'Görsel bulunamadı.')
+  res.type('image/svg+xml').set('Cache-Control', 'public, max-age=86400').send(svg)
 })
 
 app.get('/api/health', (_req, res) => ok(res, { status: 'ok', products: db.products.length }))
