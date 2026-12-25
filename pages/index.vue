@@ -1,114 +1,78 @@
 <script setup lang="ts">
-import type { ApiResponse, Banner, HomeBlock, ProductListResponse, ProductSummary } from '~/types'
+import type { ApiResponse, Banner, HomeBlock } from '~/types'
 
-// SSR · Ana sayfa. Hedef sitedeki gibi alt alta dizilmiş tam genişlik kampanya görselleri
-// (header bunların üstünde şeffaf), ardından "Yeni ne var bu hafta?" ve yeni ürünler.
+// SSR · Ana sayfa. Alt alta tam genişlik görseller ve ikili satırlar (header bunların üstünde şeffaf).
 const { $api } = useNuxtApp()
 const media = useMediaUrl()
 
 const { data, status, error, refresh } = await useAsyncData('home', async () => {
-  const [hero, grid, drop, latest] = await Promise.all([
+  const [hero, grid] = await Promise.all([
     $api<ApiResponse<Banner[]>>('/api/banners', { query: { placement: 'home-hero' } }),
     $api<ApiResponse<Banner[]>>('/api/banners', { query: { placement: 'home-grid' } }),
-    $api<ApiResponse<Banner[]>>('/api/banners', { query: { placement: 'home-drop' } }),
-    $api<ProductListResponse<ProductSummary>>('/api/products', { query: { sort: 'newest', limit: 8 } }),
   ])
-  return { hero: hero.data, grid: grid.data, drop: drop.data[0] ?? null, latest: latest.data }
+  return { hero: hero.data, grid: grid.data }
 })
 
 /** Sıra: büyük görsel, ikili satır, büyük görsel, ikili satır… */
 const blocks = computed<HomeBlock[]>(() => {
   const hero = data.value?.hero ?? []
   const grid = data.value?.grid ?? []
-  const out: HomeBlock[] = []
-  const rounds = Math.max(hero.length, Math.ceil(grid.length / 2))
-  for (let i = 0; i < rounds; i++) {
-    const h = hero[i]
-    if (h) out.push({ kind: 'full', banner: h })
+  return hero.flatMap((banner, i) => {
     const pair = grid.slice(i * 2, i * 2 + 2)
-    if (pair.length) out.push({ kind: 'pair', banners: pair })
-  }
-  return out
+    const full: HomeBlock = { kind: 'full', banner }
+    return pair.length ? [full, { kind: 'pair', banners: pair } satisfies HomeBlock] : [full]
+  })
 })
 
-useSeoMeta({
-  title: 'Kadın, Erkek, Çocuk Giyim',
-  description: 'Yeni sezon kadın, erkek ve çocuk giyim ürünleri. Eğitim amaçlı e-ticaret ön yüz klonu.',
-  ogTitle: `${useAppConfig().brand.name} – Online Alışveriş`,
-  ogDescription: 'Yeni sezon kadın, erkek ve çocuk giyim ürünleri.',
+usePageSeo('Kadın, Erkek ve Çocuk Giyim', 'Yeni sezon elbise, kaban, jean, gömlek ve çocuk giyim.', {
+  image: () => media(data.value?.hero[0]?.image),
 })
 </script>
 
 <template>
-  <div class="home">
-    <!-- Yükleniyor -->
-    <div v-if="status === 'pending'" class="home__loading">
-      <AtomSkeleton aspect="16 / 7" />
-      <AtomSkeleton aspect="16 / 7" />
-    </div>
+  <div>
+    <div v-if="status === 'pending'" class="home__loading"><AtomSkeleton aspect="16 / 9" /></div>
 
-    <!-- Hata -->
-    <div v-else-if="error || !data" class="home__error">
-      <MoleculeEmptyState icon="info" title="İçerik yüklenemedi" text="Katalog API'sine ulaşılamıyor. (npm run api çalışıyor mu?)">
+    <div v-else-if="error || !data" class="home__loading">
+      <MoleculeEmptyState icon="info" title="İçerik yüklenemedi" text="Bağlantınızı kontrol edip tekrar deneyin.">
         <AtomButton variant="secondary" @click="() => refresh()">Tekrar Dene</AtomButton>
       </MoleculeEmptyState>
     </div>
 
     <template v-else>
+      <h1 class="visually-hidden">Kadın, erkek ve çocuk giyim</h1>
       <template v-for="(b, bi) in blocks" :key="bi">
-        <!-- Tam genişlik görsel -->
-        <NuxtLink v-if="b.kind === 'full'" :to="b.banner.link" class="banner banner--full">
+        <NuxtLink v-if="b.kind === 'full'" :to="b.banner.link" class="banner banner--full" :class="{ 'banner--first': bi === 0 }">
           <picture>
             <source v-if="b.banner.mobileImage" media="(max-width: 767px)" :srcset="media(b.banner.mobileImage)" />
             <img :src="media(b.banner.image)" :alt="b.banner.title" :loading="bi === 0 ? 'eager' : 'lazy'" :fetchpriority="bi === 0 ? 'high' : undefined" />
           </picture>
-          <span class="banner__text">
-            <strong class="banner__title">{{ b.banner.title }}</strong>
-            <span v-if="b.banner.subtitle" class="banner__sub">{{ b.banner.subtitle }}</span>
-          </span>
+          <strong class="banner__title">{{ b.banner.title }}</strong>
         </NuxtLink>
 
-        <!-- İkili satır -->
-        <div v-else class="banner-pair">
-          <NuxtLink v-for="p in b.banners" :key="p.id" :to="p.link" class="banner banner--half">
-            <img :src="media(p.mobileImage ?? p.image)" :alt="p.title" loading="lazy" />
-            <span class="banner__text banner__text--bottom">
-              <strong class="banner__title banner__title--sm">{{ p.title }}</strong>
-            </span>
+        <div v-else class="pair" :class="{ 'pair--tall': bi === 1 }">
+          <NuxtLink v-for="(p, pi) in b.banners" :key="p.id" :to="p.link" class="banner banner--half" :aria-label="p.title">
+            <img :src="media(p.image)" :alt="p.title" loading="lazy" />
+            <strong v-if="pi === 0" class="banner__title">{{ p.title }}</strong>
           </NuxtLink>
         </div>
       </template>
 
-      <!-- Yeni ne var bu hafta? -->
-      <section class="drop">
-        <NuxtLink :to="data.drop?.link ?? '/kampanyalar/yeni-sezon'" class="drop__head">
-          <h2 class="drop__title">{{ data.drop?.title ?? 'Yeni ne var bu hafta?' }}</h2>
-          <span class="drop__sub">Aşağı kaydırın</span>
-          <span class="drop__line" aria-hidden="true" />
-        </NuxtLink>
-        <div class="content">
-          <OrganismProductGrid :products="data.latest" />
-        </div>
-      </section>
+      <div data-banners-end />
     </template>
   </div>
 </template>
 
 <style scoped>
 .home__loading {
-  display: grid;
-  gap: 2px;
-  padding-top: var(--header-h);
-}
-.home__error {
-  padding-top: calc(var(--header-h) + var(--space-8));
+  padding-top: 68px;
 }
 .banner {
   position: relative;
   display: block;
   overflow: hidden;
-  color: #fff;
   background: var(--color-bg-soft);
+  color: #fff;
 }
 .banner img {
   width: 100%;
@@ -116,79 +80,68 @@ useSeoMeta({
   object-fit: cover;
 }
 .banner--full {
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 390 / 610;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 }
 .banner--half {
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 195 / 280;
 }
-.banner-pair {
-  display: grid;
+.banner--half img {
+  object-position: center 20%;
 }
-.banner__text {
+/* Yazı her fotoğrafta okunsun */
+.banner::after {
+  content: '';
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: var(--space-2);
-  padding: var(--space-6);
-  text-align: center;
-  text-transform: uppercase;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25);
-}
-.banner__text--bottom {
-  place-content: end center;
-  padding-bottom: var(--space-8);
+  inset: 55% 0 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.35));
+  pointer-events: none;
 }
 .banner__title {
-  font-size: clamp(30px, 5vw, 64px);
-  font-weight: 600;
+  position: absolute;
+  z-index: 1;
+  left: 4.8%;
+  bottom: 13%;
+  font-size: clamp(18px, 2.1vw, 34px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.06em;
+}
+.banner--first::after {
+  inset: 0;
+  background: rgba(0, 0, 0, 0.12);
+}
+.banner--first .banner__title {
+  left: 50%;
+  bottom: 10%;
+  width: 6em;
+  transform: translateX(-50%);
+  font-size: clamp(40px, 4.4vw, 80px);
+  font-weight: 900;
   font-style: italic;
-  line-height: 0.95;
-  letter-spacing: -0.01em;
-}
-.banner__title--sm {
-  font-size: clamp(20px, 2.4vw, 32px);
-}
-.banner__sub {
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-regular);
-  letter-spacing: 0.1em;
-}
-.drop {
-  padding: var(--space-12) 0 var(--space-8);
-}
-.drop__head {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-1);
-  margin-bottom: var(--space-8);
-  text-transform: uppercase;
-}
-.drop__title {
-  margin: 0;
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-light);
-}
-.drop__sub {
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-regular);
-}
-.drop__line {
-  width: 1px;
-  height: 56px;
-  margin-top: var(--space-4);
-  background: var(--color-text);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  text-align: center;
 }
 @media (min-width: 768px) {
-  .banner--full {
-    aspect-ratio: 16 / 7;
+  .banner--first {
+    aspect-ratio: 1430 / 867;
   }
-  .banner-pair {
-    grid-template-columns: 1fr 1fr;
+  .banner--first .banner__title {
+    bottom: auto;
+    top: 44%;
+  }
+  .banner--full:not(.banner--first) {
+    aspect-ratio: 1430 / 628;
   }
   .banner--half {
-    aspect-ratio: 8 / 7;
+    aspect-ratio: 715 / 628;
+  }
+  .pair--tall .banner--half {
+    aspect-ratio: 715 / 868;
   }
 }
 </style>
