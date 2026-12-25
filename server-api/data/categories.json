@@ -5,7 +5,7 @@
     "name": "Kadın",
     "parentSlug": null,
     "gender": "kadin",
-    "image": "/images/categories/kadin.svg",
+    "image": "/images/urunler/kadin-elbise/denim-1.webp",
     "order": 0
   },
   {
@@ -14,7 +14,7 @@
     "name": "Erkek",
     "parentSlug": null,
     "gender": "erkek",
-    "image": "/images/categories/erkek.svg",
+    "image": "/images/urunler/erkek-tisort/siyah-1.webp",
     "order": 1
   },
   {
@@ -23,7 +23,7 @@
     "name": "Çocuk",
     "parentSlug": null,
     "gender": null,
-    "image": "/images/categories/cocuk.svg",
+    "image": "/images/urunler/kiz-bebek/orgu-1.webp",
     "order": 2
   },
   {
@@ -32,7 +32,7 @@
     "name": "Kız Çocuk",
     "parentSlug": "cocuk",
     "gender": "kiz-cocuk",
-    "image": "/images/categories/kiz-cocuk.svg",
+    "image": "/images/cizim/elbise-mercan-1.svg",
     "order": 3
   },
   {
@@ -41,7 +41,7 @@
     "name": "Erkek Çocuk",
     "parentSlug": "cocuk",
     "gender": "erkek-cocuk",
-    "image": "/images/categories/erkek-cocuk.svg",
+    "image": "/images/cizim/tisort-mavi-1.svg",
     "order": 4
   },
   {
@@ -50,7 +50,7 @@
     "name": "Bebek",
     "parentSlug": "cocuk",
     "gender": null,
-    "image": "/images/categories/bebek.svg",
+    "image": "/images/urunler/kiz-bebek/orgu-1.webp",
     "order": 5
   },
   {
@@ -59,8 +59,8 @@
     "name": "Elbise",
     "parentSlug": "kadin",
     "gender": "kadin",
-    "image": "/images/categories/kadin-elbise.svg",
-    "order": 0
+    "image": "/images/urunler/kadin-elbise/denim-1.webp",
+    "order": 6
   },
   {
     "id": "cat-8",
@@ -68,8 +68,8 @@
     "name": "Tişört",
     "parentSlug": "kadin",
     "gender": "kadin",
-    "image": "/images/categories/kadin-tisort.svg",
-    "order": 1
+    "image": "/images/urunler/kadin-tisort/crop-beyaz-1.webp",
+    "order": 7
   },
   {
     "id": "cat-9",
@@ -77,8 +77,8 @@
     "name": "Jean",
     "parentSlug": "kadin",
     "gender": "kadin",
-    "image": "/images/categories/kadin-jean.svg",
-    "order": 2
+    "image": "/images/urunler/kadin-jean/mavi-1.webp",
+    "order": 8
   },
   {
     "id": "cat-10",
@@ -86,8 +86,8 @@
     "name": "Dış Giyim",
     "parentSlug": "kadin",
     "gender": "kadin",
-    "image": "/images/categories/kadin-dis-giyim.svg",
-    "order": 3
+    "image": "/images/urunler/kadin-dis-giyim/kemerli-1.webp",
+    "order": 9
   },
   {
     "id": "cat-11",
@@ -95,8 +95,8 @@
     "name": "Sweatshirt",
     "parentSlug": "kadin",
     "gender": "kadin",
-    "image": "/images/categories/kadin-sweatshirt.svg",
-    "order": 4
+    "image": "/images/urunler/kadin-sweatshirt/gri-1.webp",
+    "order": 10
   },
   {
     "id": "cat-12",
@@ -104,8 +104,8 @@
     "name": "Tesettür Giyim",
     "parentSlug": "kadin",
     "gender": "kadin",
-    "image": "/images/categories/kadin-tesettur-giyim.svg",
-    "order": 5
+    "image": "/images/cizim/tunik-lacivert-1.svg",
+    "order": 11
   },
   {
     "id": "cat-13",
@@ -113,8 +113,8 @@
     "name": "Tişört",
     "parentSlug": "erkek",
     "gender": "erkek",
-    "image": "/images/categories/erkek-tisort.svg",
-    "order": 6
+    "image": "/images/urunler/erkek-tisort/siyah-1.webp",
+    "order": 12
   },
   {
     "id": "cat-14",
@@ -122,8 +122,8 @@
     "name": "Gömlek",
     "parentSlug": "erkek",
     "gender": "erkek",
-    "image": "/images/categories/erkek-gomlek.svg",
-    "order": 7
+    "image": "/images/urunler/erkek-gomlek/ekose-1.webp",
+    "order": 13
   },
   {
     "id": "cat-15",
@@ -131,8 +131,8 @@
     "name": "Jean",
     "parentSlug": "erkek",
     "gender": "erkek",
-    "image": "/images/categories/erkek-jean.svg",
-    "order": 8
+    "image": "/images/urunler/erkek-jean/siyah-1.webp",
+    "order": 14
   },
   {
     "id": "cat-16",
@@ -140,17 +140,17 @@
     "name": "Dış Giyim",
     "parentSlug": "erkek",
     "gender": "erkek",
-    "image": "/images/categories/erkek-dis-giyim.svg",
-    "order": 9
+    "image": "/images/urunler/erkek-dis-giyim/deri-1.webp",
+    "order": 15
   },
   {
     "id": "cat-17",
     "slug": "erkek-esofman",
-    "name": "Eşofman",
+    "name": "Eşofman ve Sweatshirt",
     "parentSlug": "erkek",
     "gender": "erkek",
-    "image": "/images/categories/erkek-esofman.svg",
-    "order": 10
+    "image": "/images/urunler/erkek-esofman/beyaz-1.webp",
+    "order": 16
   },
   {
     "id": "cat-18",
@@ -158,8 +158,8 @@
     "name": "Elbise",
     "parentSlug": "kiz-cocuk",
     "gender": "kiz-cocuk",
-    "image": "/images/categories/kiz-cocuk-elbise.svg",
-    "order": 11
+    "image": "/images/cizim/elbise-mercan-1.svg",
+    "order": 17
   },
   {
     "id": "cat-19",
@@ -167,8 +167,8 @@
     "name": "Tişört",
     "parentSlug": "kiz-cocuk",
     "gender": "kiz-cocuk",
-    "image": "/images/categories/kiz-cocuk-tisort.svg",
-    "order": 12
+    "image": "/images/cizim/tisort-pembe-1.svg",
+    "order": 18
   },
   {
     "id": "cat-20",
@@ -176,8 +176,8 @@
     "name": "Tişört",
     "parentSlug": "erkek-cocuk",
     "gender": "erkek-cocuk",
-    "image": "/images/categories/erkek-cocuk-tisort.svg",
-    "order": 13
+    "image": "/images/cizim/tisort-mavi-1.svg",
+    "order": 19
   },
   {
     "id": "cat-21",
@@ -185,8 +185,8 @@
     "name": "Pantolon",
     "parentSlug": "erkek-cocuk",
     "gender": "erkek-cocuk",
-    "image": "/images/categories/erkek-cocuk-pantolon.svg",
-    "order": 14
+    "image": "/images/cizim/jean-mavi-1.svg",
+    "order": 20
   },
   {
     "id": "cat-22",
@@ -194,8 +194,8 @@
     "name": "Kız Bebek",
     "parentSlug": "bebek",
     "gender": "kiz-bebek",
-    "image": "/images/categories/kiz-bebek.svg",
-    "order": 15
+    "image": "/images/urunler/kiz-bebek/orgu-1.webp",
+    "order": 21
   },
   {
     "id": "cat-23",
@@ -203,7 +203,7 @@
     "name": "Erkek Bebek",
     "parentSlug": "bebek",
     "gender": "erkek-bebek",
-    "image": "/images/categories/erkek-bebek.svg",
-    "order": 16
+    "image": "/images/urunler/erkek-bebek/cizgili-1.webp",
+    "order": 22
   }
 ]

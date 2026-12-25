@@ -16,8 +16,8 @@ export interface CategoryNode extends Category {
 }
 
 /**
- * DeFacto tek markalı bir site; dökümandaki "marka" gereksinimi
- * alt koleksiyonlarla (DeFacto Fit, Basic, Lisanslı ürünler vb.) karşılanır.
+ * Lodos tek markalı bir mağaza; dökümandaki "marka" gereksinimi
+ * adını rüzgârlardan alan koleksiyonlarla (Poyraz, Meltem, Karayel…) karşılanır.
  */
 export interface Collection {
   id: string
@@ -40,7 +40,7 @@ export interface Campaign {
   conditions: string[]
 }
 
-export type BannerPlacement = 'home-hero' | 'home-grid' | 'home-drop' | 'category-top'
+export type BannerPlacement = 'home-hero' | 'home-grid' | 'category-top'
 
 export interface Banner {
   id: string
@@ -82,15 +82,27 @@ export interface SearchSuggestion {
 /** GET /api/categories/:slug — breadcrumb yolu ile birlikte. */
 export type CategoryDetail = CategoryNode & { path: Category[] }
 
-/** Ana sayfa bölümü: tek geniş görsel veya yan yana iki görsel. */
-export type HomeBlock = { kind: 'full'; banner: Banner } | { kind: 'pair'; banners: Banner[] }
+/** Örnek veri üreticisinin (seed) elle yazılan ürün tanımı. */
+export interface SeedProduct {
+  name: string
+  material: string
+  /** "siyah" → çizim, "siyah=klasor/ad" → fotoğraf */
+  colors: string[]
+  fit?: string
+}
 
 /** Örnek veri üreticisinin (seed) kategori tanımı. */
 export interface SeedCategory {
+  parent: string
   slug: string
   name: string
   gender: Gender
-  types: string[]
+  collection: string
+  drawing: string
   sizes: string[]
   priceRange: [number, number]
+  products: SeedProduct[]
 }
+
+/** Ana sayfa bölümü: tam genişlik görsel veya ikili satır. */
+export type HomeBlock = { kind: 'full'; banner: Banner } | { kind: 'pair'; banners: Banner[] }

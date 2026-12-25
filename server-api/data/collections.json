@@ -1,66 +1,66 @@
 [
   {
     "id": "col-1",
-    "slug": "dfit",
-    "name": "DFit Spor",
-    "description": "Antrenman ve günlük spor için performans koleksiyonu.",
-    "logoText": "DFIT SPOR",
-    "bannerImage": "/images/collections/dfit.svg"
+    "slug": "poyraz",
+    "name": "Poyraz",
+    "description": "Kuzeydoğudan gelen soğuğa karşı kaban, mont ve trençkotlar.",
+    "logoText": "Poyraz",
+    "bannerImage": "/images/collections/poyraz.webp"
   },
   {
     "id": "col-2",
-    "slug": "basic",
-    "name": "Basic",
-    "description": "Her gardırobun temel parçaları.",
-    "logoText": "BASIC",
-    "bannerImage": "/images/collections/basic.svg"
+    "slug": "meltem",
+    "name": "Meltem",
+    "description": "Hafif kumaşlar ve hareketli kesimlerle elbiseler.",
+    "logoText": "Meltem",
+    "bannerImage": "/images/collections/meltem.webp"
   },
   {
     "id": "col-3",
-    "slug": "denim-studio",
-    "name": "Denim Studio",
-    "description": "Farklı kesimlerde jean ve denim parçalar.",
-    "logoText": "DENIM STUDIO",
-    "bannerImage": "/images/collections/denim-studio.svg"
+    "slug": "imbat",
+    "name": "İmbat",
+    "description": "Denizden esen serinlik gibi: gömlekler ve ketenler.",
+    "logoText": "İmbat",
+    "bannerImage": "/images/collections/imbat.webp"
   },
   {
     "id": "col-4",
-    "slug": "premium-line",
-    "name": "Premium Line",
-    "description": "Özel kumaşlar ve detaylı işçilik.",
-    "logoText": "PREMIUM LINE",
-    "bannerImage": "/images/collections/premium-line.svg"
+    "slug": "karayel",
+    "name": "Karayel",
+    "description": "Sert rüzgâra dayanıklı denimler ve jeanler.",
+    "logoText": "Karayel",
+    "bannerImage": "/images/collections/karayel.webp"
   },
   {
     "id": "col-5",
-    "slug": "ofis-stili",
-    "name": "Ofis Stili",
-    "description": "Şık ve rahat iş kombinleri.",
-    "logoText": "OFIS STILI",
-    "bannerImage": "/images/collections/ofis-stili.svg"
+    "slug": "samyeli",
+    "name": "Samyeli",
+    "description": "Sıcak günlerin tişörtleri ve temel parçaları.",
+    "logoText": "Samyeli",
+    "bannerImage": "/images/collections/samyeli.webp"
   },
   {
     "id": "col-6",
-    "slug": "modest",
-    "name": "Modest",
-    "description": "Tesettür ve uzun kesim modeller.",
-    "logoText": "MODEST",
-    "bannerImage": "/images/collections/modest.svg"
+    "slug": "yildiz",
+    "name": "Yıldız",
+    "description": "Kapüşonlular ve eşofmanlarla rahat günler.",
+    "logoText": "Yıldız",
+    "bannerImage": "/images/collections/yildiz.webp"
   },
   {
     "id": "col-7",
-    "slug": "kids-club",
-    "name": "Kids Club",
-    "description": "Çocuklar için eğlenceli ve rahat parçalar.",
-    "logoText": "KIDS CLUB",
-    "bannerImage": "/images/collections/kids-club.svg"
+    "slug": "kesisleme",
+    "name": "Keşişleme",
+    "description": "Uzun kesim tunikler ve feraceler.",
+    "logoText": "Keşişleme",
+    "bannerImage": "/images/collections/kesisleme.webp"
   },
   {
     "id": "col-8",
-    "slug": "kis-koleksiyonu",
-    "name": "Kış Koleksiyonu",
-    "description": "Soğuk günler için mont, kaban ve triko.",
-    "logoText": "KIŞ KOLEKSIYONU",
-    "bannerImage": "/images/collections/kis-koleksiyonu.svg"
+    "slug": "esinti",
+    "name": "Esinti",
+    "description": "Çocuklar ve bebekler için yumuşak, dayanıklı parçalar.",
+    "logoText": "Esinti",
+    "bannerImage": "/images/collections/esinti.webp"
   }
 ]

@@ -3,7 +3,7 @@
  * Çalıştırma: npm run seed
  * Deterministik: aynı SEED her seferinde aynı veriyi üretir.
  */
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type {
@@ -16,40 +16,18 @@ import type {
   ProductColor,
   ProductImage,
   ProductVariant,
-  SeedCategory,
   Store,
 } from '../../types/index'
+import { PALETTE } from '../src/lib/palette'
+import { leaves } from './catalog'
 
 const DATA_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'data')
 const PUBLIC_IMAGES = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'images')
-const PRODUCT_COUNT = 160
 
-// --- Görsel çözümleme ---
-// server-api/public/images altında gerçek fotoğraf varsa onun yolu, yoksa SVG yer tutucu yolu yazılır.
-// Ayrıntılar: GORSELLER.md
-const IMAGE_EXTS = ['webp', 'jpg', 'jpeg', 'png', 'avif']
-const imageStats = { real: 0, placeholder: 0, productsWithPhotos: 0 }
-
-/** Tek görsel: images/<folder>/<name>.<webp|jpg|…> varsa o, yoksa .svg yer tutucu. */
-function img(folder: string, name: string): string {
-  for (const ext of IMAGE_EXTS) {
-    if (existsSync(join(PUBLIC_IMAGES, folder, `${name}.${ext}`))) {
-      imageStats.real++
-      return `/images/${folder}/${name}.${ext}`
-    }
-  }
-  imageStats.placeholder++
-  return `/images/${folder}/${name}.svg`
-}
-
-/** Bir kategorinin ürün fotoğraf havuzu: images/urunler/<kategori-slug>/* (doğal sıralı). */
-function photoPool(categorySlug: string): string[] {
-  const dir = join(PUBLIC_IMAGES, 'urunler', categorySlug)
-  if (!existsSync(dir)) return []
-  return readdirSync(dir)
-    .filter((f) => IMAGE_EXTS.some((ext) => f.toLowerCase().endsWith(`.${ext}`)))
-    .sort((a, b) => a.localeCompare(b, 'tr', { numeric: true }))
-    .map((f) => `/images/urunler/${categorySlug}/${f}`)
+/** public/images altındaki gerçek dosyanın yolu; dosya yoksa seed hata verir (kırık görsel oluşmasın). */
+function img(path: string): string {
+  if (!existsSync(join(PUBLIC_IMAGES, `${path}.webp`))) throw new Error(`Görsel bulunamadı: ${path}.webp`)
+  return `/images/${path}.webp`
 }
 
 // --- deterministik rastgele sayı üreteci (mulberry32) ---
@@ -61,15 +39,6 @@ function rand(): number {
   t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296
 }
-function pick<T>(arr: readonly T[]): T {
-  const item = arr[Math.floor(rand() * arr.length)]
-  if (item === undefined) throw new Error('pick: boş dizi')
-  return item
-}
-function pickMany<T>(arr: readonly T[], min: number, max: number): T[] {
-  const count = min + Math.floor(rand() * (max - min + 1))
-  return [...arr].sort(() => rand() - 0.5).slice(0, count)
-}
 function slugify(s: string): string {
   const map: Record<string, string> = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u' }
   return s
@@ -80,10 +49,6 @@ function slugify(s: string): string {
 }
 
 // --- Kategoriler ---
-const adultSizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL']
-const kidSizes = ['5-6 Yaş', '7-8 Yaş', '9-10 Yaş', '11-12 Yaş', '13-14 Yaş']
-const babySizes = ['0-3 Ay', '3-6 Ay', '6-9 Ay', '9-12 Ay', '12-18 Ay']
-
 const tops: Array<{ slug: string; name: string; gender: Gender | null; parent: string | null }> = [
   { slug: 'kadin', name: 'Kadın', gender: 'kadin', parent: null },
   { slug: 'erkek', name: 'Erkek', gender: 'erkek', parent: null },
@@ -93,126 +58,73 @@ const tops: Array<{ slug: string; name: string; gender: Gender | null; parent: s
   { slug: 'bebek', name: 'Bebek', gender: null, parent: 'cocuk' },
 ]
 
-const leaves: Array<SeedCategory & { parent: string }> = [
-  { parent: 'kadin', slug: 'kadin-elbise', name: 'Elbise', gender: 'kadin', types: ['Midi Elbise', 'Mini Elbise', 'Maxi Elbise', 'Gömlek Elbise'], sizes: adultSizes, priceRange: [449, 1299] },
-  { parent: 'kadin', slug: 'kadin-tisort', name: 'Tişört', gender: 'kadin', types: ['Bisiklet Yaka Tişört', 'V Yaka Tişört', 'Crop Tişört', 'Baskılı Tişört'], sizes: adultSizes, priceRange: [149, 399] },
-  { parent: 'kadin', slug: 'kadin-jean', name: 'Jean', gender: 'kadin', types: ['Mom Jean', 'Wide Leg Jean', 'Skinny Jean', 'Straight Jean'], sizes: adultSizes, priceRange: [499, 999] },
-  { parent: 'kadin', slug: 'kadin-dis-giyim', name: 'Dış Giyim', gender: 'kadin', types: ['Şişme Mont', 'Trençkot', 'Kaşe Kaban', 'Denim Ceket'], sizes: adultSizes, priceRange: [899, 2999] },
-  { parent: 'kadin', slug: 'kadin-sweatshirt', name: 'Sweatshirt', gender: 'kadin', types: ['Kapüşonlu Sweatshirt', 'Oversize Sweatshirt', 'Fermuarlı Sweatshirt'], sizes: adultSizes, priceRange: [349, 799] },
-  { parent: 'kadin', slug: 'kadin-tesettur-giyim', name: 'Tesettür Giyim', gender: 'kadin', types: ['Tunik', 'Ferace', 'Uzun Elbise', 'Etek'], sizes: adultSizes, priceRange: [399, 1499] },
-  { parent: 'erkek', slug: 'erkek-tisort', name: 'Tişört', gender: 'erkek', types: ['Bisiklet Yaka Tişört', 'Polo Yaka Tişört', 'Basic Tişört', 'Baskılı Tişört'], sizes: adultSizes, priceRange: [149, 449] },
-  { parent: 'erkek', slug: 'erkek-gomlek', name: 'Gömlek', gender: 'erkek', types: ['Oxford Gömlek', 'Keten Gömlek', 'Ekose Gömlek', 'Uzun Kollu Gömlek'], sizes: adultSizes, priceRange: [399, 899] },
-  { parent: 'erkek', slug: 'erkek-jean', name: 'Jean', gender: 'erkek', types: ['Slim Fit Jean', 'Regular Fit Jean', 'Carrot Fit Jean', 'Baggy Jean'], sizes: adultSizes, priceRange: [499, 1099] },
-  { parent: 'erkek', slug: 'erkek-dis-giyim', name: 'Dış Giyim', gender: 'erkek', types: ['Şişme Mont', 'Kaban', 'Bomber Ceket', 'Yelek'], sizes: adultSizes, priceRange: [899, 3299] },
-  { parent: 'erkek', slug: 'erkek-esofman', name: 'Eşofman', gender: 'erkek', types: ['Eşofman Altı', 'Jogger', 'Eşofman Takımı'], sizes: adultSizes, priceRange: [299, 899] },
-  { parent: 'kiz-cocuk', slug: 'kiz-cocuk-elbise', name: 'Elbise', gender: 'kiz-cocuk', types: ['Kolsuz Elbise', 'Tüllü Elbise', 'Uzun Kollu Elbise'], sizes: kidSizes, priceRange: [249, 599] },
-  { parent: 'kiz-cocuk', slug: 'kiz-cocuk-tisort', name: 'Tişört', gender: 'kiz-cocuk', types: ['Baskılı Tişört', 'Basic Tişört'], sizes: kidSizes, priceRange: [99, 249] },
-  { parent: 'erkek-cocuk', slug: 'erkek-cocuk-tisort', name: 'Tişört', gender: 'erkek-cocuk', types: ['Baskılı Tişört', 'Polo Tişört'], sizes: kidSizes, priceRange: [99, 249] },
-  { parent: 'erkek-cocuk', slug: 'erkek-cocuk-pantolon', name: 'Pantolon', gender: 'erkek-cocuk', types: ['Jogger Pantolon', 'Jean Pantolon', 'Kargo Pantolon'], sizes: kidSizes, priceRange: [199, 499] },
-  { parent: 'bebek', slug: 'kiz-bebek', name: 'Kız Bebek', gender: 'kiz-bebek', types: ['Tulum', 'Body', 'Elbise'], sizes: babySizes, priceRange: [129, 349] },
-  { parent: 'bebek', slug: 'erkek-bebek', name: 'Erkek Bebek', gender: 'erkek-bebek', types: ['Tulum', 'Body', 'Alt Üst Takım'], sizes: babySizes, priceRange: [129, 349] },
-]
-
-const categories: Category[] = [
-  ...tops.map((t, i) => ({
-    id: `cat-${i + 1}`,
-    slug: t.slug,
-    name: t.name,
-    parentSlug: t.parent,
-    gender: t.gender,
-    image: img('categories', t.slug),
-    order: i,
-  })),
-  ...leaves.map((l, i) => ({
-    id: `cat-${tops.length + i + 1}`,
-    slug: l.slug,
-    name: l.name,
-    parentSlug: l.parent,
-    gender: l.gender,
-    image: img('categories', l.slug),
-    order: i,
-  })),
-]
-
-// --- Koleksiyonlar ("marka" karşılığı) ---
-const collectionDefs = [
-  ['dfit', 'DFit Spor', 'Antrenman ve günlük spor için performans koleksiyonu.'],
-  ['basic', 'Basic', 'Her gardırobun temel parçaları.'],
-  ['denim-studio', 'Denim Studio', 'Farklı kesimlerde jean ve denim parçalar.'],
-  ['premium-line', 'Premium Line', 'Özel kumaşlar ve detaylı işçilik.'],
-  ['ofis-stili', 'Ofis Stili', 'Şık ve rahat iş kombinleri.'],
-  ['modest', 'Modest', 'Tesettür ve uzun kesim modeller.'],
-  ['kids-club', 'Kids Club', 'Çocuklar için eğlenceli ve rahat parçalar.'],
-  ['kis-koleksiyonu', 'Kış Koleksiyonu', 'Soğuk günler için mont, kaban ve triko.'],
-] as const
-
-const collections: Collection[] = collectionDefs.map(([slug, name, description], i) => ({
+// --- Koleksiyonlar ("marka" karşılığı): her biri adını bir rüzgârdan alır ---
+const collections: Collection[] = [
+  ['poyraz', 'Poyraz', 'Kuzeydoğudan gelen soğuğa karşı kaban, mont ve trençkotlar.'],
+  ['meltem', 'Meltem', 'Hafif kumaşlar ve hareketli kesimlerle elbiseler.'],
+  ['imbat', 'İmbat', 'Denizden esen serinlik gibi: gömlekler ve ketenler.'],
+  ['karayel', 'Karayel', 'Sert rüzgâra dayanıklı denimler ve jeanler.'],
+  ['samyeli', 'Samyeli', 'Sıcak günlerin tişörtleri ve temel parçaları.'],
+  ['yildiz', 'Yıldız', 'Kapüşonlular ve eşofmanlarla rahat günler.'],
+  ['kesisleme', 'Keşişleme', 'Uzun kesim tunikler ve feraceler.'],
+  ['esinti', 'Esinti', 'Çocuklar ve bebekler için yumuşak, dayanıklı parçalar.'],
+].map(([slug = '', name = '', description = ''], i) => ({
   id: `col-${i + 1}`,
   slug,
   name,
   description,
-  logoText: name.toUpperCase(),
-  bannerImage: img('collections', slug),
+  logoText: name,
+  bannerImage: img(`collections/${slug}`),
 }))
-
-function collectionFor(leaf: SeedCategory): string {
-  if (leaf.gender.includes('bebek') || leaf.gender.includes('cocuk')) return 'kids-club'
-  if (leaf.slug.includes('tesettur')) return 'modest'
-  if (leaf.slug.includes('jean')) return 'denim-studio'
-  if (leaf.slug.includes('dis-giyim')) return 'kis-koleksiyonu'
-  if (leaf.slug.includes('esofman') || leaf.slug.includes('sweatshirt')) return pick(['dfit', 'basic'])
-  if (leaf.slug.includes('gomlek')) return pick(['ofis-stili', 'premium-line'])
-  return pick(['basic', 'premium-line', 'ofis-stili'])
-}
 
 // --- Kampanyalar ---
 const campaigns: Campaign[] = [
-  { slug: 'sezon-sonu-indirimi', title: 'Sezon Sonu İndirimi', badge: "%50'ye varan indirim", description: 'Seçili ürünlerde sepette ek indirim.' },
-  { slug: '2-al-1-ode', title: '2 Al 1 Öde', badge: '2 Al 1 Öde', description: 'Kampanyalı tişörtlerde ikinci ürün bedava.' },
+  { slug: 'sezon-sonu-indirimi', title: 'Sezon Sonu İndirimi', badge: "%50'ye varan indirim", description: 'Fiyatı düşen parçaların tamamı bir arada.' },
+  { slug: 'tisort-gunleri', title: 'Tişört Günleri', badge: 'Seçki', description: 'Bol kesimden polo yakaya, haftanın öne çıkan tişörtleri.' },
   { slug: 'yeni-sezon', title: 'Yeni Sezon', badge: 'Yeni', description: 'Bu haftanın yeni gelenleri.' },
-  { slug: 'kis-firsatlari', title: 'Kış Fırsatları', badge: "%30 indirim", description: 'Mont ve kabanlarda özel fiyatlar.' },
-  { slug: 'okula-donus', title: 'Okula Dönüş', badge: "%25 indirim", description: 'Çocuk koleksiyonunda okul alışverişi.' },
+  { slug: 'kis-firsatlari', title: 'Kış Fırsatları', badge: "%50'ye varan indirim", description: 'Mont, kaban ve trençkotlarda düşen fiyatlar.' },
+  { slug: 'minikler-haftasi', title: 'Minikler Haftası', badge: 'Seçki', description: 'Çocuklar ve bebekler için haftanın öne çıkanları.' },
 ].map((c, i) => ({
   id: `camp-${i + 1}`,
   ...c,
-  image: img('campaigns', c.slug),
+  image: img(`campaigns/${c.slug}`),
   startsAt: '2026-12-01T00:00:00.000Z',
-  endsAt: '2027-01-31T23:59:59.000Z',
+  endsAt: '2027-01-31T20:59:59.000Z',
   conditions: [
-    'Kampanya stoklarla sınırlıdır.',
-    'Diğer kampanyalarla birleştirilemez.',
-    'Mağaza ve online alışverişlerde geçerlidir.',
+    'Ürün sayfasında gördüğünüz fiyat, indirim uygulanmış son fiyattır.',
+    'Seçki stoklarla sınırlıdır.',
+    'Mağazalarda ve internet sitesinde geçerlidir.',
   ],
 }))
 
 // --- Ürünler ---
-const palette: ProductColor[] = [
-  { code: 'siyah', name: 'Siyah', hex: '#111111' },
-  { code: 'beyaz', name: 'Beyaz', hex: '#f5f5f5' },
-  { code: 'lacivert', name: 'Lacivert', hex: '#1f2a44' },
-  { code: 'gri', name: 'Gri', hex: '#8a8a8a' },
-  { code: 'bej', name: 'Bej', hex: '#d8c3a5' },
-  { code: 'haki', name: 'Haki', hex: '#5d6b3f' },
-  { code: 'bordo', name: 'Bordo', hex: '#6d1a2b' },
-  { code: 'mavi', name: 'Mavi', hex: '#4a78b5' },
-  { code: 'pembe', name: 'Pembe', hex: '#e8a6b8' },
-  { code: 'ekru', name: 'Ekru', hex: '#efe6d2' },
-]
-const fits = ['Regular Fit', 'Slim Fit', 'Oversize Fit', 'Relax Fit', 'Standart Kalıp']
-const materials = ['%100 Pamuk', '%95 Pamuk %5 Elastan', '%65 Polyester %35 Viskon', '%100 Keten', 'Denim']
-
 const products: Product[] = []
-for (let i = 0; i < PRODUCT_COUNT; i++) {
-  const leaf = leaves[i % leaves.length]
-  if (!leaf) continue
-  const type = pick(leaf.types)
-  // Bebek ürünlerinde ve adında zaten kalıp geçen ürünlerde ("Slim Fit Jean") kalıp öneki eklenmez
-  const fit = leaf.gender.includes('bebek') || type.includes('Fit') ? undefined : pick(fits)
-  const name = fit ? `${fit} ${type}` : type
+let photoProducts = 0
+// Her turda kategorilerden birer ürün alınır: aynı kategorinin ürünleri listelerde yan yana yığılmaz.
+const rounds = Math.max(...leaves.map((l) => l.products.length))
+const catalog = Array.from({ length: rounds }, (_, r) =>
+  leaves.flatMap((leaf) => (leaf.products[r] ? [{ leaf, item: leaf.products[r] }] : [])),
+).flat()
+
+for (const [i, { leaf, item }] of catalog.entries()) {
+  const { name, fit } = item
   const id = `p-${String(i + 1).padStart(4, '0')}`
   const slug = `${slugify(name)}-${id}`
-  const colors = pickMany(palette, 1, 4)
-  const sizes = leaf.sizes.slice(0, 3 + Math.floor(rand() * (leaf.sizes.length - 2)))
+
+  const images: ProductImage[] = []
+  const colors: ProductColor[] = item.colors.map((entry) => {
+    const [code = '', photo] = entry.split('=')
+    const color = PALETTE.find((c) => c.code === code)
+    if (!color) throw new Error(`Bilinmeyen renk: ${code}`)
+    for (const n of [1, 2]) {
+      const url = photo ? img(`urunler/${photo}-${n}`) : `/images/cizim/${leaf.drawing}-${code}-${n}.svg`
+      images.push({ url, alt: `${name}, ${color.name}${n === 2 ? ', yakın detay' : ''}`, color: code })
+    }
+    return color
+  })
+  if (item.colors[0]?.includes('=')) photoProducts++
+
+  const sizes = leaf.sizes.slice(0, 4 + Math.floor(rand() * (leaf.sizes.length - 3)))
   const [minP, maxP] = leaf.priceRange
   const base = Math.round((minP + rand() * (maxP - minP)) / 10) * 10 - 0.01
   const onSale = rand() < 0.35
@@ -226,35 +138,11 @@ for (let i = 0; i < PRODUCT_COUNT; i++) {
       stock: rand() < 0.15 ? 0 : Math.floor(rand() * 25) + 1,
     })),
   )
-  // Fotoğraf havuzu varsa: önce adı renk koduyla başlayanlar (siyah-1.jpg), yoksa tüm havuz.
-  // Her ürün havuzda farklı bir noktadan başlar ki yan yana kartlar aynı fotoğrafı göstermesin.
-  // (rand() çağrılmaz: fotoğraf eklemek ürün verisini değiştirmez.)
-  const pool = photoPool(leaf.slug)
-  if (pool.length) imageStats.productsWithPhotos++
-  const fileName = (p: string): string => p.split('/').pop() ?? ''
-  const isColorSpecific = (p: string): boolean => palette.some((pc) => fileName(p).startsWith(`${pc.code}-`))
-  const generic = pool.filter((p) => !isColorSpecific(p))
-  const images: ProductImage[] = colors.flatMap((c, ci) => {
-    if (!pool.length) {
-      return [1, 2, 3].map((n) => ({ url: `/images/products/${id}-${c.code}-${n}.svg`, alt: `${name} ${c.name} ${n}`, color: c.code }))
-    }
-    // Öncelik: bu renge ait fotoğraflar → renksiz (genel) fotoğraflar → son çare tüm havuz.
-    // Başka bir renge ait fotoğraf (ör. beyaz ürüne siyah-1.jpg) kullanılmaz.
-    const colored = pool.filter((p) => fileName(p).startsWith(`${c.code}-`))
-    const source = colored.length ? colored : generic.length ? generic : pool
-    const count = Math.min(3, source.length) // 2 fotoğraf varsa 2 gösterilir, tekrar edilmez
-    const start = colored.length ? 0 : (Math.floor(i / leaves.length) * 3 + ci) % source.length
-    return Array.from({ length: count }, (_, n) => ({
-      url: source[(start + n) % source.length] ?? '',
-      alt: `${name} ${c.name} ${n + 1}`,
-      color: c.code,
-    }))
-  })
   const campaignSlugs: string[] = []
   if (onSale) campaignSlugs.push('sezon-sonu-indirimi')
-  if (leaf.slug.includes('tisort') && rand() < 0.5) campaignSlugs.push('2-al-1-ode')
+  if (leaf.slug.includes('tisort') && rand() < 0.5) campaignSlugs.push('tisort-gunleri')
   if (leaf.slug.includes('dis-giyim') && onSale) campaignSlugs.push('kis-firsatlari')
-  if ((leaf.gender.includes('cocuk')) && rand() < 0.5) campaignSlugs.push('okula-donus')
+  if ((leaf.gender.includes('cocuk') || leaf.gender.includes('bebek')) && rand() < 0.5) campaignSlugs.push('minikler-haftasi')
 
   const daysAgo = Math.floor(rand() * 120)
   const createdAt = new Date(Date.UTC(2026, 11, 20) - daysAgo * 86400000).toISOString()
@@ -270,10 +158,10 @@ for (let i = 0; i < PRODUCT_COUNT; i++) {
     id,
     slug,
     name,
-    description: `${name}. ${fit ? fit + ' kesim, ' : ''}günlük kullanıma uygun, rahat bir parça. Örnek ürün açıklamasıdır.`,
+    description: `${name}, ${item.material.toLocaleLowerCase('tr-TR')} kumaştan üretilir. ${fit ? `${fit} kalıbıyla gün boyu` : 'Yumuşak dokusuyla gün boyu'} rahat eder.`,
     gender: leaf.gender,
     categorySlug: leaf.slug,
-    collectionSlug: collectionFor(leaf),
+    collectionSlug: leaf.collection,
     campaignSlugs,
     price,
     originalPrice: onSale ? base : null,
@@ -285,31 +173,61 @@ for (let i = 0; i < PRODUCT_COUNT; i++) {
     reviewCount: Math.floor(rand() * 400),
     tags,
     fit,
-    material: pick(materials),
+    material: item.material,
     createdAt,
     salesCount,
   })
 }
 
-// --- Bannerlar ---
-const banners: Banner[] = [
-  { placement: 'home-hero', title: 'Yeni Sezon', subtitle: 'Kış koleksiyonu mağazalarda', link: '/kampanyalar/yeni-sezon' },
-  { placement: 'home-hero', title: 'Sezon Sonu İndirimi', subtitle: "%50'ye varan indirim", link: '/kampanyalar/sezon-sonu-indirimi' },
-  { placement: 'home-hero', title: 'Kış Fırsatları', subtitle: 'Mont ve kabanlar', link: '/kampanyalar/kis-firsatlari' },
-  { placement: 'home-grid', title: 'Kadın Elbise', link: '/kategori/kadin/kadin-elbise' },
-  { placement: 'home-grid', title: 'Kadın Dış Giyim', link: '/kategori/kadin/kadin-dis-giyim' },
-  { placement: 'home-grid', title: 'Kadın Jean', link: '/kategori/kadin/kadin-jean' },
-  { placement: 'home-grid', title: 'Erkek Tişört', link: '/kategori/erkek/erkek-tisort' },
-  { placement: 'home-grid', title: 'Tesettür Giyim', link: '/kategori/kadin/kadin-tesettur-giyim' },
-  { placement: 'home-grid', title: 'Çocuk', link: '/kategori/cocuk' },
-  { placement: 'home-drop', title: 'Yeni Ne Var Bu Hafta?', subtitle: 'Aşağı kaydırın', link: '/kampanyalar/yeni-sezon' },
-].map((b, i) => ({
-  id: `ban-${i + 1}`,
+// Kategori görseli: o kategorideki (veya alt kategorilerindeki) ilk fotoğraflı ürün
+function categoryImage(slug: string): string {
+  const slugs = [slug, ...leaves.filter((l) => l.parent === slug || tops.some((t) => t.slug === l.parent && t.parent === slug)).map((l) => l.slug)]
+  const images = products.filter((x) => slugs.includes(x.categorySlug)).map((x) => x.images[0]?.url ?? '')
+  return images.find((url) => url.endsWith('.webp')) ?? images[0] ?? ''
+}
+const categories: Category[] = [...tops, ...leaves].map((c, i) => ({
+  id: `cat-${i + 1}`,
+  slug: c.slug,
+  name: c.name,
+  parentSlug: c.parent,
+  gender: c.gender,
+  image: categoryImage(c.slug),
   order: i,
-  image: img('banners', `ban-${i + 1}`),
-  mobileImage: img('banners', `ban-${i + 1}-m`),
-  ...b,
-})) as Banner[]
+}))
+
+// --- Bannerlar ---
+const heroes: Array<[string, string]> = [
+  ['Yeni sezon geldi', '/kampanyalar/yeni-sezon'],
+  ['Mont | Kaban', '/kategori/kadin/kadin-dis-giyim'],
+  ['İndirim', '/indirim'],
+]
+// İkili satırlar: aynı parçanın tam görünümü ve yakın detayı yan yana
+const pairs: Array<[string, string, string]> = [
+  ['Elbise', '/kategori/kadin/kadin-elbise', 'kadin-elbise/puantiye'],
+  ['Erkek tişört', '/kategori/erkek/erkek-tisort', 'erkek-tisort/siyah'],
+  ['Jean', '/kategori/kadin/kadin-jean', 'kadin-jean/mavi'],
+]
+const banners: Banner[] = [
+  ...heroes.map(([title, link], i): Banner => ({
+    id: `ban-${i + 1}`,
+    order: i,
+    placement: 'home-hero',
+    title,
+    link,
+    image: img(`banners/ban-${i + 1}`),
+    mobileImage: img(`banners/ban-${i + 1}-m`),
+  })),
+  ...pairs.flatMap(([title, link, photo], i) =>
+    [1, 2].map((n): Banner => ({
+      id: `ban-${heroes.length + i * 2 + n}`,
+      order: heroes.length + i * 2 + n,
+      placement: 'home-grid',
+      title,
+      link,
+      image: img(`urunler/${photo}-${n}`),
+    })),
+  ),
+]
 
 // --- Mağazalar ---
 const cities: Array<[string, string[]]> = [
@@ -322,10 +240,10 @@ const cities: Array<[string, string[]]> = [
 const stores: Store[] = cities.flatMap(([city, districts]) =>
   districts.map((district) => ({
     id: `str-${slugify(city)}-${slugify(district)}`,
-    name: `${district} AVM Mağazası`,
+    name: `${district} Mağazası`,
     city,
     district,
-    address: `${district} AVM, Kat 1, No: ${Math.floor(rand() * 200) + 1}, ${district}/${city}`,
+    address: `Çarşı Caddesi, No: ${Math.floor(rand() * 200) + 1}, ${district}/${city}`,
     phone: `0850 000 ${String(Math.floor(rand() * 90) + 10)} ${String(Math.floor(rand() * 90) + 10)}`,
     hours: '10:00 - 22:00',
     lat: 36 + rand() * 5,
@@ -343,9 +261,4 @@ console.log(
   `Seed tamam: ${products.length} ürün, ${categories.length} kategori, ${collections.length} koleksiyon, ` +
     `${campaigns.length} kampanya, ${banners.length} banner, ${stores.length} mağaza -> ${DATA_DIR}`,
 )
-const emptyPools = leaves.filter((l) => photoPool(l.slug).length === 0).map((l) => l.slug)
-console.log(
-  `Görseller: ${imageStats.real} sabit görsel gerçek fotoğraf, ${imageStats.placeholder} yer tutucu. ` +
-    `Ürünler: ${imageStats.productsWithPhotos}/${products.length} ürün fotoğraf havuzundan.`,
-)
-if (emptyPools.length) console.log(`Fotoğraf havuzu boş kategoriler (images/urunler/<slug>/): ${emptyPools.join(', ')}`)
+console.log(`Görseller: ${photoProducts} ürün fotoğraflı, ${products.length - photoProducts} ürün kendi çizimimizle.`)

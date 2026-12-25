@@ -2,95 +2,76 @@
   {
     "id": "ban-1",
     "order": 0,
-    "image": "/images/banners/ban-1.svg",
-    "mobileImage": "/images/banners/ban-1-m.svg",
     "placement": "home-hero",
-    "title": "Yeni Sezon",
-    "subtitle": "Kış koleksiyonu mağazalarda",
-    "link": "/kampanyalar/yeni-sezon"
+    "title": "Yeni sezon geldi",
+    "link": "/kampanyalar/yeni-sezon",
+    "image": "/images/banners/ban-1.webp",
+    "mobileImage": "/images/banners/ban-1-m.webp"
   },
   {
     "id": "ban-2",
     "order": 1,
-    "image": "/images/banners/ban-2.svg",
-    "mobileImage": "/images/banners/ban-2-m.svg",
     "placement": "home-hero",
-    "title": "Sezon Sonu İndirimi",
-    "subtitle": "%50'ye varan indirim",
-    "link": "/kampanyalar/sezon-sonu-indirimi"
+    "title": "Mont | Kaban",
+    "link": "/kategori/kadin/kadin-dis-giyim",
+    "image": "/images/banners/ban-2.webp",
+    "mobileImage": "/images/banners/ban-2-m.webp"
   },
   {
     "id": "ban-3",
     "order": 2,
-    "image": "/images/banners/ban-3.svg",
-    "mobileImage": "/images/banners/ban-3-m.svg",
     "placement": "home-hero",
-    "title": "Kış Fırsatları",
-    "subtitle": "Mont ve kabanlar",
-    "link": "/kampanyalar/kis-firsatlari"
+    "title": "İndirim",
+    "link": "/indirim",
+    "image": "/images/banners/ban-3.webp",
+    "mobileImage": "/images/banners/ban-3-m.webp"
   },
   {
     "id": "ban-4",
-    "order": 3,
-    "image": "/images/banners/ban-4.svg",
-    "mobileImage": "/images/banners/ban-4-m.svg",
+    "order": 4,
     "placement": "home-grid",
-    "title": "Kadın Elbise",
-    "link": "/kategori/kadin/kadin-elbise"
+    "title": "Elbise",
+    "link": "/kategori/kadin/kadin-elbise",
+    "image": "/images/urunler/kadin-elbise/puantiye-1.webp"
   },
   {
     "id": "ban-5",
-    "order": 4,
-    "image": "/images/banners/ban-5.svg",
-    "mobileImage": "/images/banners/ban-5-m.svg",
+    "order": 5,
     "placement": "home-grid",
-    "title": "Kadın Dış Giyim",
-    "link": "/kategori/kadin/kadin-dis-giyim"
+    "title": "Elbise",
+    "link": "/kategori/kadin/kadin-elbise",
+    "image": "/images/urunler/kadin-elbise/puantiye-2.webp"
   },
   {
     "id": "ban-6",
-    "order": 5,
-    "image": "/images/banners/ban-6.svg",
-    "mobileImage": "/images/banners/ban-6-m.svg",
+    "order": 6,
     "placement": "home-grid",
-    "title": "Kadın Jean",
-    "link": "/kategori/kadin/kadin-jean"
+    "title": "Erkek tişört",
+    "link": "/kategori/erkek/erkek-tisort",
+    "image": "/images/urunler/erkek-tisort/siyah-1.webp"
   },
   {
     "id": "ban-7",
-    "order": 6,
-    "image": "/images/banners/ban-7.svg",
-    "mobileImage": "/images/banners/ban-7-m.svg",
+    "order": 7,
     "placement": "home-grid",
-    "title": "Erkek Tişört",
-    "link": "/kategori/erkek/erkek-tisort"
+    "title": "Erkek tişört",
+    "link": "/kategori/erkek/erkek-tisort",
+    "image": "/images/urunler/erkek-tisort/siyah-2.webp"
   },
   {
     "id": "ban-8",
-    "order": 7,
-    "image": "/images/banners/ban-8.svg",
-    "mobileImage": "/images/banners/ban-8-m.svg",
+    "order": 8,
     "placement": "home-grid",
-    "title": "Tesettür Giyim",
-    "link": "/kategori/kadin/kadin-tesettur-giyim"
+    "title": "Jean",
+    "link": "/kategori/kadin/kadin-jean",
+    "image": "/images/urunler/kadin-jean/mavi-1.webp"
   },
   {
     "id": "ban-9",
-    "order": 8,
-    "image": "/images/banners/ban-9.svg",
-    "mobileImage": "/images/banners/ban-9-m.svg",
-    "placement": "home-grid",
-    "title": "Çocuk",
-    "link": "/kategori/cocuk"
-  },
-  {
-    "id": "ban-10",
     "order": 9,
-    "image": "/images/banners/ban-10.svg",
-    "mobileImage": "/images/banners/ban-10-m.svg",
-    "placement": "home-drop",
-    "title": "Yeni Ne Var Bu Hafta?",
-    "subtitle": "Aşağı kaydırın",
-    "link": "/kampanyalar/yeni-sezon"
+    "placement": "home-grid",
+    "title": "Jean",
+    "link": "/kategori/kadin/kadin-jean",
+    "image": "/images/urunler/kadin-jean/mavi-2.webp"
   }
 ]
