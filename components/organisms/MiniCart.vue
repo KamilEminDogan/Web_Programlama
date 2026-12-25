@@ -4,7 +4,7 @@ import { FREE_SHIPPING_LIMIT } from '~/stores/cart'
 import { useUiStore } from '~/stores/ui'
 
 const ui = useUiStore()
-const { items, totals, isEmpty, updateQuantity, remove } = useCart()
+const { items, totals, isEmpty, updateQuantity, remove, goToCheckout } = useCart()
 const media = useMediaUrl()
 
 const isOpen = computed(() => ui.activeDrawer === 'mini-cart')
@@ -54,7 +54,7 @@ const progress = computed(() => Math.min(100, ((FREE_SHIPPING_LIMIT - remaining.
       </dl>
       <div class="mini-cart__actions">
         <AtomButton variant="secondary" to="/sepet" block @click="ui.closeDrawer()">Sepete Git</AtomButton>
-        <AtomButton to="/odeme/adres" block @click="ui.closeDrawer()">Siparişi Tamamla</AtomButton>
+        <AtomButton block @click="goToCheckout">Siparişi Tamamla</AtomButton>
       </div>
     </template>
   </MoleculeDrawer>
@@ -74,13 +74,14 @@ const progress = computed(() => Math.min(100, ((FREE_SHIPPING_LIMIT - remaining.
 }
 .mini-cart__bar {
   display: block;
-  height: 4px;
+  overflow: hidden;
+  height: 6px;
   background: var(--color-bg-soft);
 }
 .mini-cart__bar span {
   display: block;
   height: 100%;
-  background: var(--color-success);
+  background: var(--color-accent);
   transition: width 0.3s;
 }
 .mini-cart__totals {
@@ -104,7 +105,6 @@ const progress = computed(() => Math.min(100, ((FREE_SHIPPING_LIMIT - remaining.
 }
 .mini-cart__actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: var(--space-2);
 }
 </style>

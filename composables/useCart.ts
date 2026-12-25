@@ -1,3 +1,4 @@
+import { useAuthStore } from '~/stores/auth'
 import { useCartStore } from '~/stores/cart'
 import { useUiStore } from '~/stores/ui'
 import type { AddToCartInput, CartItem } from '~/types'
@@ -5,7 +6,7 @@ import type { AddToCartInput, CartItem } from '~/types'
 /**
  * Sepet iş mantığı: varyant/stok kontrolü, sepete ekleme, bildirim ve mini sepeti açma.
  * Store yalnızca durumu tutar; kurallar burada.
- * (Giriş yapılmışsa Firestore senkronizasyonu sonraki adımda buraya eklenecek.)
+ * Firestore eşlemesi useCloudSync'te.
  */
 export function useCart() {
   const cart = useCartStore()
@@ -47,7 +48,18 @@ export function useCart() {
     return true
   }
 
+  /** Ödemeye geçiş: girişsiz kullanıcıya önce giriş penceresi açılır, girişten sonra ödemeye devam eder. */
+  async function goToCheckout(): Promise<void> {
+    if (!useAuthStore().isLoggedIn) {
+      ui.openModal('login', '/odeme/adres')
+      return
+    }
+    ui.closeDrawer()
+    await navigateTo('/odeme/adres')
+  }
+
   return {
+    goToCheckout,
     items: computed(() => cart.items),
     totals: computed(() => cart.totals),
     isEmpty: computed(() => cart.isEmpty),
