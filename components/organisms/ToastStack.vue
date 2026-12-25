@@ -35,6 +35,7 @@ const ui = useUiStore()
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
   background: var(--color-primary);
   color: var(--color-on-primary);
   font-size: var(--fs-sm);

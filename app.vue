@@ -11,5 +11,7 @@ useSeoMeta({
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
+  <!-- Pencere body'ye taşınır (Teleport); sunucuda çizilmezse hidrasyon sırası bozulmaz -->
+  <ClientOnly><OrganismLoginModal /></ClientOnly>
   <OrganismToastStack />
 </template>
