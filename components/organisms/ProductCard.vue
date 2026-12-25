@@ -1,23 +1,18 @@
 <script setup lang="ts">
-// Listeleme ürün kartı — hedef sitedeki sade düzen:
-//  görsel (üzerine gelince ikinci görsel) · sol altta etiket · sağ altta yuvarlak "+" (hızlı ekle)
-//  altında: ÜRÜN ADI ........ ♡
-//           fiyat ........... ■ +2
+// Ürün kartı: kaydırılabilir görseller, sağ altta "+" (kart içinde beden listesi açar),
+// altında ad + kalp ve fiyat + renk sayısı. compact: benzer ürünlerde kalp görselin üstünde.
 import { useFavoritesStore } from '~/stores/favorites'
-import { useUiStore } from '~/stores/ui'
 import type { ProductSummary } from '~/types'
 
-const props = withDefaults(defineProps<{ product: ProductSummary; eager?: boolean }>(), { eager: false })
+const props = withDefaults(defineProps<{ product: ProductSummary; eager?: boolean; compact?: boolean }>(), { eager: false, compact: false })
 
 const favorites = useFavoritesStore()
-const ui = useUiStore()
 const toast = useToast()
 const media = useMediaUrl()
 
-const primary = computed(() => props.product.images[0])
-const secondary = computed(() => props.product.images[1])
-const percent = computed(() => discountPercent(props.product.originalPrice, props.product.price))
-const badge = computed(() => (percent.value ? `%${percent.value} indirim` : props.product.tags.includes('yeni') ? 'Yeni' : ''))
+const sizesOpen = ref(false)
+/** Kartta ilk rengin görselleri gösterilir. */
+const images = computed(() => props.product.images.filter((i) => i.color === props.product.images[0]?.color))
 const isFav = computed(() => favorites.has(props.product.id))
 const firstColor = computed(() => props.product.colors[0])
 const moreColors = computed(() => props.product.colors.length - 1)
@@ -29,53 +24,39 @@ function toggleFavorite(): void {
 </script>
 
 <template>
-  <article class="card">
+  <article class="card" :class="{ 'card--compact': compact }">
     <div class="card__media">
       <NuxtLink :to="`/urun/${product.slug}`" class="card__link" :aria-label="product.name">
         <img
-          :src="media(primary?.url)"
-          :alt="primary?.alt ?? product.name"
+          v-for="(img, i) in images"
+          :key="img.url"
+          :src="media(img.url)"
+          :alt="i === 0 ? img.alt : ''"
           class="card__img"
-          :loading="eager ? 'eager' : 'lazy'"
-          width="600"
-          height="900"
-        />
-        <img
-          v-if="secondary"
-          :src="media(secondary.url)"
-          alt=""
-          aria-hidden="true"
-          class="card__img card__img--hover"
-          loading="lazy"
+          :loading="eager && i === 0 ? 'eager' : 'lazy'"
           width="600"
           height="900"
         />
       </NuxtLink>
-      <span v-if="badge" class="card__badge">{{ badge }}</span>
-      <AtomIconButton
-        label="Hızlı ekle"
-        variant="circle"
-        size="sm"
-        class="card__quick"
-        @click="ui.openModal('quick-view', product.slug)"
-      >
+      <MoleculeFavoriteToggle v-if="compact" :active="isFav" variant="circle" size="sm" class="card__fav-top" @toggle="toggleFavorite" />
+      <button type="button" class="card__plus" :aria-label="`${product.name}: beden seç ve sepete ekle`" @click="sizesOpen = true">
         <AtomIcon name="plus" :size="14" />
-      </AtomIconButton>
+      </button>
+      <Transition name="sizes"><OrganismQuickSizePanel v-if="sizesOpen" :slug="product.slug" @close="sizesOpen = false" /></Transition>
     </div>
 
     <div class="card__info">
       <div class="card__row">
         <NuxtLink :to="`/urun/${product.slug}`" class="card__name">{{ product.name }}</NuxtLink>
-        <MoleculeFavoriteToggle :active="isFav" size="sm" class="card__fav" @toggle="toggleFavorite" />
+        <MoleculeFavoriteToggle v-if="!compact" :active="isFav" size="sm" class="card__fav" @toggle="toggleFavorite" />
       </div>
       <div class="card__row">
         <span class="card__price">
           <AtomPrice v-if="product.originalPrice" :value="product.originalPrice" variant="old" size="sm" />
           <AtomPrice :value="product.price" :variant="product.originalPrice ? 'sale' : 'current'" size="sm" />
         </span>
-        <span v-if="firstColor" class="card__colors">
-          <AtomColorSwatch :hex="firstColor.hex" :name="firstColor.name" size="xs" shape="square" :interactive="false" />
-          <span v-if="moreColors > 0">+{{ moreColors }}</span>
+        <span v-if="firstColor && moreColors > 0" class="card__colors">
+          <AtomColorSwatch :hex="firstColor.hex" :name="firstColor.name" size="xs" :interactive="false" />+{{ moreColors }}
         </span>
       </div>
     </div>
@@ -84,8 +65,6 @@ function toggleFavorite(): void {
 
 <style scoped>
 .card {
-  display: flex;
-  flex-direction: column;
   min-width: 0;
 }
 .card__media {
@@ -94,90 +73,102 @@ function toggleFavorite(): void {
   background: var(--color-bg-soft);
 }
 .card__link {
-  display: block;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.card__link::-webkit-scrollbar {
+  display: none;
 }
 .card__img {
+  flex: 0 0 100%;
   width: 100%;
   height: auto;
   aspect-ratio: 2 / 3;
   object-fit: cover;
+  scroll-snap-align: start;
 }
-.card__img--hover {
+.card__plus {
   position: absolute;
-  inset: 0;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-@media (hover: hover) {
-  .card__link:hover .card__img--hover {
-    opacity: 1;
-  }
-}
-.card__badge {
-  position: absolute;
-  left: var(--space-2);
-  bottom: var(--space-2);
-  padding: 2px 6px;
-  background: rgba(255, 255, 255, 0.92);
-  font-size: var(--fs-xxs);
-  font-weight: var(--fw-regular);
-  text-transform: uppercase;
-}
-.card .card__quick {
-  position: absolute;
-  right: var(--space-2);
-  bottom: var(--space-2);
-  width: 26px;
-  height: 26px;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
   background: #fff;
-  border: 1px solid var(--color-text);
+  color: var(--color-text);
+  transition: transform 0.3s;
+}
+.card__plus:hover {
+  transform: scale(1.15);
+}
+.card .card__fav-top {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
 }
 .card__info {
   display: grid;
-  gap: 2px;
-  padding: var(--space-2) 0 var(--space-6);
-  text-transform: uppercase;
+  gap: 8px;
+  padding: 32px 0 24px;
 }
 .card__row {
-  min-width: 0; /* dar ekranda satır kartı taşırmasın (sayfa yatay kaymasın) */
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2);
-  min-height: 18px;
+  gap: 24px;
+  min-width: 0;
+  height: 12px;
 }
 .card__name {
-  flex: 1;
-  min-width: 0;
   overflow: hidden;
+  color: #393741;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 12px;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: var(--fs-xxs);
-  font-weight: var(--fw-regular);
 }
 .card .card__fav {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 .card__price {
   display: inline-flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: var(--space-2);
-  min-width: 0;
-}
-.card__price :deep(.price) {
-  font-size: var(--fs-sm);
+  align-items: center;
+  gap: 4px;
 }
 .card__price :deep(.price--old) {
-  font-size: var(--fs-xxs);
+  font-size: 10px;
 }
 .card__colors {
-  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  font-size: var(--fs-xxs);
+  gap: 4px;
+  padding-right: 7px;
+  font-size: 10px;
+}
+.card--compact .card__info {
+  padding-top: 10px;
+}
+@media (max-width: 767px) {
+  .card__info {
+    padding-top: 14px;
+  }
+}
+.sizes-enter-active,
+.sizes-leave-active {
+  transition: transform 0.3s;
+}
+.sizes-enter-from,
+.sizes-leave-to {
+  transform: translateY(100%);
 }
 </style>
