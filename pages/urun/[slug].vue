@@ -23,7 +23,7 @@ const { data: extra } = await useAsyncData(`product-extra-${slug}`, async () => 
   if (!p) return { path: [] as Category[], similar: [] as ProductSummary[] }
   const [cat, similar] = await Promise.allSettled([
     $api<ApiResponse<CategoryDetail>>(`/api/categories/${p.categorySlug}`),
-    $api<ApiResponse<ProductSummary[]>>(`/api/products/${p.slug}/similar`, { query: { limit: 12 } }),
+    $api<ApiResponse<ProductSummary[]>>(`/api/products/${p.slug}/similar`, { query: { limit: 18 } }),
   ])
   return {
     path: cat.status === 'fulfilled' ? cat.value.data.path : [],
@@ -116,8 +116,8 @@ useHead({
       </div>
     </div>
 
-    <div class="content">
-      <OrganismProductCarousel title="Benzer Ürünler" :products="extra?.similar ?? []" />
+    <div class="content pdp__related">
+      <OrganismProductCarousel title="İlginizi çekebilir" :products="extra?.similar ?? []" />
     </div>
 
     <OrganismSizeGuideModal :gender="product.gender" />
@@ -129,14 +129,16 @@ useHead({
   display: grid;
 }
 .pdp__info {
-  padding: var(--space-6) var(--space-4) 0;
+  padding: 24px 16px 0;
 }
 @media (min-width: 1024px) {
+  .pdp__related {
+    max-width: 1232px;
+  }
   .pdp__main {
     grid-template-columns: 1fr 1fr;
     max-width: 1200px;
     margin: 0 auto;
-    padding-top: var(--space-6);
   }
   /* Galeri iki sütunu kaplar; bilgi alanı aynı ızgara hücresinin sağ yarısına, üstten başlayarak yerleşir */
   .pdp .pdp__gallery {
@@ -148,7 +150,7 @@ useHead({
     /* galeri position:relative olduğu için üstte boyanıyordu; bilgi alanı tıklanabilir kalsın */
     position: relative;
     z-index: 1;
-    padding: 72px 0 0 96px;
+    padding: 139px 30px 0 120px;
   }
 }
 </style>

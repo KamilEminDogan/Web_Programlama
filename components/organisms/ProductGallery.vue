@@ -99,7 +99,7 @@ watch(
   .gallery__track {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--space-1);
+    gap: 34px 4px;
     overflow: visible;
   }
   .gallery__spacer {

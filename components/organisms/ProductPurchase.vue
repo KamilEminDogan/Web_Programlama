@@ -1,8 +1,8 @@
 <script setup lang="ts">
-// Ürün detay bilgi alanı — hedef sitedeki düzen:
+// Ürün detay bilgi alanı — hedef sitenin düzeni:
 //   ♡ paylaş · ÜRÜN ADI · fiyat · SEÇİLEN RENK: BEJ + kare renkler · [SEPETE EKLE]
 //   açıklama · ürün kodu · ÖLÇÜLER / MAĞAZADA ARA / ÜRÜN BİLGİLERİ / DEĞERLENDİRMELER / ÖDEME / TESLİMAT
-// Beden sayfada seçilmez: SEPETE EKLE beden seçim panelini açar, bedene tıklayınca sepete eklenir.
+// SEPETE EKLE'nin yerinde beden kutusu açılır; bedene basınca ürün sepete eklenir, düğme yazısı kayarak değişir.
 // Bilgi bağlantıları sağdan açılan panelde gösterilir.
 import { FREE_SHIPPING_LIMIT } from '~/stores/cart'
 import { useFavoritesStore } from '~/stores/favorites'
@@ -27,15 +27,37 @@ const sizeRows = computed(() =>
 const allSoldOut = computed(() => sizeRows.value.every((r) => r.stock <= 0))
 const isFav = computed(() => favorites.has(props.product.id))
 
-function openSizeSelect(): void {
-  ui.openDrawer('size-select')
-}
+const sizesOpen = ref(false)
+const added = ref(false)
+const buyBox = ref<HTMLElement | null>(null)
+let addedTimer: ReturnType<typeof setTimeout> | undefined
+
 function pickSize(size: string): void {
   addToCart({ product: props.product, color: color.value, size })
+  sizesOpen.value = false
+  added.value = true
+  clearTimeout(addedTimer)
+  addedTimer = setTimeout(() => (added.value = false), 2000)
 }
+/** Kutunun dışına tıklanınca veya Esc ile kapanır. */
+function onDocClick(e: MouseEvent): void {
+  if (e.target instanceof Node && !buyBox.value?.contains(e.target)) sizesOpen.value = false
+}
+function onDocKey(e: KeyboardEvent): void {
+  if (e.key === 'Escape') sizesOpen.value = false
+}
+onMounted(() => {
+  document.addEventListener('click', onDocClick)
+  document.addEventListener('keydown', onDocKey)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('click', onDocClick)
+  document.removeEventListener('keydown', onDocKey)
+  clearTimeout(addedTimer)
+})
 function toggleFav(): void {
-  const added = favorites.toggle(props.product.id)
-  toast.success(added ? 'Ürün favorilerinize eklendi.' : 'Ürün favorilerinizden çıkarıldı.')
+  const isNew = favorites.toggle(props.product.id)
+  toast.success(isNew ? 'Ürün favorilerinize eklendi.' : 'Ürün favorilerinizden çıkarıldı.')
 }
 async function share(): Promise<void> {
   const url = window.location.href
@@ -96,12 +118,26 @@ function openInfo(key: ProductInfoKey): void {
       </div>
     </div>
 
-    <AtomButton block :disabled="allSoldOut" @click="openSizeSelect">
-      {{ allSoldOut ? 'Tükendi' : 'Sepete Ekle' }}
-    </AtomButton>
+    <div ref="buyBox" class="pp__buy">
+      <span class="pp__mini" aria-hidden="true">{{ product.name }}<strong>{{ formatPrice(product.price) }}</strong></span>
+      <button type="button" class="pp__add" :class="{ 'pp__add--done': added }" :disabled="allSoldOut" :aria-expanded="sizesOpen" @click="sizesOpen = true">
+        <span>{{ allSoldOut ? 'Tükendi' : 'Sepete Ekle' }}</span>
+        <span :aria-hidden="!added">Sepete Eklendi</span>
+      </button>
+      <Transition name="sizes">
+        <div v-if="sizesOpen" class="pp__sizes" role="group" aria-label="Beden seçimi">
+          <strong class="pp__sizes-title">Beden</strong>
+          <button v-for="r in sizeRows" :key="r.size" type="button" class="pp__size" :disabled="r.stock <= 0" @click="pickSize(r.size)">
+            {{ r.size }}
+            <small v-if="r.stock <= 0">Stokta yok</small>
+            <small v-else-if="r.stock <= 3">Son {{ r.stock }} ürün</small>
+          </button>
+        </div>
+      </Transition>
+    </div>
 
     <div class="pp__desc">
-      <p class="pp__text">{{ product.description }}</p>
+      <p class="pp__text text-normal">{{ product.description }}</p>
       <p>{{ product.name }}</p>
       <p>{{ colorName }} / Ürün kodu: {{ product.id.toUpperCase() }}</p>
     </div>
@@ -115,24 +151,8 @@ function openInfo(key: ProductInfoKey): void {
       <li><button type="button" @click="openInfo('teslimat')">Teslimat iade ve değişim</button></li>
     </ul>
 
-    <!-- Beden seçim paneli -->
-    <MoleculeDrawer :open="ui.activeDrawer === 'size-select'" side="right" title="Beden seçiniz" @close="ui.closeDrawer()">
-      <ul class="pp__sizes">
-        <li v-for="r in sizeRows" :key="r.size">
-          <button type="button" class="pp__size" :disabled="r.stock <= 0" @click="pickSize(r.size)">
-            <span>{{ r.size }}</span>
-            <small v-if="r.stock <= 0">Tükendi</small>
-            <small v-else-if="r.stock <= 3" class="pp__low">Son {{ r.stock }} ürün</small>
-          </button>
-        </li>
-      </ul>
-      <template #footer>
-        <button type="button" class="pp__guide" @click="ui.openModal('size-guide')">Beden tablosu</button>
-      </template>
-    </MoleculeDrawer>
-
     <!-- Bilgi paneli -->
-    <MoleculeDrawer :open="ui.activeDrawer === 'product-info'" side="right" :title="INFO_TITLES[info]" @close="ui.closeDrawer()">
+    <MoleculeDrawer :open="ui.activeDrawer === 'product-info'" side="right" width="480px" :title="INFO_TITLES[info]" @close="ui.closeDrawer()">
       <div class="pp__info">
         <template v-if="info === 'bilgi'">
           <p>{{ product.description }}</p>
@@ -142,7 +162,7 @@ function openInfo(key: ProductInfoKey): void {
             <li>Ürün kodu: {{ product.id.toUpperCase() }}</li>
           </ul>
         </template>
-        <OrganismProductReviews v-else-if="info === 'degerlendirme'" :rating="product.rating" :count="product.reviewCount" />
+        <OrganismProductReviews v-else-if="info === 'degerlendirme'" :product-id="product.id" :rating="product.rating" :count="product.reviewCount" />
         <template v-else-if="info === 'odeme'">
           <p>Kredi kartı, banka kartı ve kapıda ödeme seçenekleriyle alışveriş yapabilirsiniz. Ödeme adımı bu projede simülasyondur; kart bilgisi saklanmaz.</p>
         </template>
@@ -158,109 +178,163 @@ function openInfo(key: ProductInfoKey): void {
 
 <style scoped>
 .pp {
-  display: grid;
-  gap: var(--space-4);
-  align-content: start;
-  text-transform: uppercase;
+  color: var(--color-text);
+  font-size: 12px;
 }
 .pp__icons {
   display: flex;
   justify-content: flex-end;
-  margin-bottom: calc(var(--space-4) * -1);
+  gap: 24px;
+  height: 20px;
+  margin-bottom: 8px;
+}
+.pp__icons :deep(.icon-btn) {
+  width: 20px;
+  height: 20px;
 }
 .pp__name {
+  max-width: 300px;
   margin: 0;
-  max-width: 280px;
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-light);
-  line-height: 1.25;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 19px;
 }
 .pp__price {
   display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
-  margin-top: calc(var(--space-3) * -1);
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 36px;
+  line-height: 16px;
+}
+.pp__price :deep(.price--current),
+.pp__price :deep(.price--sale) {
+  font-size: 16px;
 }
 .pp__label {
-  margin: 0 0 var(--space-2);
-  font-size: var(--fs-xs);
+  margin: 0 0 10px;
+  color: #908e97;
+  line-height: 14px;
 }
 .pp__label strong {
-  font-weight: var(--fw-medium);
+  color: var(--color-text);
+  font-weight: 500;
 }
 .pp__swatches {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: 8px;
 }
-.pp__desc {
-  font-size: var(--fs-xs);
-  line-height: 1.5;
+.pp__buy {
+  position: relative;
+  margin: 36px 0;
 }
-.pp__desc p {
-  margin: 0 0 var(--space-2);
+.pp__mini {
+  display: none;
 }
-.pp__text {
-  text-transform: none;
-}
-.pp__links {
-  list-style: none;
-  margin: var(--space-4) 0 0;
+.pp__add {
+  display: block;
+  width: 100%;
+  height: 38px;
+  overflow: hidden;
   padding: 0;
-  display: grid;
-  gap: var(--space-4);
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 14px;
+  font-weight: 500;
 }
-.pp__links button,
-.pp__links a,
-.pp__guide {
-  border: 0;
-  background: none;
-  padding: 0;
-  color: inherit;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-light);
-  text-transform: uppercase;
+.pp__add:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
-.pp__links button:hover,
-.pp__links a:hover {
-  text-decoration: underline;
+.pp__add span {
+  display: block;
+  line-height: 36px;
+  transition: transform 0.3s;
+}
+.pp__add--done span {
+  transform: translateY(-36px);
 }
 .pp__sizes {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  text-transform: uppercase;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  overflow: hidden;
+  padding: 8px 16px;
+  border: 1px solid #dcdbdf;
+  background: var(--color-bg);
+}
+.pp__sizes-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 40px;
 }
 .pp__size {
   display: flex;
   justify-content: space-between;
-  align-items: center;
   width: 100%;
-  padding: var(--space-4) 0;
+  padding: 0;
   border: 0;
-  border-bottom: 1px solid var(--color-border);
   background: none;
   color: inherit;
-  font-size: var(--fs-md);
-  font-weight: var(--fw-light);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 48px;
 }
 .pp__size:hover:not(:disabled) {
-  font-weight: var(--fw-regular);
+  font-weight: 700;
 }
 .pp__size:disabled {
-  color: var(--color-text-muted);
-  text-decoration: line-through;
+  color: #908e97;
   cursor: not-allowed;
 }
 .pp__size small {
-  font-size: var(--fs-xs);
-  text-decoration: none;
+  font-size: 12px;
+  font-weight: 300;
 }
-.pp__low {
-  color: var(--color-warning);
+.sizes-enter-active,
+.sizes-leave-active {
+  transition: clip-path 0.3s, opacity 0.3s;
+  clip-path: inset(0);
 }
-.pp__guide {
+.sizes-enter-from,
+.sizes-leave-to {
+  clip-path: inset(0 0 100%);
+  opacity: 0;
+}
+.pp__desc p {
+  margin: 0 0 12px;
+  font-weight: 300;
+  line-height: 14px;
+}
+.pp__desc .pp__text {
+  margin-bottom: 16px;
+  font-weight: 400;
+}
+.pp__links {
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pp__links li {
+  line-height: 41.6px;
+}
+.pp__links button,
+.pp__links a {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 13.33px;
+  font-weight: 400;
+}
+.pp__links button:hover,
+.pp__links a:hover {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .pp__info {
   padding: var(--space-4) 0;
@@ -273,9 +347,29 @@ function openInfo(key: ProductInfoKey): void {
 .pp__more {
   text-decoration: underline;
 }
-@media (min-width: 1024px) {
-  .pp {
-    max-width: 320px;
+/* Mobil: ad, fiyat ve düğme ekranın altına yapışır */
+@media (max-width: 1023px) {
+  .pp__buy {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    margin: 24px -16px;
+    padding: 12px 16px;
+    background: var(--color-bg);
+  }
+  .pp__mini {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 12px;
+    font-size: 10px;
+  }
+  .pp__mini strong {
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .pp__sizes {
+    top: auto;
+    bottom: 0;
   }
 }
 </style>

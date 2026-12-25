@@ -72,7 +72,6 @@ function add(s: string): void {
             :key="c.code"
             :hex="c.hex"
             :name="c.name"
-            shape="square"
             :selected="c.code === color"
             @select="color = c.code"
           />
@@ -106,10 +105,10 @@ function add(s: string): void {
 .qa {
   display: grid;
   gap: var(--space-6);
-  text-transform: uppercase;
 }
 .qa__img {
   width: 100%;
+  border-radius: var(--radius);
   aspect-ratio: 2 / 3;
   object-fit: cover;
   background: var(--color-bg-soft);
@@ -121,8 +120,7 @@ function add(s: string): void {
 }
 .qa__name {
   margin: 0;
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-light);
+  font-size: var(--fs-xl);
 }
 .qa__label {
   margin: var(--space-2) 0 0;
@@ -141,7 +139,6 @@ function add(s: string): void {
   margin: 0;
   font-size: var(--fs-xxs);
   color: var(--color-text-muted);
-  text-transform: none;
 }
 .qa__detail {
   margin-top: var(--space-4);
