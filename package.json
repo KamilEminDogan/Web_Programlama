@@ -2,7 +2,7 @@
   "name": "defacto-klon",
   "private": true,
   "type": "module",
-  "description": "Web Programlama dönem projesi: DeFacto ön yüz klonu (Nuxt 3 + Express + Firebase)",
+  "description": "Web Programlama dönem projesi: Lodos moda e-ticaret ön yüzü (Nuxt 3 + Express + Firebase)",
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",
@@ -13,10 +13,11 @@
     "lint:layers": "node scripts/check-layers.mjs",
     "api": "tsx server-api/src/index.ts",
     "api:dev": "tsx watch server-api/src/index.ts",
+    "test": "vitest run",
     "seed": "tsx server-api/scripts/seed.ts"
   },
   "dependencies": {
-    "@fontsource/libre-franklin": "^5.3.1",
+    "@fontsource/libre-franklin": "^6.0.0",
     "@pinia/nuxt": "^0.11.3",
     "cors": "^2.8.5",
     "express": "^5.1.0",
@@ -32,6 +33,7 @@
     "@types/node": "^22.0.0",
     "tsx": "^4.20.0",
     "typescript": "~5.9.0",
+    "vitest": "^3.2.7",
     "vue-tsc": "^2.2.12"
   }
 }
