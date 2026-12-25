@@ -10,3 +10,9 @@ export interface FirebaseServices {
   /** Bekleyen sepet/favori değişikliğini kaydeder (çıkıştan önce). */
   flushSync: () => Promise<void>
 }
+
+/** Giriş yapmış kullanıcının Firestore oturumu (useFirestore). */
+export interface FirestoreSession {
+  db: Firestore
+  uid: string
+}

@@ -43,6 +43,10 @@ export interface Review {
   createdAt: string
 }
 
+export type ReviewInput = Pick<Review, 'productId' | 'rating' | 'comment'>
+
+export type ProfileInput = Pick<UserProfile, 'firstName' | 'lastName' | 'phone' | 'birthDate' | 'gender'>
+
 /** useAuth işlemlerinin sonucu. ok=true iken message varsa uyarıdır. */
 export interface AuthResult {
   ok: boolean
