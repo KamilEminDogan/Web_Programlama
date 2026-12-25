@@ -1,20 +1,22 @@
 /* Tasarım belirteçleri (design tokens).
-   Değerler hedef sitenin (defacto.com.tr) hesaplanmış stillerinden okundu (2026-12-24):
-   yazı tipi Libre Franklin, metin #22242a, indirim #760807, ağırlıklar çoğunlukla 300/400, büyük harf. */
+   Düzen ve ölçüler hedef siteyi (defacto.com.tr) örnek alır: Libre Franklin, ince yazı, büyük harf, keskin köşe. */
 :root {
   --color-text: #22242a;
-  --color-text-muted: #75777d;
+  --color-text-muted: #77757e;
   --color-bg: #ffffff;
-  --color-bg-soft: #f6f6f6;
+  --color-bg-soft: #f8f8f9;
   --color-border: #e3e3e3;
   --color-primary: #22242a;
   --color-on-primary: #ffffff;
   --color-sale: #760807;
-  --color-accent: #1f4b47; /* üyelik ekranlarının özgün vurgu rengi */
+  --color-primary-hover: #3a3d45;
+  --color-accent: #22242a;
+  --color-accent-soft: #f6f6f6;
   --color-success: #2e7d32;
   --color-warning: #b26a00;
 
   --font-sans: 'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: var(--font-sans);
   --fw-light: 300;
   --fw-regular: 400;
   --fw-medium: 500;
@@ -35,9 +37,10 @@
   --space-8: 32px;
   --space-12: 48px;
 
+  --radius-lg: 0px;
   --radius: 0px; /* hedef site köşeleri keskin kullanıyor */
   --container: 1440px;
-  --header-h: 68px;
+  --header-h: 100px; /* ana sayfada 68px */
   --z-header: 50;
   --z-drawer: 80;
   --z-modal: 90;
@@ -65,15 +68,36 @@ body {
 
 h1,
 h2,
-h3,
-strong,
-b {
+h3 {
   font-weight: var(--fw-regular);
 }
 
-/* Hedef sitede arayüz metinleri büyük harf. Uzun açıklama metinleri .text-normal ile istisna. */
-.ui-upper {
+h1 {
+  font-size: var(--fs-xl);
+}
+
+strong,
+b {
+  font-weight: 600;
+}
+
+/* Arayüz metinleri büyük harf; kullanıcının yazdığı ve uzun okunan metinler normal. */
+body {
   text-transform: uppercase;
+}
+input,
+textarea,
+address,
+.text-normal {
+  text-transform: none;
+}
+input::placeholder {
+  text-transform: uppercase;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
 }
 
 /* Ürün ızgarası ve ürün detayının ortalanmış dar içerik alanı */
@@ -131,4 +155,20 @@ button {
 .page-enter-from,
 .page-leave-to {
   opacity: 0;
+}
+/* Kart görünümlü kutu: sepet özeti, adres, sipariş, form bölümleri */
+.panel {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

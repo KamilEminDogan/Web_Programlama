@@ -12,12 +12,14 @@ export default defineNuxtConfig({
 
   modules: ['@pinia/nuxt'],
 
-  // Libre Franklin: hedef sitenin yazı tipi (açık lisanslı, OFL). npm paketiyle projeye gömülü.
+  // Libre Franklin: hedef sitenin yazı tipi (açık lisans, OFL). npm paketiyle projeye gömülü.
   css: [
     '@fontsource/libre-franklin/300.css',
     '@fontsource/libre-franklin/400.css',
     '@fontsource/libre-franklin/500.css',
     '@fontsource/libre-franklin/600.css',
+    '@fontsource/libre-franklin/700.css',
+    '@fontsource/libre-franklin/900-italic.css',
     '~/assets/css/main.css',
   ],
 
@@ -55,7 +57,7 @@ export default defineNuxtConfig({
       titleTemplate: `%s | ${BRAND.name}`,
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'theme-color', content: '#000000' },
+        { name: 'theme-color', content: '#22242a' },
       ],
     },
     pageTransition: { name: 'page', mode: 'out-in' },
